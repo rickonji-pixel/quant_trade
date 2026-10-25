@@ -10,8 +10,8 @@ struct AccountState {
   std::int64_t reserved_cash{0}; // 为活动订单预留的现金
 
   std::int64_t position{0};           // 总持仓量
-  std::int64_t available_position{0}; // 当前可用于新卖单的数量
-  std::int64_t reserved_position{0};  // 已为活动卖单预留的数量
+  std::int64_t available_position{0}; // 当前可用于新卖单的股数
+  std::int64_t reserved_position{0};  // 已为活动卖单预留的股数
 
   [[nodiscard]] bool valid() const noexcept {
     return cash >= 0 && reserved_cash >= 0 && reserved_cash <= cash &&

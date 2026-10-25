@@ -1,0 +1,7 @@
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 100
+BinPackParameters: false          # 函数声明/定义的形参：一个一行
+BinPackArguments: false           # 调用处的实参：一个一行（你之前已配）
+AllowAllParametersOfDeclarationOnNextLine: false  # 不允许"整组参数挪到下一行挤一起"
+AlignAfterOpenBracket: BlockIndent  # 可选：右括号独占一行，配合一参一行更整齐

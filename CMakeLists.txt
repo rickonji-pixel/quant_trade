@@ -4,6 +4,7 @@ project(cpp_trader LANGUAGES CXX)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(Threads REQUIRED)
+find_package(SQLite3 3.37 REQUIRED)
 
 # 检测版本独立构建；不能把它的耗时当作正常版本的性能。
 set(QUANT_SANITIZER "" CACHE STRING "Runtime checks: empty, address-undefined, thread")
@@ -37,15 +38,34 @@ add_library(trader_core STATIC
 target_include_directories(trader_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(trader_core PUBLIC cxx_std_20)
 
+add_library(trader_storage STATIC src/sqlite_storage.cpp src/storage_worker.cpp)
+target_include_directories(trader_storage PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(trader_storage PUBLIC cxx_std_20)
+if(TARGET SQLite3::SQLite3)
+    target_link_libraries(trader_storage PUBLIC SQLite3::SQLite3)
+else()
+    target_link_libraries(trader_storage PUBLIC SQLite::SQLite3)
+endif()
+target_link_libraries(trader_storage PUBLIC Threads::Threads)
+
 add_executable(cpp_trader src/main.cpp)
 target_link_libraries(cpp_trader PRIVATE trader_core Threads::Threads)
 
 include(CTest)
 if(BUILD_TESTING)
-    foreach(quant_test IN ITEMS order_preparation engine_prepare order_pool spsc_queue)
+    foreach(quant_test IN ITEMS order_preparation engine_prepare engine_storage_ack order_pool spsc_queue storage_worker engine_poll engine_multi_order)
         add_executable(${quant_test}_test test/${quant_test}_test.cpp)
         target_link_libraries(${quant_test}_test PRIVATE trader_core Threads::Threads)
         add_test(NAME ${quant_test} COMMAND ${quant_test}_test)
         set_tests_properties(${quant_test} PROPERTIES TIMEOUT 45)
     endforeach()
+
+    target_link_libraries(storage_worker_test PRIVATE trader_storage)
+    target_link_libraries(engine_poll_test PRIVATE trader_storage)
+    target_link_libraries(engine_multi_order_test PRIVATE trader_storage)
+
+    add_executable(sqlite_storage_test test/sqlite_storage_test.cpp)
+    target_link_libraries(sqlite_storage_test PRIVATE trader_storage trader_core Threads::Threads)
+    add_test(NAME sqlite_storage COMMAND sqlite_storage_test)
+    set_tests_properties(sqlite_storage PROPERTIES TIMEOUT 45)
 endif()
