@@ -1,0 +1,71 @@
+{
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "results": [
+    {
+      "mode": "core",
+      "count": 100000,
+      "seconds": 0.0275692,
+      "orders_per_second": 3627240.0,
+      "p50_ns": 5625,
+      "p99_ns": 12917,
+      "max_ns": 56583,
+      "warmup": 128,
+      "max_inflight": 64
+    },
+    {
+      "mode": "core",
+      "count": 100000,
+      "seconds": 0.0197662,
+      "orders_per_second": 5059150.0,
+      "p50_ns": 4333,
+      "p99_ns": 7000,
+      "max_ns": 127167,
+      "warmup": 128,
+      "max_inflight": 64
+    },
+    {
+      "mode": "core",
+      "count": 100000,
+      "seconds": 0.0158523,
+      "orders_per_second": 6308240.0,
+      "p50_ns": 3459,
+      "p99_ns": 6875,
+      "max_ns": 33458,
+      "warmup": 128,
+      "max_inflight": 64
+    },
+    {
+      "mode": "sqlite",
+      "count": 2000,
+      "seconds": 0.855117,
+      "orders_per_second": 2338.86,
+      "p50_ns": 7043833,
+      "p99_ns": 12942916,
+      "max_ns": 13190000,
+      "warmup": 128,
+      "max_inflight": 64
+    },
+    {
+      "mode": "sqlite",
+      "count": 2000,
+      "seconds": 0.849532,
+      "orders_per_second": 2354.24,
+      "p50_ns": 6933375,
+      "p99_ns": 12709583,
+      "max_ns": 13238875,
+      "warmup": 128,
+      "max_inflight": 64
+    },
+    {
+      "mode": "sqlite",
+      "count": 2000,
+      "seconds": 0.905981,
+      "orders_per_second": 2207.55,
+      "p50_ns": 7153834,
+      "p99_ns": 17658959,
+      "max_ns": 24028792,
+      "warmup": 128,
+      "max_inflight": 64
+    }
+  ]
+}

@@ -171,7 +171,7 @@ int main() {
       StorageAcksQueue replies;
       StorageWorker worker(requests, replies, file("roundtrip.db"));
       checks.check(worker.get_startup_snapshot() && worker.get_startup_snapshot()->sequence == 1 &&
-          worker.get_startup_snapshot()->purpose == StoragePurpose::PrepareSubmit,
+          worker.get_startup_snapshot()->account.reserved_cash == 2010*money_scale,
           "启动读回准备状态，不能把有未完成订单的数据库当空闲账户");
       checks.rejects_invalid_argument([&] {
         RecordingBroker broker;
@@ -290,7 +290,7 @@ int main() {
     {
       const auto corrupt_path = file("corrupt-startup.db");
       { SqliteStorage storage(corrupt_path); (void)storage.save(checkpoint()); }
-      { RawConnection raw(corrupt_path); raw.exec("UPDATE records SET side=256"); }
+      { RawConnection raw(corrupt_path); raw.exec("UPDATE account_current SET cash=-1"); }
       StorageRequestsQueue requests;
       StorageAcksQueue replies;
       rejects(checks, [&] { StorageWorker worker(requests, replies, corrupt_path); },

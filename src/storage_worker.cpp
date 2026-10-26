@@ -24,7 +24,8 @@ StorageWorker::StorageWorker(StorageRequestsQueue &requests,
         try {
           // 数据库的打开、使用和关闭均在这个线程中完成。
           SqliteStorage storage(path, options_.sqlite_busy_timeout_ms);
-          startup_snapshot_ = storage.get_latest();
+          const auto current = storage.get_current_state(0);
+          if (current.has_account) startup_snapshot_ = current.account_snapshot;
           ready.set_value();
           startup_announced = true;
           run(stop, storage);

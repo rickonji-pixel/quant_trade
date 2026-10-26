@@ -47,7 +47,7 @@ StorageSnapshot prepared() {
                                     100, 20 * money_scale);
   if (result.error != PrepareError::None)
     throw std::runtime_error("invalid test fixture");
-  return {1, result.account, result.order, StoragePurpose::PrepareSubmit};
+  return {1, result.account, result.order, StoragePurpose::PrepareSubmit, result.account.reserved_cash, 0, 1};
 }
 
 struct RawConnection {
@@ -123,6 +123,11 @@ int main(int argc, char **argv) {
                    "旧序号同内容可重复确认");
       RawConnection raw(file("normal.db"));
       checks.check(raw.count() == 2, "重复保存没有重复插入或覆盖新状态");
+      const auto current=storage.get_current_state();
+      checks.check(current.has_account && current.account_snapshot.sequence==1 && current.max_order_id==1 &&
+                   current.account_snapshot.account.reserved_cash==2010*money_scale &&
+                   current.orders.size()==1 && current.orders.at(1).reserved_cash==2010*money_scale,
+                   "直接读取当前账户与本单预留，不需要历史复算");
     }
     {
       SqliteStorage storage(file("normal.db"));
@@ -205,6 +210,26 @@ int main(int argc, char **argv) {
                    "事务中止没有留下部分记录");
     }
     {
+      SqliteStorage storage(file("atomic-current.db"));
+      checks.check(storage.save(initial()).error_code==0,"多表原子保存初始账户");
+      RawConnection raw(file("atomic-current.db"));
+      raw.exec("CREATE TRIGGER fail_order AFTER INSERT ON orders BEGIN SELECT RAISE(ABORT,'injected order failure'); END");
+      checks.check(storage.save(prepared()).error_code!=0,"订单表更新失败不确认保存成功");
+      const auto current=storage.get_current_state();
+      checks.check(raw.count()==1 && current.account_snapshot.sequence==0 && current.orders.empty() &&
+                   current.account_snapshot.account.reserved_cash==0,
+                   "账户更新和流水随订单写入失败一起回滚");
+    }
+    {
+      SqliteStorage storage(file("direct-current.db"));
+      checks.check(storage.save(initial()).error_code==0 && storage.save(prepared()).error_code==0,"保存当前状态测试准备");
+      RawConnection raw(file("direct-current.db"));
+      raw.exec("DELETE FROM records");
+      const auto current=storage.get_current_state();
+      checks.check(current.account_snapshot.sequence==1 && current.orders.at(1).reserved_cash==2010*money_scale,
+                   "当前状态读取完全独立于历史流水");
+    }
+    {
       SqliteStorage storage(file("corrupt.db"));
       checks.check(storage.save(initial()).error_code == 0,
                    "字段损坏测试初始保存");
@@ -248,9 +273,11 @@ int main(int argc, char **argv) {
                    "子进程提交后直接退出");
       SqliteStorage storage(crash_file);
       const auto recovered = storage.get_latest();
-      checks.check(recovered && recovered->sequence == 1 &&
-                       recovered->order.id == 1,
+      checks.check(recovered && recovered->sequence == 1 && recovered->order.id == 1,
                    "没有正常析构仍能读回已提交记录");
+      const auto current=storage.get_current_state();
+      checks.check(current.account_snapshot.sequence==1 && current.orders.at(1).reserved_cash==2010*money_scale,
+                   "进程直接退出后账户和订单表仍一起恢复");
     }
     {
       StorageRequestsQueue requests;

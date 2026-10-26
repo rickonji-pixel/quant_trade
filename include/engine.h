@@ -107,7 +107,7 @@ class Engine {
     // 两条存储队列及券商接口必须比本对象活得更久。
     // 请求队列唯一生产者、回执队列唯一消费者均为本对象所在的交易线程。
     Engine(StorageRequestsQueue& storage_requests, StorageAcksQueue& storage_acks,
-           BrokerGateway& broker, const StorageSnapshot& idle_checkpoint, EngineOptions options = {});
+           BrokerGateway& broker, const StorageSnapshot& initial_state, EngineOptions options = {});
 
     Engine(const Engine&) = delete;
     Engine& operator=(const Engine&) = delete;
@@ -161,7 +161,8 @@ class Engine {
     // 每轮最多处理16条保存回执、尝试16次提交；暂忙时停止本轮提交，不阻塞。
     // true 表示本轮至少一笔请求被接口接管；仍需用 get_halted 检查后续是否暂停。
     [[nodiscard]] bool poll(Clock::time_point now = Clock::now()) noexcept;
-    // 主动暂停接受新订单（halt_reason_ 置为 Stopped）。
+    // 暂停整个Engine：place、poll和回报处理都会停止，保留现有现场。
+    // 优雅收尾时先在主循环停止接新计划，等回报与保存处理完，最后才调用stop。
     void stop() noexcept;
 
     // 已收到保存成功确认的账户。不能据此判断下一单的可用余额。
@@ -174,10 +175,12 @@ class Engine {
         return working_account_;
     }
 
+    // 未成交买单占用的待买数量预算；诊断/查询用。
     [[nodiscard]] std::int64_t get_pending_buy_quantity() const noexcept {
         return pending_buy_quantity_;
     }
 
+    // 已落盘的保存序号。回执只有保存序号 <= 它才算确认；回执应答也用它做进度标记。
     [[nodiscard]] std::int64_t get_committed_sequence() const noexcept {
         return confirmed_snapshot_.sequence;
     }

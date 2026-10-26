@@ -36,7 +36,7 @@ struct StorageWorkerExit {
 // 两条队列必须比本对象活得更久；控制接口由同一个外部管理线程调用。
 class StorageWorker {
 public:
-  // 在工作线程里打开数据库并读取本地最新记录；成功后才返回。
+  // 在工作线程里打开数据库并读取account_current当前账户；成功后才返回。
   // 启动错误在调用线程抛出。新数据库保持空，不自动创建初始资金。
   StorageWorker(StorageRequestsQueue &requests, StorageAcksQueue &replies,
                 std::string database_path, StorageWorkerOptions options = {});
@@ -48,7 +48,7 @@ public:
   StorageWorker(StorageWorker &&) = delete;
   StorageWorker &operator=(StorageWorker &&) = delete;
 
-  // 仅是启动时读出的本地快照，之后不会刷新；不表示已完成券商对账。
+  // 仅是启动时读出的本地账户，之后不会刷新；不表示已核对券商或已确认没有未结束订单。
   [[nodiscard]] const std::optional<StorageSnapshot> &
   get_startup_snapshot() const noexcept {
     return startup_snapshot_;
@@ -59,6 +59,7 @@ public:
   void close_requests() noexcept;
   // 异常退出用：中止空闲/队列等待，保留最后回执状态；不打断正在进行的磁盘调用。
   void request_abort() noexcept;
+  // 工作线程已退出主循环（数据库已关闭）；true 后才可安全 join 并读取退出报告。
   [[nodiscard]] bool get_finished() const noexcept;
   // 等待线程结束并取得退出报告；不要在停止消费回执后盲目 join。
   [[nodiscard]] StorageWorkerExit join();

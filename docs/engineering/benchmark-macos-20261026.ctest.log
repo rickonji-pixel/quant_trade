@@ -1,0 +1,324 @@
+Start testing: Oct 26 21:42 CST
+----------------------------------------------------------
+1/17 Testing: order_preparation
+1/17 Test: order_preparation
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/order_preparation_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"order_preparation" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+下单准备检查全部通过
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"order_preparation" end time: Oct 26 21:42 CST
+"order_preparation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/17 Testing: engine_prepare
+2/17 Test: engine_prepare
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/engine_prepare_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"engine_prepare" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+64 项检查，0 项失败
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"engine_prepare" end time: Oct 26 21:42 CST
+"engine_prepare" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/17 Testing: engine_storage_ack
+3/17 Test: engine_storage_ack
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/engine_storage_ack_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"engine_storage_ack" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+38 项检查，0 项失败
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"engine_storage_ack" end time: Oct 26 21:42 CST
+"engine_storage_ack" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/17 Testing: order_pool
+4/17 Test: order_pool
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/order_pool_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"order_pool" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+30 项检查，0 项失败
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"order_pool" end time: Oct 26 21:42 CST
+"order_pool" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/17 Testing: spsc_queue
+5/17 Test: spsc_queue
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/spsc_queue_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"spsc_queue" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+16 项检查，0 项失败
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"spsc_queue" end time: Oct 26 21:42 CST
+"spsc_queue" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/17 Testing: storage_worker
+6/17 Test: storage_worker
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/storage_worker_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"storage_worker" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+实跑链路：place → 请求队列 → SQLite提交 → 回执队列 → on_storage_ack
+结果：订单1允许提交，正式账户预留2010元；本测试未连接券商。
+45 项检查，0 项失败
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"storage_worker" end time: Oct 26 21:42 CST
+"storage_worker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/17 Testing: engine_poll
+7/17 Test: engine_poll
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/engine_poll_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"engine_poll" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+49 项检查，0 项失败
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"engine_poll" end time: Oct 26 21:42 CST
+"engine_poll" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/17 Testing: engine_multi_order
+8/17 Test: engine_multi_order
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/engine_multi_order_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"engine_multi_order" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+40 项检查，0 项失败
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"engine_multi_order" end time: Oct 26 21:42 CST
+"engine_multi_order" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/17 Testing: order_report
+9/17 Test: order_report
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/order_report_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"order_report" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+445 项检查，0 项失败
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"order_report" end time: Oct 26 21:42 CST
+"order_report" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/17 Testing: engine_order_report
+10/17 Test: engine_order_report
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/engine_order_report_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"engine_order_report" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+36 项检查，0 项失败
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"engine_order_report" end time: Oct 26 21:42 CST
+"engine_order_report" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/17 Testing: scripted_broker
+11/17 Test: scripted_broker
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/scripted_broker_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"scripted_broker" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+16 项检查，0 项失败
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"scripted_broker" end time: Oct 26 21:42 CST
+"scripted_broker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/17 Testing: trading_runtime
+12/17 Test: trading_runtime
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/trading_runtime_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"trading_runtime" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+13 项检查，0 项失败
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"trading_runtime" end time: Oct 26 21:42 CST
+"trading_runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/17 Testing: ipc_broker
+13/17 Test: ipc_broker
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/ipc_broker_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"ipc_broker" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+378 IPC检查通过
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"ipc_broker" end time: Oct 26 21:42 CST
+"ipc_broker" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/17 Testing: unix_plan_server
+14/17 Test: unix_plan_server
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/unix_plan_server_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"unix_plan_server" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+Unix接单：持久化确认、重复核对、冲突、容量背压、收尾及路径独占通过
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"unix_plan_server" end time: Oct 26 21:42 CST
+"unix_plan_server" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/17 Testing: recovery
+15/17 Test: recovery
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/recovery_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"recovery" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+20 当前状态/券商核对检查通过
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"recovery" end time: Oct 26 21:42 CST
+"recovery" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/17 Testing: sqlite_storage
+16/17 Test: sqlite_storage
+Command: "/Users/rickon/src/learn/quant_trade/build/perf-release/sqlite_storage_test"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"sqlite_storage" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+43 项检查，0 项失败
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"sqlite_storage" end time: Oct 26 21:42 CST
+"sqlite_storage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/17 Testing: python_bridge
+17/17 Test: python_bridge
+Command: "/opt/homebrew/bin/cmake" "-E" "env" "PYTHONPATH=/Users/rickon/src/learn/quant_trade/adapters/python" "QUANT_CPP_SERVICE_BINARY=/Users/rickon/src/learn/quant_trade/build/perf-release/cpp_trader" "/Users/rickon/miniconda3/bin/python3.14" "-B" "-m" "unittest" "discover" "-s" "/Users/rickon/src/learn/quant_trade/test/python" "-v"
+Directory: /Users/rickon/src/learn/quant_trade/build/perf-release
+"python_bridge" start time: Oct 26 21:42 CST
+Output:
+----------------------------------------------------------
+test_explicit_simulate_identity_and_final_receipt (test_bridge.FutuContractTests.test_explicit_simulate_identity_and_final_receipt) ... ok
+test_recovery_lookup_never_resubmits (test_bridge.FutuContractTests.test_recovery_lookup_never_resubmits) ... ok
+test_wrong_account_and_inexact_money (test_bridge.FutuContractTests.test_wrong_account_and_inexact_money) ... ok
+test_evidence_export_no_overwrite (test_bridge.ProtocolTests.test_evidence_export_no_overwrite) ... ok
+test_invalid_frame_and_partial_disconnect (test_bridge.ProtocolTests.test_invalid_frame_and_partial_disconnect) ... ok
+test_journal_duplicate_and_restart (test_bridge.ProtocolTests.test_journal_duplicate_and_restart) ... ok
+test_splits_coalescing_and_signed_values (test_bridge.ProtocolTests.test_splits_coalescing_and_signed_values) ... ok
+test_target_price_and_quantity_boundaries (test_bridge.ProtocolTests.test_target_price_and_quantity_boundaries) ... ok
+test_committed_terminal_survives_exit_without_close (test_journal_transaction.JournalTransactionTests.test_committed_terminal_survives_exit_without_close) ... ok
+test_partial_then_terminal_commits_once_each_and_survives_reopen (test_journal_transaction.JournalTransactionTests.test_partial_then_terminal_commits_once_each_and_survives_reopen) ... ok
+test_terminal_update_failure_rolls_back_report_too (test_journal_transaction.JournalTransactionTests.test_terminal_update_failure_rolls_back_report_too) ... ok
+test_unknown_report_remains_available_for_reconciliation (test_journal_transaction.JournalTransactionTests.test_unknown_report_remains_available_for_reconciliation) ... ok
+test_expiry_and_same_id_different_payload (test_services.OutboxTests.test_expiry_and_same_id_different_payload) ... ok
+test_reconnect_looks_up_same_id_and_conflict_blocks_restart (test_services.OutboxTests.test_reconnect_looks_up_same_id_and_conflict_blocks_restart) ... ok
+test_uncertain_sdk_submission_only_once (test_services.OutboxTests.test_uncertain_sdk_submission_only_once) ... 券商提交结果需核对：1: possibly sent
+ok
+test_decision_starts_first_and_restarts_without_duplicate (test_services.ServiceTests.test_decision_starts_first_and_restarts_without_duplicate) ... ok
+test_idle_stream_disconnect_duplicate_and_restart (test_services.ServiceTests.test_idle_stream_disconnect_duplicate_and_restart) ... ok
+test_partial_frames_lost_reply_and_bad_client_do_not_stop_trading (test_services.ServiceTests.test_partial_frames_lost_reply_and_bad_client_do_not_stop_trading) ... ok
+test_restart_uses_current_tables_without_checkpoint_or_audit_history (test_services.ServiceTests.test_restart_uses_current_tables_without_checkpoint_or_audit_history) ... ok
+test_slow_reader_does_not_block_broker_processing (test_services.ServiceTests.test_slow_reader_does_not_block_broker_processing) ... ok
+test_startup_queries_broker_account_and_updates_only_current_account (test_services.ServiceTests.test_startup_queries_broker_account_and_updates_only_current_account) ... ok
+test_terminal_interrupt_keeps_broker_alive_until_drain (test_services.ServiceTests.test_terminal_interrupt_keeps_broker_alive_until_drain) ... ok
+test_unfinished_order_blocks_start_even_when_account_reservations_are_zero (test_services.ServiceTests.test_unfinished_order_blocks_start_even_when_account_reservations_are_zero) ... ok
+test_active_orders_keep_own_reserves (test_storage_migration.MigrationTests.test_active_orders_keep_own_reserves) ... <frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x100fab4c0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x100fab5b0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x100fab6a0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x100fab3d0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x100fab970>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x100fabb50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x100faba60>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen importlib._bootstrap_external>:511: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x100fabc40>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_bad_input_rolls_back_schema_and_keeps_backup (test_storage_migration.MigrationTests.test_bad_input_rolls_back_schema_and_keeps_backup) ... ok
+test_current_state_and_maximum_id_survive_out_of_order_completion (test_storage_migration.MigrationTests.test_current_state_and_maximum_id_survive_out_of_order_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.885s
+
+OK
+<end of output>
+Test time =   3.02 sec
+----------------------------------------------------------
+Test Passed.
+"python_bridge" end time: Oct 26 21:42 CST
+"python_bridge" time elapsed: 00:00:03
+----------------------------------------------------------
+
+End testing: Oct 26 21:42 CST

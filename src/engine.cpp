@@ -1,5 +1,6 @@
 #include "engine.h"
 
+#include <algorithm>
 #include <limits>
 #include <optional>
 #include <stdexcept>
@@ -8,21 +9,24 @@
 #include "order_state.h"
 #include "storage_message.h"
 
+// 装配入口（main 第2步调用）：接收已落盘的启动账户，建立双账户快照。
+// confirmed_snapshot_/working_account_ 从同一初始快照出发，此后各自演化。
+// 校验很严：初始状态必须是无预留的已保存账户，宁可启动失败也不带脏状态开跑。
 Engine::Engine(
     StorageRequestsQueue& storage_requests,
     StorageAcksQueue& storage_acks,
     BrokerGateway& broker,
-    const StorageSnapshot& idle_checkpoint,
+    const StorageSnapshot& initial_state,
     EngineOptions options
 )
     : storage_requests_(storage_requests),
       storage_acks_(storage_acks),
       broker_(broker),
       options_(options),
-      confirmed_snapshot_(idle_checkpoint),
-      working_account_(idle_checkpoint.account),
-      last_requested_sequence_(idle_checkpoint.sequence),
-      last_accepted_order_id_(idle_checkpoint.order.id) {
+      confirmed_snapshot_(initial_state),
+      working_account_(initial_state.account),
+      last_requested_sequence_(initial_state.sequence),
+      last_accepted_order_id_(std::max(initial_state.max_order_id, initial_state.order.id)) {
     if (options_.storage_ack_timeout.count() <= 0 || options_.broker_submit_timeout.count() <= 0 ||
         options_.broker_retry_interval.count() <= 0 ||
         options_.broker_retry_interval > options_.broker_submit_timeout ||
@@ -33,12 +37,13 @@ Engine::Engine(
         throw std::invalid_argument("invalid engine timeout, retry interval or order capacity");
     }
 
-    const auto& account = idle_checkpoint.account;
-    const auto& order = idle_checkpoint.order;
-    if (idle_checkpoint.sequence < 0 || idle_checkpoint.purpose != StoragePurpose::StateUpdate ||
+    const auto& account = initial_state.account;
+    const auto& order = initial_state.order;
+    if (initial_state.max_order_id < 0 || initial_state.sequence < 0 ||
+        initial_state.purpose != StoragePurpose::StateUpdate ||
         !account.valid() || account.reserved_cash != 0 || account.reserved_position != 0 ||
         order.id < 0 || (order.id != 0 && !order.done)) {
-        throw std::invalid_argument("Engine requires a reconciled idle checkpoint");
+        throw std::invalid_argument("Engine requires a saved startup account with no reservations");
     }
 }
 
@@ -131,6 +136,11 @@ PlaceResult Engine::publish_prepared_order(
         .account = prepared.account,
         .order = prepared.order,
         .purpose = StoragePurpose::PrepareSubmit,
+        // 这次事务同时保存本单份额，启动时无需再推算。
+        .order_reserved_cash = prepared.account.reserved_cash - working_account_.reserved_cash,
+        .order_reserved_position =
+            prepared.account.reserved_position - working_account_.reserved_position,
+        .max_order_id = prepared.order.id,
     };
 
     if (!enqueue_prepared_save(storage_snapshot, handle, now)) {
@@ -590,6 +600,9 @@ bool Engine::publish_order_update(
         .account = updated.next_account,
         .order = updated.next_entry.order,
         .purpose = StoragePurpose::ReportAccounting,
+        .order_reserved_cash = updated.next_entry.reserved_cash,
+        .order_reserved_position = updated.next_entry.reserved_position,
+        .max_order_id = last_accepted_order_id_,
     };
 
     if (!enqueue_order_update(storage_snapshot, handle, now)) {

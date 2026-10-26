@@ -14,14 +14,18 @@ enum class StoragePurpose : std::uint8_t {
   ReportAccounting = 2,    // 保存券商回报的本地记账结果；终态保存确认后才释放槽位
 };
 
-// 本地待保存/已保存的状态快照：包含账户和本次涉及的一笔订单。
-// 它是本地记账结果，不是券商原始回报，也不是全部活动订单的清单。
+// 一次数据库事务要保存的结果：账户当前状态 + 本次变化的订单当前状态。
+// 存储线程同时更新account_current和orders；records只留操作流水，不参与启动复算。
 struct StorageSnapshot {
   std::int64_t sequence{ 0 };  // 存储序号，单调递增；回执按它匹配请求
   AccountState account{};      // 该序号对应的账户快照；确认后成为正式状态
 
   Order order{};                                        // 本记录涉及的订单
   StoragePurpose purpose{ StoragePurpose::StateUpdate };  // 记录目的
+  // 本单剩余预留必须直接保存，重启按字段加载，不再从历史账户总额反推。
+  std::int64_t order_reserved_cash{0};
+  std::int64_t order_reserved_position{0};
+  std::int64_t max_order_id{0}; // 已接受的最大订单编号，防止乱序结束/重启后重复编号
 };
 
 // 存储确认回执

@@ -33,3 +33,8 @@
 
 /build/
 .cache/
+
+# Python adapter local build/cache files
+__pycache__/
+*.py[cod]
+.venv/

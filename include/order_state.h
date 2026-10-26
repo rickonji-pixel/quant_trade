@@ -21,7 +21,7 @@ struct OrderEntry {
   //   entry.reserved_cash = 本单预留后账户.reserved_cash - 预留前账户.reserved_cash
   // 恒等式：所有活动 entry 的 reserved_* 相加 == working_account_.reserved_*。
   // 本单买单：预留现金 = 未成交部分本金 + 费用预算；
-  // 本单卖单：预留现金 = 0，reserved_position = 未成交数量。
+  // 本单卖单：预留现金 = 剩余费用预算，reserved_position = 未成交数量。
   // 本单成交/撤销结束时只按这里的份额精确释放，绝不动其他订单的预留。
   std::int64_t reserved_cash{0};     // 本单份额：预留的现金
   std::int64_t reserved_position{0}; // 本单份额：预留的可卖持仓
