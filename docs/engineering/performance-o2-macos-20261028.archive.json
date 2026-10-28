@@ -1,0 +1,15 @@
+{
+  "path": "/Users/rickon/src/learn/quant_trade/build/perf-results/performance-o2-macos-20261028.tar.gz",
+  "size_bytes": 26813732,
+  "sha256": "e84e2e880dfe36cb3dd4639b294489dceda0f5861e0ac39e2475bd1fbc6a04fa",
+  "raw_workspace": "/tmp/qt-perf-20261028-2r2cjsih",
+  "structure_cases": 36,
+  "formal_service_runs": 15,
+  "zero_delay_diagnostic_runs": 3,
+  "stack_sample_diagnostic_runs": 1,
+  "baseline_raw_rows": 162000,
+  "baseline_measured_rows": 135000,
+  "core_files_unchanged": true,
+  "linux_perf_executed": false,
+  "note": "Native Mac thread stack samples include waiting; instrumentation diagnostic is separate from baseline"
+}

@@ -1,0 +1,39 @@
+Test project /Users/rickon/src/learn/quant_trade/build/perf-o2
+      Start  1: order_preparation
+ 1/17 Test  #1: order_preparation ................   Passed    1.27 sec
+      Start  2: engine_prepare
+ 2/17 Test  #2: engine_prepare ...................   Passed    0.55 sec
+      Start  3: engine_storage_ack
+ 3/17 Test  #3: engine_storage_ack ...............   Passed    0.99 sec
+      Start  4: order_pool
+ 4/17 Test  #4: order_pool .......................   Passed    0.70 sec
+      Start  5: spsc_queue
+ 5/17 Test  #5: spsc_queue .......................   Passed    0.53 sec
+      Start  6: storage_worker
+ 6/17 Test  #6: storage_worker ...................   Passed    0.62 sec
+      Start  7: engine_poll
+ 7/17 Test  #7: engine_poll ......................   Passed    0.71 sec
+      Start  8: engine_multi_order
+ 8/17 Test  #8: engine_multi_order ...............   Passed    0.54 sec
+      Start  9: order_report
+ 9/17 Test  #9: order_report .....................   Passed    0.52 sec
+      Start 10: engine_order_report
+10/17 Test #10: engine_order_report ..............   Passed    0.56 sec
+      Start 11: scripted_broker
+11/17 Test #11: scripted_broker ..................   Passed    0.53 sec
+      Start 12: trading_runtime
+12/17 Test #12: trading_runtime ..................   Passed    0.71 sec
+      Start 13: ipc_broker
+13/17 Test #13: ipc_broker .......................   Passed    0.53 sec
+      Start 14: unix_plan_server
+14/17 Test #14: unix_plan_server .................   Passed    0.53 sec
+      Start 15: recovery
+15/17 Test #15: recovery .........................   Passed    0.54 sec
+      Start 16: sqlite_storage
+16/17 Test #16: sqlite_storage ...................   Passed    0.66 sec
+      Start 17: python_bridge
+17/17 Test #17: python_bridge ....................   Passed    3.38 sec
+
+100% tests passed out of 17
+
+Total Test time (real) =  13.89 sec

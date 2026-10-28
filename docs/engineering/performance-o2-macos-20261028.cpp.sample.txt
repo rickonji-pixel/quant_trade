@@ -1,0 +1,570 @@
+Analysis of sampling cpp_trader (pid 31704) every 1 millisecond
+Process:         cpp_trader [31704]
+Path:            /Users/USER/*/cpp_trader
+Load Address:    0x100be0000
+Identifier:      cpp_trader
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  Python [31700]
+Target Type:     live task
+
+Date/Time:       2026-10-28 15:32:04.052 +0800
+Launch Time:     2026-10-28 15:32:00.836 +0800
+OS Version:      macOS 27.2 (26B5091g)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         2400K
+Physical footprint (peak):  2480K
+Idle exit:                  untracked
+----
+
+Call graph:
+    8900 Thread_2101174   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 8900 start  (in dyld) + 6688  [0x182503ef0]
+    +   8900 main  (in cpp_trader) + 8100  [0x100be31dc]  main.cpp:337
+    +     8607 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 1532  [0x100be9c08]  trading_runtime.cpp:303
+    +     ! 8599 std::this_thread::sleep_for(std::chrono::duration<long long, std::ratio<1l, 1000000000l>> const&)  (in libc++.1.dylib) + 84  [0x187586e84]
+    +     ! : 8490 nanosleep  (in libsystem_c.dylib) + 220  [0x1825fe054]
+    +     ! : | 8482 __semwait_signal  (in libsystem_kernel.dylib) + 8,0,...  [0x182596308,0x182596300,...]
+    +     ! : | 8 __semwait_signal  (in libsystem_kernel.dylib) + 28  [0x18259631c]
+    +     ! : |   4 cerror  (in libsystem_kernel.dylib) + 44  [0x1825945f8]
+    +     ! : |   ! 4 _pthread_exit_if_canceled  (in libsystem_pthread.dylib) + 4,0,...  [0x1825d195c,0x1825d1958,...]
+    +     ! : |   3 cerror  (in libsystem_kernel.dylib) + 0  [0x1825945cc]
+    +     ! : |   1 cerror  (in libsystem_kernel.dylib) + 52  [0x182594600]
+    +     ! : |     1 cerror_nocancel  (in libsystem_kernel.dylib) + 0  [0x1825935e0]
+    +     ! : 92 nanosleep  (in libsystem_c.dylib) + 116  [0x1825fdfec]
+    +     ! : | 89 clock_get_time  (in libsystem_kernel.dylib) + 116  [0x18259858c]
+    +     ! : | + 89 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x1825a58e0]
+    +     ! : | +   89 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x182592c20]
+    +     ! : | 3 clock_get_time  (in libsystem_kernel.dylib) + 0,288  [0x182598518,0x182598638]
+    +     ! : 12 nanosleep  (in libsystem_c.dylib) + 220,188  [0x1825fe054,0x1825fe034]
+    +     ! : 5 ???  (in <unknown binary>)  [0x18a114940]
+    +     ! 8 std::this_thread::sleep_for(std::chrono::duration<long long, std::ratio<1l, 1000000000l>> const&)  (in libc++.1.dylib) + 84  [0x187586e84]
+    +     188 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 536  [0x100be9824]  trading_runtime.cpp:236
+    +     ! 123 IpcBroker::poll_reports(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 92  [0x100bea788]  ipc_broker.cpp:0
+    +     ! : 122 IpcBroker::receive_one()  (in cpp_trader) + 76  [0x100bea55c]  ipc_broker.cpp:69
+    +     ! : | 121 __recvfrom  (in libsystem_kernel.dylib) + 8  [0x1825973c8]
+    +     ! : | 1 __recvfrom  (in libsystem_kernel.dylib) + 28  [0x1825973dc]
+    +     ! : |   1 _pthread_exit_if_canceled  (in libsystem_pthread.dylib) + 48  [0x1825d1988]
+    +     ! : 1 IpcBroker::receive_one()  (in cpp_trader) + 36  [0x100bea534]  ipc_broker.cpp:0
+    +     ! 63 IpcBroker::poll_reports(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 72  [0x100bea774]  ipc_broker.cpp:0
+    +     ! : 63 IpcBroker::flush_one()  (in cpp_trader) + 64  [0x100bea46c]  ipc_broker.cpp:52
+    +     ! :   63 __sendto  (in libsystem_kernel.dylib) + 8  [0x18259739c]
+    +     ! 1 IpcBroker::poll_reports(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 92  [0x100bea788]  ipc_broker.cpp:0
+    +     ! 1 IpcBroker::receive_one()  (in cpp_trader) + 360  [0x100bea678]  ipc_broker.cpp:98
+    +     72 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 744  [0x100be98f4]  trading_runtime.cpp:270
+    +     ! 40 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 108  [0x100beba58]  unix_plan_server.cpp:238
+    +     ! : 40 __accept  (in libsystem_kernel.dylib) + 8  [0x18259b734]
+    +     ! 13 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 476  [0x100bebbc8]  unix_plan_server.cpp:276
+    +     ! : 12 __sendto  (in libsystem_kernel.dylib) + 8  [0x18259739c]
+    +     ! : 1 DYLD-STUB$$send  (in cpp_trader) + 0  [0x100befccc]
+    +     ! 9 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 536  [0x100bebc04]  unix_plan_server.cpp:287
+    +     ! : 9 __recvfrom  (in libsystem_kernel.dylib) + 8  [0x1825973c8]
+    +     ! 3 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 612  [0x100bebc50]  unix_plan_server.cpp:302
+    +     ! : 3 UnixPlanServer::handle(ipc::Message const&, LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 100  [0x100beb5a4]  unix_plan_server.cpp:155
+    +     ! 2 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 248,260  [0x100bebae4,0x100bebaf0]  unix_plan_server.cpp:255
+    +     ! 1 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 0  [0x100beb9ec]  unix_plan_server.cpp:234
+    +     ! 1 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 404  [0x100bebb80]  unix_plan_server.cpp:260
+    +     ! : 1 ipc::encode(ipc::Message const&)  (in cpp_trader) + 0  [0x100be9d6c]  ipc_protocol.cpp:6
+    +     ! 1 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 456  [0x100bebbb4]  unix_plan_server.cpp:276
+    +     ! 1 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 580  [0x100bebc30]  unix_plan_server.cpp:297
+    +     ! : 1 ipc::decode(std::array<unsigned char, 80ul> const&)  (in cpp_trader) + 576  [0x100bea020]  ipc_protocol.cpp:23
+    +     ! 1 UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader) + 588  [0x100bebc38]  unix_plan_server.cpp:302
+    +     17 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 392  [0x100be9794]  trading_runtime.cpp:223
+    +     ! 12 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x1875835d4]
+    +     ! : 12 clock_gettime  (in libsystem_c.dylib) + 60  [0x1825ff100]
+    +     ! :   9 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x1825f11bc]
+    +     ! :   | 9 mach_continuous_time  (in libsystem_kernel.dylib) + 96,0  [0x182593070,0x182593010]
+    +     ! :   1 ???  (in <unknown binary>)  [0x18a115de0]
+    +     ! :   1 ???  (in <unknown binary>)  [0x18a115de8]
+    +     ! :   1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 12  [0x1825f1038]
+    +     ! 2 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 0  [0x1875835b8]
+    +     ! 1 ???  (in <unknown binary>)  [0x18a11e310]
+    +     ! 1 ???  (in <unknown binary>)  [0x18a11e31c]
+    +     ! 1 DYLD-STUB$$std::chrono::steady_clock::now()  (in cpp_trader) + 0  [0x100bef9fc]
+    +     6 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 676  [0x100be98b0]  trading_runtime.cpp:255
+    +     ! 3 Engine::submit_ready_orders(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 36  [0x100be8180]  engine.cpp:402
+    +     ! : 1 Engine::get_next_submission(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 16  [0x100be7f68]  engine.cpp:0
+    +     ! : 1 Engine::get_next_submission(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 0  [0x100be7f58]  engine.cpp:350
+    +     ! : 1 Engine::get_next_submission(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 104  [0x100be7fc0]  engine.cpp:351
+    +     ! 1 Engine::poll(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 220  [0x100be83f4]  engine.cpp:0
+    +     ! 1 Engine::poll(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 312  [0x100be8450]  engine.cpp:433
+    +     ! : 1 Engine::on_storage_ack(StorageAck const&, std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 308  [0x100be7bfc]  engine.cpp:255
+    +     ! 1 Engine::submit_ready_orders(std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 68  [0x100be81a0]  engine.cpp:407
+    +     !   1 IpcBroker::try_submit(Order const&)  (in cpp_trader) + 0  [0x100bea2d8]  ipc_broker.cpp:27
+    +     3 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 1532  [0x100be9c08]  trading_runtime.cpp:303
+    +     2 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 592  [0x100be985c]  trading_runtime.cpp:236
+    +     ! 2 Engine::on_order_report(BrokerOrderReport const&, std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 120  [0x100be8b18]  engine.cpp:480
+    +     2 std::this_thread::sleep_for(std::chrono::duration<long long, std::ratio<1l, 1000000000l>> const&)  (in libc++.1.dylib) + 120  [0x187586ea8]
+    +     1 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 828  [0x100be9948]  trading_runtime.cpp:277
+    +     ! 1 Engine::place(OrderLimits const&, long long, Side, long long, long long, std::chrono::time_point<std::chrono::steady_clock, std::chrono::duration<long long, std::ratio<1l, 1000000000l>>>)  (in cpp_trader) + 400  [0x100be70a8]  engine.cpp:83
+    +     !   1 Engine::prepare_with_all_reservations(OrderLimits const&, long long, Side, long long, long long) const  (in cpp_trader) + 60  [0x100be729c]  engine.cpp:114
+    +     !     1 prepare_order(AccountState const&, OrderLimits const&, long long, Side, long long, long long)  (in cpp_trader) + 72  [0x100be6238]  order_preparation.cpp:11
+    +     1 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 940  [0x100be99b8]  trading_runtime.cpp:277
+    +     ! 1 UnixPlanServer::on_plan_processed(TradePlan const&, PlaceResult, long long)  (in cpp_trader) + 12  [0x100beb9ac]  unix_plan_server.cpp:222
+    +     1 run_trading_loop(Engine&, BrokerReportSource&, LocalQueue<TradePlan, 64ul>&, std::atomic<bool> const&, TradingRunOptions, TradePlanSource*)  (in cpp_trader) + 1476  [0x100be9bd0]  trading_runtime.cpp:302
+    8900 Thread_2101177
+      8900 thread_start  (in libsystem_pthread.dylib) + 8  [0x1825d2cec]
+        8900 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x1825d7d00]
+          8900 std::__thread_proxy[abi:nqe220106]<std::tuple<std::unique_ptr<std::__thread_struct>, StorageWorker::StorageWorker(SpscQueue<StorageSnapshot, 16ul>&, SpscQueue<StorageAck, 16ul>&, std::basic_string<char>, StorageWorkerOptions)::$_0, std::stop_token>>(void*)  (in cpp_trader) + 232  [0x100bef5cc]  thread.h:169
+            8749 StorageWorker::run(std::stop_token, SqliteStorage&)  (in cpp_trader) + 304  [0x100bef3e8]  storage_worker.cpp:92
+            ! 8546 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 1384  [0x100bed75c]  sqlite_storage.cpp:440
+            ! : 8546 (anonymous namespace)::exec(sqlite3*, char const*)  (in cpp_trader) + 24  [0x100bed060]  sqlite_storage.cpp:130
+            ! :   8527 sqlite3_exec  (in libsqlite3.dylib) + 1772  [0x18c937cd4]
+            ! :   | 8473 sqlite3_step  (in libsqlite3.dylib) + 1028  [0x18c963490]
+            ! :   | + 8473 sqlite3VdbeExec  (in libsqlite3.dylib) + 51692  [0x18c9715fc]
+            ! :   | +   8473 sqlite3VdbeHalt  (in libsqlite3.dylib) + 1800  [0x18c94855c]
+            ! :   | +     8465 vdbeCommit  (in libsqlite3.dylib) + 1220  [0x18c977ebc]
+            ! :   | +     ! 8465 sqlite3BtreeCommitPhaseOne  (in libsqlite3.dylib) + 160  [0x18c978400]
+            ! :   | +     !   8464 sqlite3PagerCommitPhaseOne  (in libsqlite3.dylib) + 372  [0x18c98b0f4]
+            ! :   | +     !   : 8018 pagerWalFrames  (in libsqlite3.dylib) + 2280  [0x18c9f62ac]
+            ! :   | +     !   : | 8017 unixSync  (in libsqlite3.dylib) + 196  [0x18c98b664]
+            ! :   | +     !   : | + 8016 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! :   | +     !   : | + ! 8016 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! :   | +     !   : | + 1 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! :   | +     !   : | 1 unixSync  (in libsqlite3.dylib) + 120  [0x18c98b618]
+            ! :   | +     !   : 381 pagerWalFrames  (in libsqlite3.dylib) + 996  [0x18c9f5da8]
+            ! :   | +     !   : | 350 unixWrite  (in libsqlite3.dylib) + 176  [0x18c98b4c8]
+            ! :   | +     !   : | + 350 seekAndWrite  (in libsqlite3.dylib) + 496  [0x18c9e8bdc]
+            ! :   | +     !   : | +   350 guarded_pwrite_np  (in libsystem_kernel.dylib) + 8  [0x1825965c0]
+            ! :   | +     !   : | 20 walWriteOneFrame  (in libsqlite3.dylib) + 96  [0x18c9f6a80]
+            ! :   | +     !   : | + 20 walEncodeFrame  (in libsqlite3.dylib) + 204  [0x18c98b3f4]
+            ! :   | +     !   : | +   20 walChecksumBytes  (in libsqlite3.dylib) + 280,236,...  [0x18c9f698c,0x18c9f6960,...]
+            ! :   | +     !   : | 7 walWriteOneFrame  (in libsqlite3.dylib) + 112  [0x18c9f6a90]
+            ! :   | +     !   : | + 7 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x187574e14]
+            ! :   | +     !   : | 3 walWriteOneFrame  (in libsqlite3.dylib) + 120,20  [0x18c9f6a98,0x18c9f6a34]
+            ! :   | +     !   : | 1 unixWrite  (in libsqlite3.dylib) + 248  [0x18c98b510]
+            ! :   | +     !   : 41 pagerWalFrames  (in libsqlite3.dylib) + 1816  [0x18c9f60dc]
+            ! :   | +     !   : | 41 unixSync  (in libsqlite3.dylib) + 196  [0x18c98b664]
+            ! :   | +     !   : |   41 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! :   | +     !   : |     41 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! :   | +     !   : 9 pagerWalFrames  (in libsqlite3.dylib) + 2352  [0x18c9f62f4]
+            ! :   | +     !   : | 9 walLimitSize  (in libsqlite3.dylib) + 104  [0x18c9f6bf0]
+            ! :   | +     !   : |   9 unixTruncate  (in libsqlite3.dylib) + 200  [0x18c9a1b38]
+            ! :   | +     !   : |     9 ftruncate  (in libsystem_kernel.dylib) + 8  [0x18259645c]
+            ! :   | +     !   : 7 pagerWalFrames  (in libsqlite3.dylib) + 2396  [0x18c9f6320]
+            ! :   | +     !   : | 7 walIndexAppend  (in libsqlite3.dylib) + 552,488,...  [0x18c94cb3c,0x18c94cafc,...]
+            ! :   | +     !   : 4 pagerWalFrames  (in libsqlite3.dylib) + 2308  [0x18c9f62c8]
+            ! :   | +     !   : | 1 _xzm_free_main  (in libsystem_malloc.dylib) + 1152  [0x183f04578]
+            ! :   | +     !   : | 1 _xzm_xzone_free_freelist  (in libsystem_malloc.dylib) + 720  [0x183f01104]
+            ! :   | +     !   : | + 1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x1825930f8]
+            ! :   | +     !   : | 1 free  (in libsystem_malloc.dylib) + 0  [0x183ec96f0]
+            ! :   | +     !   : | 1 xzm_malloc_zone_try_free_default_main  (in libsystem_malloc.dylib) + 0  [0x183f0364c]
+            ! :   | +     !   : 3 pagerWalFrames  (in libsqlite3.dylib) + 960,2512  [0x18c9f5d84,0x18c9f6394]
+            ! :   | +     !   : 1 pagerWalFrames  (in libsqlite3.dylib) + 872  [0x18c9f5d2c]
+            ! :   | +     !   :   1 _xzm_xzone_malloc_small_freelist  (in libsystem_malloc.dylib) + 868  [0x183efc3a8]
+            ! :   | +     !   1 sqlite3PagerCommitPhaseOne  (in libsqlite3.dylib) + 316  [0x18c98b0bc]
+            ! :   | +     !     1 sqlite3PcacheDirtyList  (in libsqlite3.dylib) + 476  [0x18c9f5914]
+            ! :   | +     8 vdbeCommit  (in libsqlite3.dylib) + 1308  [0x18c977f14]
+            ! :   | +       5 sqlite3BtreeCommitPhaseTwo  (in libsqlite3.dylib) + 444  [0x18c97892c]
+            ! :   | +       : 5 pager_unlock  (in libsqlite3.dylib) + 500  [0x18c9795a8]
+            ! :   | +       :   5 unixShmLock  (in libsqlite3.dylib) + 532  [0x18c94c530]
+            ! :   | +       :     5 unixShmSystemLock  (in libsqlite3.dylib) + 204  [0x18c9ee348]
+            ! :   | +       :       5 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! :   | +       :         5 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! :   | +       3 sqlite3BtreeCommitPhaseTwo  (in libsqlite3.dylib) + 216  [0x18c978848]
+            ! :   | +         3 pager_end_transaction  (in libsqlite3.dylib) + 1696  [0x18c97920c]
+            ! :   | +           3 unixShmLock  (in libsqlite3.dylib) + 532  [0x18c94c530]
+            ! :   | +             3 unixShmSystemLock  (in libsqlite3.dylib) + 204  [0x18c9ee348]
+            ! :   | +               3 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! :   | +                 3 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! :   | 54 sqlite3_step  (in libsqlite3.dylib) + 4224  [0x18c96410c]
+            ! :   |   54 sqlite3WalDefaultHook  (in libsqlite3.dylib) + 80  [0x18c98b8c4]
+            ! :   |     53 sqlite3_wal_checkpoint_v2  (in libsqlite3.dylib) + 720  [0x18c9ce228]
+            ! :   |     ! 53 sqlite3BtreeCheckpoint  (in libsqlite3.dylib) + 324  [0x18ca84dd4]
+            ! :   |     !   28 sqlite3WalCheckpoint  (in libsqlite3.dylib) + 6008  [0x18c9a1a0c]
+            ! :   |     !   : 28 unixSync  (in libsqlite3.dylib) + 196  [0x18c98b664]
+            ! :   |     !   :   28 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! :   |     !   :     28 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! :   |     !   18 sqlite3WalCheckpoint  (in libsqlite3.dylib) + 5140  [0x18c9a16a8]
+            ! :   |     !   : 18 unixSync  (in libsqlite3.dylib) + 196  [0x18c98b664]
+            ! :   |     !   :   18 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! :   |     !   :     18 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! :   |     !   4 sqlite3WalCheckpoint  (in libsqlite3.dylib) + 5844  [0x18c9a1968]
+            ! :   |     !   : 4 unixWrite  (in libsqlite3.dylib) + 176  [0x18c98b4c8]
+            ! :   |     !   :   4 seekAndWrite  (in libsqlite3.dylib) + 496  [0x18c9e8bdc]
+            ! :   |     !   :     4 guarded_pwrite_np  (in libsystem_kernel.dylib) + 8  [0x1825965c0]
+            ! :   |     !   1 sqlite3WalCheckpoint  (in libsqlite3.dylib) + 3496  [0x18c9a103c]
+            ! :   |     !   : 1 unixShmLock  (in libsqlite3.dylib) + 320  [0x18c94c45c]
+            ! :   |     !   1 sqlite3WalCheckpoint  (in libsqlite3.dylib) + 5808  [0x18c9a1944]
+            ! :   |     !   : 1 unixRead  (in libsqlite3.dylib) + 228  [0x18c935c94]
+            ! :   |     !   :   1 seekAndRead  (in libsqlite3.dylib) + 72  [0x18c9e8920]
+            ! :   |     !   :     1 pread  (in libsystem_kernel.dylib) + 8  [0x182594648]
+            ! :   |     !   1 sqlite3WalCheckpoint  (in libsqlite3.dylib) + 5976  [0x18c9a19ec]
+            ! :   |     !     1 unixTruncate  (in libsqlite3.dylib) + 200  [0x18c9a1b38]
+            ! :   |     !       1 ftruncate  (in libsystem_kernel.dylib) + 8  [0x18259645c]
+            ! :   |     1 sqlite3_wal_checkpoint_v2  (in libsqlite3.dylib) + 344  [0x18c9ce0b0]
+            ! :   18 sqlite3_exec  (in libsqlite3.dylib) + 1796  [0x18c937cec]
+            ! :   | 18 sqlite3VdbeReset  (in libsqlite3.dylib) + 260  [0x18c947e48]
+            ! :   |   18 sqlite3_db_release_memory  (in libsqlite3.dylib) + 200  [0x18c9cb298]
+            ! :   |     18 purgeableCacheShrink  (in libsqlite3.dylib) + 100  [0x18ca83320]
+            ! :   |       18 mach_vm_purgable_control  (in libsystem_kernel.dylib) + 40  [0x182596610]
+            ! :   |         18 _kernelrpc_mach_vm_purgable_control_trap  (in libsystem_kernel.dylib) + 8,0  [0x182592a88,0x182592a80]
+            ! :   1 sqlite3_exec  (in libsqlite3.dylib) + 1752  [0x18c937cc0]
+            ! :     1 sqlite3LockAndPrepare  (in libsqlite3.dylib) + 224  [0x18c937fc4]
+            ! :       1 sqlite3Prepare  (in libsqlite3.dylib) + 1020  [0x18c93853c]
+            ! 109 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 104  [0x100bed25c]  sqlite_storage.cpp:346
+            ! : 102 sqlite3_exec  (in libsqlite3.dylib) + 1772  [0x18c937cd4]
+            ! : | 94 sqlite3_step  (in libsqlite3.dylib) + 1028  [0x18c963490]
+            ! : | + 90 sqlite3VdbeExec  (in libsqlite3.dylib) + 13500  [0x18c9680cc]
+            ! : | + ! 41 btreeBeginTrans  (in libsqlite3.dylib) + 804  [0x18c9f1138]
+            ! : | + ! : 41 sqlite3PagerSharedLock  (in libsqlite3.dylib) + 480  [0x18c9490a8]
+            ! : | + ! :   19 walTryBeginRead  (in libsqlite3.dylib) + 444  [0x18c94a12c]
+            ! : | + ! :   | 19 unixShmLock  (in libsqlite3.dylib) + 532  [0x18c94c530]
+            ! : | + ! :   |   19 unixShmSystemLock  (in libsqlite3.dylib) + 204  [0x18c9ee348]
+            ! : | + ! :   |     19 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! : | + ! :   |       19 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! : | + ! :   12 walTryBeginRead  (in libsqlite3.dylib) + 2104  [0x18c94a7a8]
+            ! : | + ! :   | 12 unixShmLock  (in libsqlite3.dylib) + 848  [0x18c94c66c]
+            ! : | + ! :   |   12 unixShmSystemLock  (in libsqlite3.dylib) + 204  [0x18c9ee348]
+            ! : | + ! :   |     12 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! : | + ! :   |       12 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! : | + ! :   10 walTryBeginRead  (in libsqlite3.dylib) + 968  [0x18c94a338]
+            ! : | + ! :     10 unixShmLock  (in libsqlite3.dylib) + 684  [0x18c94c5c8]
+            ! : | + ! :       10 unixShmSystemLock  (in libsqlite3.dylib) + 204  [0x18c9ee348]
+            ! : | + ! :         10 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! : | + ! :           10 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! : | + ! 31 btreeBeginTrans  (in libsqlite3.dylib) + 836  [0x18c9f1158]
+            ! : | + ! : 31 getPageNormal  (in libsqlite3.dylib) + 72  [0x18c9f230c]
+            ! : | + ! :   31 purgeableCacheFetch  (in libsqlite3.dylib) + 108  [0x18c94cff8]
+            ! : | + ! :     30 purgeableCachePagePin  (in libsqlite3.dylib) + 196  [0x18ca84654]
+            ! : | + ! :     | 30 purgeableCacheRetainChunk  (in libsqlite3.dylib) + 104  [0x18c94d7f8]
+            ! : | + ! :     |   29 mach_vm_purgable_control  (in libsystem_kernel.dylib) + 40  [0x182596610]
+            ! : | + ! :     |   + 29 _kernelrpc_mach_vm_purgable_control_trap  (in libsystem_kernel.dylib) + 8  [0x182592a88]
+            ! : | + ! :     |   1 vm_purgable_control  (in libsystem_kernel.dylib) + 0  [0x1825965e4]
+            ! : | + ! :     1 purgeableCachePagePin  (in libsqlite3.dylib) + 368  [0x18ca84700]
+            ! : | + ! 13 btreeBeginTrans  (in libsqlite3.dylib) + 2024  [0x18c9f15fc]
+            ! : | + ! : 13 unixShmLock  (in libsqlite3.dylib) + 684  [0x18c94c5c8]
+            ! : | + ! :   12 unixShmSystemLock  (in libsqlite3.dylib) + 156  [0x18c9ee318]
+            ! : | + ! :   | 12 fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+            ! : | + ! :   |   12 __fcntl  (in libsystem_kernel.dylib) + 8  [0x1825938b8]
+            ! : | + ! :   1 unixShmSystemLock  (in libsqlite3.dylib) + 120  [0x18c9ee2f4]
+            ! : | + ! 4 btreeBeginTrans  (in libsqlite3.dylib) + 1096,2024,...  [0x18c9f125c,0x18c9f15fc,...]
+            ! : | + ! 1 btreeBeginTrans  (in libsqlite3.dylib) + 664  [0x18c9f10ac]
+            ! : | + !   1 sqlite3PagerBegin  (in libsqlite3.dylib) + 0  [0x18c9e6554]
+            ! : | + 2 sqlite3VdbeExec  (in libsqlite3.dylib) + 51692  [0x18c9715fc]
+            ! : | + ! 2 sqlite3VdbeHalt  (in libsqlite3.dylib) + 1224,2852  [0x18c94831c,0x18c948978]
+            ! : | + 2 sqlite3VdbeExec  (in libsqlite3.dylib) + 27944,30212  [0x18c96b938,0x18c96c214]
+            ! : | 7 sqlite3_step  (in libsqlite3.dylib) + 3984  [0x18c96401c]
+            ! : | + 3 checkProfileCallback  (in libsqlite3.dylib) + 576  [0x18c9be65c]
+            ! : | + ! 2 os_log_type_enabled  (in libsystem_trace.dylib) + 64  [0x187509944]
+            ! : | + ! : 1 ???  (in <unknown binary>)  [0x18a12f3f8]
+            ! : | + ! : 1 _os_trace_prefs_and_mode_refresh_slow  (in libsystem_trace.dylib) + 336  [0x187508150]
+            ! : | + ! :   1 _dispatch_is_multithreaded  (in libdispatch.dylib) + 0  [0x18752b244]
+            ! : | + ! 1 os_log_type_enabled  (in libsystem_trace.dylib) + 132  [0x187509988]
+            ! : | + 3 checkProfileCallback  (in libsqlite3.dylib) + 292,2920  [0x18c9be540,0x18c9bef84]
+            ! : | + 1 checkProfileCallback  (in libsqlite3.dylib) + 2372  [0x18c9bed60]
+            ! : | +   1 os_signpost_enabled  (in libsystem_trace.dylib) + 0  [0x18750971c]
+            ! : | 1 sqlite3_step  (in libsqlite3.dylib) + 416  [0x18c96322c]
+            ! : |   1 sqlite3_step  (in libsqlite3.dylib) + 908  [0x18c963418]
+            ! : 4 sqlite3_exec  (in libsqlite3.dylib) + 1752  [0x18c937cc0]
+            ! : | 4 sqlite3LockAndPrepare  (in libsqlite3.dylib) + 224  [0x18c937fc4]
+            ! : |   4 sqlite3Prepare  (in libsqlite3.dylib) + 600  [0x18c938398]
+            ! : |     2 sqlite3RunParser  (in libsqlite3.dylib) + 908,2204  [0x18c938f48,0x18c939458]
+            ! : |     1 sqlite3RunParser  (in libsqlite3.dylib) + 880  [0x18c938f2c]
+            ! : |     + 1 yy_reduce  (in libsqlite3.dylib) + 8140  [0x18c93c0b4]
+            ! : |     +   1 sqlite3BeginTransaction  (in libsqlite3.dylib) + 128  [0x18c97d2d4]
+            ! : |     1 yy_reduce  (in libsqlite3.dylib) + 10132  [0x18c93c87c]
+            ! : 2 sqlite3_exec  (in libsqlite3.dylib) + 1816  [0x18c937d00]
+            ! : | 2 sqlite3VdbeDelete  (in libsqlite3.dylib) + 1196  [0x18c9b4c48]
+            ! : 1 sqlite3_exec  (in libsqlite3.dylib) + 1896  [0x18c937d50]
+            ! 38 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 324  [0x100bed338]  sqlite_storage.cpp:352
+            ! : 26 (anonymous namespace)::read_snapshot(sqlite3_stmt*, std::optional<StorageSnapshot>&)  (in cpp_trader) + 56  [0x100beda18]  sqlite_storage.cpp:93
+            ! : | 24 sqlite3_step  (in libsqlite3.dylib) + 1028  [0x18c963490]
+            ! : | + 18 sqlite3VdbeExec  (in libsqlite3.dylib) + 7764  [0x18c966a64]
+            ! : | + ! 13 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 456  [0x18c9fefb8]
+            ! : | + ! : 13 moveToChild  (in libsqlite3.dylib) + 132  [0x18c972354]
+            ! : | + ! :   13 getAndInitPage  (in libsqlite3.dylib) + 116  [0x18ca040fc]
+            ! : | + ! :     13 getPageNormal  (in libsqlite3.dylib) + 72  [0x18c9f230c]
+            ! : | + ! :       13 purgeableCacheFetch  (in libsqlite3.dylib) + 108  [0x18c94cff8]
+            ! : | + ! :         13 purgeableCachePagePin  (in libsqlite3.dylib) + 196  [0x18ca84654]
+            ! : | + ! :           13 purgeableCacheRetainChunk  (in libsqlite3.dylib) + 104  [0x18c94d7f8]
+            ! : | + ! :             13 mach_vm_purgable_control  (in libsystem_kernel.dylib) + 40  [0x182596610]
+            ! : | + ! :               13 _kernelrpc_mach_vm_purgable_control_trap  (in libsystem_kernel.dylib) + 8  [0x182592a88]
+            ! : | + ! 2 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 312  [0x18c9fef28]
+            ! : | + ! : 2 sqlite3GetVarint  (in libsqlite3.dylib) + 28,56  [0x18c972618,0x18c972634]
+            ! : | + ! 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 76  [0x18c9fee3c]
+            ! : | + ! : 1 moveToRoot  (in libsqlite3.dylib) + 744  [0x18c972114]
+            ! : | + ! :   1 getAndInitPage  (in libsqlite3.dylib) + 116  [0x18ca040fc]
+            ! : | + ! :     1 getPageNormal  (in libsqlite3.dylib) + 72  [0x18c9f230c]
+            ! : | + ! :       1 purgeableCacheFetch  (in libsqlite3.dylib) + 108  [0x18c94cff8]
+            ! : | + ! :         1 purgeableCachePagePin  (in libsqlite3.dylib) + 196  [0x18ca84654]
+            ! : | + ! :           1 purgeableCacheRetainChunk  (in libsqlite3.dylib) + 1124  [0x18c94dbf4]
+            ! : | + ! 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 196  [0x18c9feeb4]
+            ! : | + ! : 1 sqlite3GetVarint  (in libsqlite3.dylib) + 0  [0x18c9725fc]
+            ! : | + ! 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 312  [0x18c9fef28]
+            ! : | + 3 sqlite3VdbeExec  (in libsqlite3.dylib) + 14432,14396  [0x18c968470,0x18c96844c]
+            ! : | + 2 sqlite3VdbeExec  (in libsqlite3.dylib) + 51060  [0x18c971384]
+            ! : | + ! 1 sqlite3VdbeHalt  (in libsqlite3.dylib) + 148  [0x18c947ee8]
+            ! : | + ! : 1 sqlite3VdbeFreeCursorNN  (in libsqlite3.dylib) + 476  [0x18c9f9674]
+            ! : | + ! :   1 btreeReleaseAllCursorPages  (in libsqlite3.dylib) + 188  [0x18c9f7500]
+            ! : | + ! :     1 purgeableCacheUnpin  (in libsqlite3.dylib) + 208  [0x18c975100]
+            ! : | + ! 1 sqlite3VdbeHalt  (in libsqlite3.dylib) + 932  [0x18c9481f8]
+            ! : | + 1 sqlite3VdbeHalt  (in libsqlite3.dylib) + 2980  [0x18c9489f8]
+            ! : | 1 sqlite3_step  (in libsqlite3.dylib) + 416  [0x18c96322c]
+            ! : | + 1 sqlite3_step  (in libsqlite3.dylib) + 736  [0x18c96336c]
+            ! : | 1 sqlite3_step  (in libsqlite3.dylib) + 3984  [0x18c96401c]
+            ! : |   1 checkProfileCallback  (in libsqlite3.dylib) + 640  [0x18c9be69c]
+            ! : |     1 os_log_type_enabled  (in libsystem_trace.dylib) + 64  [0x187509944]
+            ! : |       1 ???  (in <unknown binary>)  [0x18a115088]
+            ! : 10 (anonymous namespace)::read_snapshot(sqlite3_stmt*, std::optional<StorageSnapshot>&)  (in cpp_trader) + 336  [0x100bedb30]  sqlite_storage.cpp:127
+            ! : | 8 sqlite3_reset  (in libsqlite3.dylib) + 68  [0x18c98c3c4]
+            ! : | + 8 sqlite3VdbeReset  (in libsqlite3.dylib) + 260  [0x18c947e48]
+            ! : | +   8 sqlite3_db_release_memory  (in libsqlite3.dylib) + 200  [0x18c9cb298]
+            ! : | +     8 purgeableCacheShrink  (in libsqlite3.dylib) + 100  [0x18ca83320]
+            ! : | +       8 mach_vm_purgable_control  (in libsystem_kernel.dylib) + 40  [0x182596610]
+            ! : | +         8 _kernelrpc_mach_vm_purgable_control_trap  (in libsystem_kernel.dylib) + 8  [0x182592a88]
+            ! : | 2 sqlite3_reset  (in libsqlite3.dylib) + 60  [0x18c98c3bc]
+            ! : |   2 checkProfileCallback  (in libsqlite3.dylib) + 184,228  [0x18c9be4d4,0x18c9be500]
+            ! : 2 (anonymous namespace)::read_snapshot(sqlite3_stmt*, std::optional<StorageSnapshot>&)  (in cpp_trader) + 344  [0x100bedb38]  sqlite_storage.cpp:127
+            ! :   1 DYLD-STUB$$sqlite3_clear_bindings  (in cpp_trader) + 4  [0x100befd30]
+            ! :   1 sqlite3_clear_bindings  (in libsqlite3.dylib) + 176  [0x18c98c4e8]
+            ! 16 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 1332  [0x100bed728]  sqlite_storage.cpp:434
+            ! : 16 sqlite3_step  (in libsqlite3.dylib) + 1028  [0x18c963490]
+            ! :   6 sqlite3VdbeExec  (in libsqlite3.dylib) + 496,520,...  [0x18c964e00,0x18c964e18,...]
+            ! :   3 sqlite3VdbeExec  (in libsqlite3.dylib) + 7764  [0x18c966a64]
+            ! :   | 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 196  [0x18c9feeb4]
+            ! :   | + 1 sqlite3GetVarint  (in libsqlite3.dylib) + 0  [0x18c9725fc]
+            ! :   | 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 456  [0x18c9fefb8]
+            ! :   | + 1 moveToChild  (in libsqlite3.dylib) + 132  [0x18c972354]
+            ! :   | +   1 getAndInitPage  (in libsqlite3.dylib) + 116  [0x18ca040fc]
+            ! :   | +     1 getPageNormal  (in libsqlite3.dylib) + 72  [0x18c9f230c]
+            ! :   | +       1 purgeableCacheFetch  (in libsqlite3.dylib) + 1840  [0x18c94d6bc]
+            ! :   | 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 196  [0x18c9feeb4]
+            ! :   3 sqlite3VdbeExec  (in libsqlite3.dylib) + 51060  [0x18c971384]
+            ! :   | 2 sqlite3VdbeHalt  (in libsqlite3.dylib) + 1168,1184  [0x18c9482e4,0x18c9482f4]
+            ! :   | 1 sqlite3VdbeHalt  (in libsqlite3.dylib) + 148  [0x18c947ee8]
+            ! :   |   1 sqlite3VdbeFreeCursorNN  (in libsqlite3.dylib) + 504  [0x18c9f9690]
+            ! :   |     1 btreeReleaseAllCursorPages  (in libsqlite3.dylib) + 52  [0x18c9f7478]
+            ! :   |       1 purgeableCacheUnpin  (in libsqlite3.dylib) + 128  [0x18c9750b0]
+            ! :   2 sqlite3VdbeExec  (in libsqlite3.dylib) + 17096  [0x18c968ed8]
+            ! :   | 2 sqlite3BtreeInsert  (in libsqlite3.dylib) + 644  [0x18c989eb4]
+            ! :   |   2 sqlite3BtreeIndexMoveto  (in libsqlite3.dylib) + 272  [0x18c9ff1b0]
+            ! :   |     1 moveToRoot  (in libsqlite3.dylib) + 744  [0x18c972114]
+            ! :   |     + 1 getAndInitPage  (in libsqlite3.dylib) + 116  [0x18ca040fc]
+            ! :   |     +   1 getPageNormal  (in libsqlite3.dylib) + 72  [0x18c9f230c]
+            ! :   |     +     1 purgeableCacheFetch  (in libsqlite3.dylib) + 108  [0x18c94cff8]
+            ! :   |     +       1 purgeableCachePagePin  (in libsqlite3.dylib) + 196  [0x18ca84654]
+            ! :   |     +         1 purgeableCacheRetainChunk  (in libsqlite3.dylib) + 20  [0x18c94d7a4]
+            ! :   |     1 moveToRoot  (in libsqlite3.dylib) + 24  [0x18c971e44]
+            ! :   1 sqlite3VdbeExec  (in libsqlite3.dylib) + 16656  [0x18c968d20]
+            ! :   | 1 applyAffinity  (in libsqlite3.dylib) + 0  [0x18c98638c]
+            ! :   1 sqlite3VdbeExec  (in libsqlite3.dylib) + 28416  [0x18c96bb10]
+            ! :     1 ???  (in <unknown binary>)  [0x1920ea008]
+            ! 14 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 748  [0x100bed4e0]  sqlite_storage.cpp:387
+            ! : 13 sqlite3_step  (in libsqlite3.dylib) + 1028  [0x18c963490]
+            ! : | 6 sqlite3VdbeExec  (in libsqlite3.dylib) + 7764  [0x18c966a64]
+            ! : | + 4 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 456  [0x18c9fefb8]
+            ! : | + ! 4 moveToChild  (in libsqlite3.dylib) + 132  [0x18c972354]
+            ! : | + !   4 getAndInitPage  (in libsqlite3.dylib) + 116  [0x18ca040fc]
+            ! : | + !     4 getPageNormal  (in libsqlite3.dylib) + 72  [0x18c9f230c]
+            ! : | + !       4 purgeableCacheFetch  (in libsqlite3.dylib) + 108  [0x18c94cff8]
+            ! : | + !         4 purgeableCachePagePin  (in libsqlite3.dylib) + 196  [0x18ca84654]
+            ! : | + !           4 purgeableCacheRetainChunk  (in libsqlite3.dylib) + 104  [0x18c94d7f8]
+            ! : | + !             4 mach_vm_purgable_control  (in libsystem_kernel.dylib) + 40  [0x182596610]
+            ! : | + !               4 _kernelrpc_mach_vm_purgable_control_trap  (in libsystem_kernel.dylib) + 8  [0x182592a88]
+            ! : | + 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 76  [0x18c9fee3c]
+            ! : | + ! 1 moveToRoot  (in libsqlite3.dylib) + 744  [0x18c972114]
+            ! : | + !   1 getAndInitPage  (in libsqlite3.dylib) + 28  [0x18ca040a4]
+            ! : | + 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 260  [0x18c9feef4]
+            ! : | 3 sqlite3VdbeExec  (in libsqlite3.dylib) + 496,11664,...  [0x18c964e00,0x18c9679a0,...]
+            ! : | 2 sqlite3VdbeExec  (in libsqlite3.dylib) + 28416  [0x18c96bb10]
+            ! : | + 1 sqlite3BtreeInsert  (in libsqlite3.dylib) + 2188  [0x18c98a4bc]
+            ! : | + ! 1 _platform_memmove  (in libsystem_platform.dylib) + 436  [0x187574f14]
+            ! : | + 1 sqlite3BtreeInsert  (in libsqlite3.dylib) + 3056  [0x18c98a820]
+            ! : | +   1 _platform_memmove  (in libsystem_platform.dylib) + 452  [0x187574f24]
+            ! : | 1 sqlite3VdbeExec  (in libsqlite3.dylib) + 16656  [0x18c968d20]
+            ! : | + 1 applyAffinity  (in libsqlite3.dylib) + 204  [0x18c986458]
+            ! : | 1 sqlite3VdbeExec  (in libsqlite3.dylib) + 51060  [0x18c971384]
+            ! : |   1 sqlite3VdbeHalt  (in libsqlite3.dylib) + 148  [0x18c947ee8]
+            ! : |     1 sqlite3VdbeFreeCursorNN  (in libsqlite3.dylib) + 476  [0x18c9f9674]
+            ! : |       1 btreeReleaseAllCursorPages  (in libsqlite3.dylib) + 176  [0x18c9f74f4]
+            ! : 1 sqlite3_step  (in libsqlite3.dylib) + 416  [0x18c96322c]
+            ! :   1 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x182593070]
+            ! 10 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 972  [0x100bed5c0]  sqlite_storage.cpp:408
+            ! : 8 sqlite3_step  (in libsqlite3.dylib) + 1028  [0x18c963490]
+            ! : | 4 sqlite3VdbeExec  (in libsqlite3.dylib) + 520,12012,...  [0x18c964e18,0x18c967afc,...]
+            ! : | 2 sqlite3VdbeExec  (in libsqlite3.dylib) + 51060  [0x18c971384]
+            ! : | + 2 sqlite3VdbeHalt  (in libsqlite3.dylib) + 1196,2380  [0x18c948300,0x18c9487a0]
+            ! : | 1 sqlite3VdbeExec  (in libsqlite3.dylib) + 28416  [0x18c96bb10]
+            ! : | + 1 sqlite3BtreeInsert  (in libsqlite3.dylib) + 2712  [0x18c98a6c8]
+            ! : | +   1 freeSpace  (in libsqlite3.dylib) + 588  [0x18ca06918]
+            ! : | 1 sqlite3_step  (in libsqlite3.dylib) + 1052  [0x18c9634a8]
+            ! : 1 DYLD-STUB$$sqlite3_step  (in cpp_trader) + 4  [0x100befdcc]
+            ! : 1 sqlite3_step  (in libsqlite3.dylib) + 3984  [0x18c96401c]
+            ! :   1 checkProfileCallback  (in libsqlite3.dylib) + 2372  [0x18c9bed60]
+            ! :     1 os_signpost_enabled  (in libsystem_trace.dylib) + 56  [0x187509754]
+            ! :       1 ???  (in <unknown binary>)  [0x18a115088]
+            ! 6 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 564  [0x100bed428]  sqlite_storage.cpp:365
+            ! : 5 sqlite3_step  (in libsqlite3.dylib) + 1028  [0x18c963490]
+            ! : | 2 sqlite3VdbeExec  (in libsqlite3.dylib) + 7764  [0x18c966a64]
+            ! : | + 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 76  [0x18c9fee3c]
+            ! : | + ! 1 moveToRoot  (in libsqlite3.dylib) + 744  [0x18c972114]
+            ! : | + !   1 getAndInitPage  (in libsqlite3.dylib) + 116  [0x18ca040fc]
+            ! : | + !     1 getPageNormal  (in libsqlite3.dylib) + 72  [0x18c9f230c]
+            ! : | + !       1 purgeableCacheFetch  (in libsqlite3.dylib) + 1840  [0x18c94d6bc]
+            ! : | + 1 sqlite3BtreeTableMoveto  (in libsqlite3.dylib) + 196  [0x18c9feeb4]
+            ! : | 2 sqlite3VdbeExec  (in libsqlite3.dylib) + 11468,22196  [0x18c9678dc,0x18c96a2c4]
+            ! : | 1 sqlite3_step  (in libsqlite3.dylib) + 6956  [0x18c964bb8]
+            ! : 1 sqlite3_step  (in libsqlite3.dylib) + 416  [0x18c96322c]
+            ! :   1 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x182593070]
+            ! 3 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 720  [0x100bed4c4]  sqlite_storage.cpp:384
+            ! : 3 sqlite3_bind_int64  (in libsqlite3.dylib) + 12,128,...  [0x18c990c2c,0x18c990ca0,...]
+            ! 2 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 1368  [0x100bed74c]  sqlite_storage.cpp:438
+            ! : 1 (anonymous namespace)::Reset::~Reset()  (in cpp_trader) + 24  [0x100bedbb8]  sqlite_storage.cpp:81
+            ! : | 1 sqlite3_reset  (in libsqlite3.dylib) + 60  [0x18c98c3bc]
+            ! : |   1 checkProfileCallback  (in libsqlite3.dylib) + 2372  [0x18c9bed60]
+            ! : |     1 os_signpost_enabled  (in libsystem_trace.dylib) + 56  [0x187509754]
+            ! : |       1 _os_trace_prefs_and_mode_refresh_slow  (in libsystem_trace.dylib) + 64  [0x187508040]
+            ! : |         1 ???  (in <unknown binary>)  [0x18a115d98]
+            ! : 1 (anonymous namespace)::Reset::~Reset()  (in cpp_trader) + 32  [0x100bedbc0]  sqlite_storage.cpp:81
+            ! :   1 sqlite3_clear_bindings  (in libsqlite3.dylib) + 152  [0x18c98c4d0]
+            ! 1 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 252  [0x100bed2f0]  sqlite_storage.cpp:350
+            ! : 1 sqlite3_bind_int64  (in libsqlite3.dylib) + 52  [0x18c990c54]
+            ! :   1 vdbeUnbind  (in libsqlite3.dylib) + 0  [0x18c98dd00]
+            ! 1 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 608  [0x100bed454]  sqlite_storage.cpp:370
+            ! : 1 (anonymous namespace)::Reset::~Reset()  (in cpp_trader) + 24  [0x100bedbb8]  sqlite_storage.cpp:81
+            ! :   1 sqlite3_reset  (in libsqlite3.dylib) + 68  [0x18c98c3c4]
+            ! :     1 sqlite3VdbeReset  (in libsqlite3.dylib) + 60  [0x18c947d80]
+            ! 1 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 704  [0x100bed4b4]  sqlite_storage.cpp:384
+            ! 1 SqliteStorage::save(StorageSnapshot const&)  (in cpp_trader) + 768  [0x100bed4f4]  sqlite_storage.cpp:389
+            ! : 1 (anonymous namespace)::Reset::~Reset()  (in cpp_trader) + 24  [0x100bedbb8]  sqlite_storage.cpp:81
+            ! :   1 sqlite3_reset  (in libsqlite3.dylib) + 60  [0x18c98c3bc]
+            ! :     1 checkProfileCallback  (in libsqlite3.dylib) + 576  [0x18c9be65c]
+            ! :       1 os_log_type_enabled  (in libsystem_trace.dylib) + 64  [0x187509944]
+            ! :         1 ???  (in <unknown binary>)  [0x18a114948]
+            ! 1 sqlite3_bind_int64  (in libsqlite3.dylib) + 64  [0x18c990c60]
+            150 StorageWorker::run(std::stop_token, SqliteStorage&)  (in cpp_trader) + 220  [0x100bef394]  storage_worker.cpp:88
+            ! 150 std::this_thread::sleep_for(std::chrono::duration<long long, std::ratio<1l, 1000000000l>> const&)  (in libc++.1.dylib) + 84  [0x187586e84]
+            !   147 nanosleep  (in libsystem_c.dylib) + 220  [0x1825fe054]
+            !   : 147 __semwait_signal  (in libsystem_kernel.dylib) + 8  [0x182596308]
+            !   3 nanosleep  (in libsystem_c.dylib) + 116  [0x1825fdfec]
+            !     3 clock_get_time  (in libsystem_kernel.dylib) + 116  [0x18259858c]
+            !       3 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x1825a58e0]
+            !         3 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x182592c20]
+            1 StorageWorker::run(std::stop_token, SqliteStorage&)  (in cpp_trader) + 304  [0x100bef3e8]  storage_worker.cpp:92
+
+Total number in stack (recursive counted multiple, when >=5):
+        10       __fcntl  (in libsystem_kernel.dylib) + 0  [0x1825938b0]
+        10       fcntl  (in libsystem_kernel.dylib) + 88  [0x182593758]
+        7       getPageNormal  (in libsqlite3.dylib) + 72  [0x18c9f230c]
+        7       sqlite3_step  (in libsqlite3.dylib) + 1028  [0x18c963490]
+        6       getAndInitPage  (in libsqlite3.dylib) + 116  [0x18ca040fc]
+        6       sqlite3VdbeExec  (in libsqlite3.dylib) + 0  [0x18c964c10]
+        5       _kernelrpc_mach_vm_purgable_control_trap  (in libsystem_kernel.dylib) + 0  [0x182592a80]
+        5       mach_vm_purgable_control  (in libsystem_kernel.dylib) + 40  [0x182596610]
+        5       purgeableCacheFetch  (in libsqlite3.dylib) + 108  [0x18c94cff8]
+        5       purgeableCachePagePin  (in libsqlite3.dylib) + 196  [0x18ca84654]
+        5       sqlite3VdbeHalt  (in libsqlite3.dylib) + 0  [0x18c947e54]
+        5       unixShmSystemLock  (in libsqlite3.dylib) + 204  [0x18c9ee348]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __semwait_signal  (in libsystem_kernel.dylib)        8629
+        __fcntl  (in libsystem_kernel.dylib)        8164
+        guarded_pwrite_np  (in libsystem_kernel.dylib)        354
+        __recvfrom  (in libsystem_kernel.dylib)        130
+        mach_msg2_trap  (in libsystem_kernel.dylib)        92
+        __sendto  (in libsystem_kernel.dylib)        75
+        _kernelrpc_mach_vm_purgable_control_trap  (in libsystem_kernel.dylib)        72
+        __accept  (in libsystem_kernel.dylib)        40
+        sqlite3VdbeExec  (in libsqlite3.dylib)        20
+        walChecksumBytes  (in libsqlite3.dylib)        20
+        nanosleep  (in libsystem_c.dylib)        12
+        mach_continuous_time  (in libsystem_kernel.dylib)        11
+        ftruncate  (in libsystem_kernel.dylib)        10
+        std::this_thread::sleep_for(std::chrono::duration<long long, std::ratio<1l, 1000000000l>> const&)  (in libc++.1.dylib)        10
+        _platform_memmove  (in libsystem_platform.dylib)        9
+        sqlite3VdbeHalt  (in libsqlite3.dylib)        8
+        walIndexAppend  (in libsqlite3.dylib)        7
+        ???  (in <unknown binary>)  [0x18a114940]        5
+        UnixPlanServer::poll_plans(LocalQueue<TradePlan, 64ul>&, Engine const&, bool)  (in cpp_trader)        5
+        _pthread_exit_if_canceled  (in libsystem_pthread.dylib)        5
+        checkProfileCallback  (in libsqlite3.dylib)        5
+
+Binary Images:
+       0x100be0000 -        0x100bf2d6b +cpp_trader (0) <A3A385A8-5A77-3835-BB07-F9FAEAA891AE> /Users/*/cpp_trader
+       0x182450000 -        0x18249f5f7  libobjc.A.dylib (973.1) <1DFB0427-B62D-3CE0-AF31-83460904772E> /usr/lib/libobjc.A.dylib
+       0x1824a0000 -        0x1824aa23f  libsharedcache.dylib (0) <A1129C59-721C-37AF-B94E-F16D9E3AA647> /usr/lib/libsharedcache.dylib
+       0x1824ab000 -        0x1824d1e4b  libdyld.dylib (27102) <01BAB6DB-1A04-37D4-8259-6529FC76B266> /usr/lib/system/libdyld.dylib
+       0x1824d2000 -        0x18259199f  dyld (1.0.0 - 27102) <197124E5-DB6E-3D5F-A621-1206166A17F3> /usr/lib/dyld
+       0x182592000 -        0x1825d0a5b  libsystem_kernel.dylib (13432.40.162) <6C76CC0E-F153-3DB7-89FD-4E4B986081E9> /usr/lib/system/libsystem_kernel.dylib
+       0x1825d1000 -        0x1825dd92b  libsystem_pthread.dylib (553.40.2) <D0A2264A-D61B-34EE-A71D-0E8DBCE5ECD2> /usr/lib/system/libsystem_pthread.dylib
+       0x1825de000 -        0x1825efb8b  libsystem_notify.dylib (368) <E5590987-541D-3885-9456-19C3D797CC13> /usr/lib/system/libsystem_notify.dylib
+       0x1825f0000 -        0x182672cd3  libsystem_c.dylib (1786.40.6) <1ECB056A-B3F4-34DE-9ADC-443F8E3BA5F0> /usr/lib/system/libsystem_c.dylib
+       0x183ec8000 -        0x183f1e0d7  libsystem_malloc.dylib (886.40.15) <91B9197C-C4A2-36E9-B799-6EA928FF227E> /usr/lib/system/libsystem_malloc.dylib
+       0x183f1f000 -        0x183f28b13  libsystem_darwin.dylib (1786.40.6) <56D9F8B5-4E94-3855-9A13-E92D6BCDBFD6> /usr/lib/system/libsystem_darwin.dylib
+       0x186b9e000 -        0x186bf3127  libxpc.dylib (3298.40.20) <15C9C2F6-10A9-32A1-B386-EC80F8046521> /usr/lib/system/libxpc.dylib
+       0x186bf4000 -        0x186ca9647  libcorecrypto.dylib (2109.40.18) <9ED0C9D0-E92E-338E-B49C-E63BDAF42A51> /usr/lib/system/libcorecrypto.dylib
+       0x186caa000 -        0x186cd8903  libsystem_info.dylib (603) <B84BFB80-D4D5-3A0B-B312-EC49AF684F09> /usr/lib/system/libsystem_info.dylib
+       0x186cd9000 -        0x186cf2eff  libc++abi.dylib (2200.32) <41DBCA76-A803-313E-8F16-A1D51812A8D4> /usr/lib/libc++abi.dylib
+       0x18739f000 -        0x1873a51e7  libsystem_coreservices.dylib (203) <001E628B-B645-3B80-A6A6-49B18A894A9F> /usr/lib/system/libsystem_coreservices.dylib
+       0x187505000 -        0x18752505b  libsystem_trace.dylib (1966.40.15.0.2) <921E08D8-5DBE-3AA5-BB04-24E7697F89B4> /usr/lib/system/libsystem_trace.dylib
+       0x187526000 -        0x18752901f  libsystem_blocks.dylib (98.1) <5B9EE503-ADE8-32D8-8EE7-3F96F7FF8857> /usr/lib/system/libsystem_blocks.dylib
+       0x18752a000 -        0x1875701df  libdispatch.dylib (1605.40.4) <29387E4E-B15A-3719-B1F2-8CDF2759680B> /usr/lib/system/libdispatch.dylib
+       0x187571000 -        0x18757a4f3  libsystem_platform.dylib (402.40.3) <AD446127-A93A-3BC8-8FB2-1C2B9436738A> /usr/lib/system/libsystem_platform.dylib
+       0x18757b000 -        0x18757dd2b  libsystem_featureflags.dylib (111) <6451A169-E21E-374E-9676-25BBB8F8D763> /usr/lib/system/libsystem_featureflags.dylib
+       0x18757e000 -        0x187613033  libc++.1.dylib (2200.32) <3E07B51B-BFF0-3602-9278-6F56F70E0DAC> /usr/lib/libc++.1.dylib
+       0x18a04c000 -        0x18a04cf2f  libobjcMsgSend.dylib (973.1) <670683EF-34A3-3F0E-B693-CFC8E420D0DB> /usr/lib/objc/libobjcMsgSend.dylib
+       0x18c92f000 -        0x18cb290af  libsqlite3.dylib (408) <35B2A482-B5D0-3AA7-8469-5C00A52EC2B5> /usr/lib/libsqlite3.dylib
+       0x18cb2a000 -        0x18cb65bd7  libsystem_containermanager.dylib (833.40.16) <D315B77B-386C-336C-BCAA-B5E3D7E2082E> /usr/lib/system/libsystem_containermanager.dylib
+       0x18d10b000 -        0x18d122277  libsystem_asl.dylib (409.40.3) <81A5C5F8-EA12-3B3D-A301-222A1F94112F> /usr/lib/system/libsystem_asl.dylib
+       0x191b86000 -        0x191ba0e13  libsystem_networkextension.dylib (2365.40.1) <741FF4C2-AFCC-3BD8-878D-30A1B96E75C3> /usr/lib/system/libsystem_networkextension.dylib
+       0x191e0f000 -        0x191e15e03  libsystem_sandbox.dylib (3051.40.70) <985E4005-2EB6-36BF-8B01-F6AD9440E65E> /usr/lib/system/libsystem_sandbox.dylib
+       0x19204c000 -        0x19204cf2f  libobjcMsgSend1.dylib (973.1) <0F3CA161-DAB2-3E2C-8C2B-2E3CAEE17D36> /usr/lib/objc/libobjcMsgSend1.dylib
+       0x195ac6000 -        0x195acdedf  libsystem_symptoms.dylib (2394.40.15) <4E43BBED-9D67-3386-A406-18CF8FD0CEAD> /usr/lib/system/libsystem_symptoms.dylib
+       0x19a04c000 -        0x19a04cf2f  libobjcMsgSend2.dylib (973.1) <AEE438D4-AB53-3DAC-95B8-5F80EC4397C8> /usr/lib/objc/libobjcMsgSend2.dylib
+       0x19efbd000 -        0x19efc127f  libsystem_configuration.dylib (1453) <9E667037-A89F-314D-95A1-63987154ADFD> /usr/lib/system/libsystem_configuration.dylib
+       0x1a204c000 -        0x1a204cf2f  libobjcMsgSend3.dylib (973.1) <1D314072-6D25-31F8-BFA3-CD4DFCFB9BF2> /usr/lib/objc/libobjcMsgSend3.dylib
+       0x1aa04c000 -        0x1aa04cf2f  libobjcMsgSend4.dylib (973.1) <348DE1EC-4B75-3087-BA9F-183E349683E5> /usr/lib/objc/libobjcMsgSend4.dylib
+       0x1b204c000 -        0x1b204cf2f  libobjcMsgSend5.dylib (973.1) <69B174F1-88C7-39C3-81D5-26530B520162> /usr/lib/objc/libobjcMsgSend5.dylib
+       0x1b9d39000 -        0x1b9d41af7  libsystem_dnssd.dylib (3111.40.42) <1CB061CF-A5AA-3BEF-A254-398084D477E9> /usr/lib/system/libsystem_dnssd.dylib
+       0x1ba04c000 -        0x1ba04cf2f  libobjcMsgSend6.dylib (973.1) <AA3DC5E2-E00C-37CA-873A-C555454D4FFB> /usr/lib/objc/libobjcMsgSend6.dylib
+       0x1c0f4c000 -        0x1c0f4ef73  libquarantine.dylib (217.40.5) <0E6D645C-3FC7-3960-AE96-065C237AB199> /usr/lib/system/libquarantine.dylib
+       0x1c1ff0000 -        0x1c1ffa7ab  libcopyfile.dylib (260.40.3) <6C4FFE45-A37D-3D90-9412-6D6CCEB15B4F> /usr/lib/system/libcopyfile.dylib
+       0x1c204c000 -        0x1c204cf2f  libobjcMsgSend7.dylib (973.1) <59A41319-7416-34AA-A8A8-648B0DEA8D8F> /usr/lib/objc/libobjcMsgSend7.dylib
+       0x1c6a72000 -        0x1c6a78fe5  libRosetta.dylib (385) <4C330ED8-1BE8-38C3-A63E-7B15CFB26ACE> /usr/lib/libRosetta.dylib
+       0x1ca04c000 -        0x1ca04cf2f  libobjcMsgSend8.dylib (973.1) <905713BD-34AE-318F-AA0C-38A4C3DBCB0C> /usr/lib/objc/libobjcMsgSend8.dylib
+       0x1d204c000 -        0x1d204cf2f  libobjcMsgSend9.dylib (973.1) <08D5EE59-ABD3-3BAF-B7E9-0327597928DC> /usr/lib/objc/libobjcMsgSend9.dylib
+       0x1da04c000 -        0x1da04cf2f  libobjcMsgSend10.dylib (973.1) <DCEDD62D-5301-3682-B66F-FB997E31ED2D> /usr/lib/objc/libobjcMsgSend10.dylib
+       0x1e204c000 -        0x1e204cf2f  libobjcMsgSend11.dylib (973.1) <8F4E0078-04B1-3167-91DB-00E41060B461> /usr/lib/objc/libobjcMsgSend11.dylib
+       0x20a04c000 -        0x20a04cf2f  libobjcMsgSend12.dylib (973.1) <DC76831C-0D37-3669-9CD6-E3FFA2D3A358> /usr/lib/objc/libobjcMsgSend12.dylib
+       0x21204c000 -        0x21204cf2f  libobjcMsgSend13.dylib (973.1) <6F72359F-3639-3FC3-B6D1-466836DC4EFF> /usr/lib/objc/libobjcMsgSend13.dylib
+       0x21a04c000 -        0x21a04cf2f  libobjcMsgSend14.dylib (973.1) <244B5991-3C39-3A12-BB39-71802D8B9B7C> /usr/lib/objc/libobjcMsgSend14.dylib
+       0x22204c000 -        0x22204cf2f  libobjcMsgSend15.dylib (973.1) <DA9DC8F5-F905-3C7B-B6FA-BEC686730C14> /usr/lib/objc/libobjcMsgSend15.dylib
+       0x22a04c000 -        0x22a04cf2f  libobjcMsgSend16.dylib (973.1) <D5D8F625-22A7-3360-90A7-E9540C137C2B> /usr/lib/objc/libobjcMsgSend16.dylib
+       0x23204c000 -        0x23204cf2f  libobjcMsgSend17.dylib (973.1) <D940BE4C-A499-3D40-B83E-641E7FA8EFEC> /usr/lib/objc/libobjcMsgSend17.dylib
+       0x23a04c000 -        0x23a04cf2f  libobjcMsgSend18.dylib (973.1) <236F99E8-3C67-39C1-A338-612EF2433B4A> /usr/lib/objc/libobjcMsgSend18.dylib
+       0x24204c000 -        0x24204cf2f  libobjcMsgSend19.dylib (973.1) <AC105E72-2372-3E1B-BDD6-4E7B76A11095> /usr/lib/objc/libobjcMsgSend19.dylib
+       0x24a04c000 -        0x24a04cf2f  libobjcMsgSend20.dylib (973.1) <D77DC31E-CFBF-3B87-911C-E3D5E74FDF52> /usr/lib/objc/libobjcMsgSend20.dylib
+       0x25204c000 -        0x25204cf2f  libobjcMsgSend21.dylib (973.1) <0F0D5B41-F105-3D70-A8CB-060B754E6E7B> /usr/lib/objc/libobjcMsgSend21.dylib
+       0x25a04c000 -        0x25a04cf2f  libobjcMsgSend22.dylib (973.1) <FCE378FD-97B7-3A20-BDC0-00AC08791F9A> /usr/lib/objc/libobjcMsgSend22.dylib
+       0x26204c000 -        0x26204cf2f  libobjcMsgSend23.dylib (973.1) <B4B03428-2EA8-36A4-97CD-4F68EFA0CF52> /usr/lib/objc/libobjcMsgSend23.dylib
+       0x26a04c000 -        0x26a04cf2f  libobjcMsgSend24.dylib (973.1) <8EF50F2B-1FD8-3724-8E8A-9CB40412C439> /usr/lib/objc/libobjcMsgSend24.dylib
+       0x28a04c000 -        0x28a04cf2f  libobjcMsgSend25.dylib (973.1) <56398FED-D54A-309A-83C0-DB177D260B02> /usr/lib/objc/libobjcMsgSend25.dylib
+       0x29204c000 -        0x29204cf2f  libobjcMsgSend26.dylib (973.1) <7949E034-2740-394F-AA76-3D48040F5A76> /usr/lib/objc/libobjcMsgSend26.dylib
+       0x29a04c000 -        0x29a04cf2f  libobjcMsgSend27.dylib (973.1) <60939ECC-33CE-3963-8A72-0D873F1E4705> /usr/lib/objc/libobjcMsgSend27.dylib
+       0x2a204c000 -        0x2a204cf2f  libobjcMsgSend28.dylib (973.1) <7540E23E-8DDB-3FFA-A928-936F14A081FD> /usr/lib/objc/libobjcMsgSend28.dylib
+       0x2aa04c000 -        0x2aa04cf2f  libobjcMsgSend29.dylib (973.1) <55D7042D-DB66-3A43-9280-8400532F7D3D> /usr/lib/objc/libobjcMsgSend29.dylib
+       0x2b204c000 -        0x2b204cf2f  libobjcMsgSend30.dylib (973.1) <06F5D1CE-7F11-369F-A742-55D6951DED80> /usr/lib/objc/libobjcMsgSend30.dylib
+       0x2ba04c000 -        0x2ba04cf2f  libobjcMsgSend31.dylib (973.1) <601A4ACD-08AA-3BBE-A7B3-B18BB8B72C9C> /usr/lib/objc/libobjcMsgSend31.dylib
+       0x2c204c000 -        0x2c204cf2f  libobjcMsgSend32.dylib (973.1) <28016A1D-840E-32C0-9F8C-224C46C1B2B0> /usr/lib/objc/libobjcMsgSend32.dylib
+       0x2ca04c000 -        0x2ca04cf2f  libobjcMsgSend33.dylib (973.1) <EF5D6FFB-DAFE-3D26-8B78-E5C66590985E> /usr/lib/objc/libobjcMsgSend33.dylib
+       0x2cd08c000 -        0x2cd08d8f3  libSystem.B.dylib (1359.40.3) <76187716-FE5E-373C-AD7B-93DA68717936> /usr/lib/libSystem.B.dylib
+       0x2cee0f000 -        0x2cee13f1b  libcache.dylib (95) <7F0A0C39-A371-3DE6-B8C7-292973BB738D> /usr/lib/system/libcache.dylib
+       0x2cee14000 -        0x2cee20707  libcommonCrypto.dylib (600041.40.2) <3535B580-DAD2-3CCA-AA0D-034DECB688B0> /usr/lib/system/libcommonCrypto.dylib
+       0x2cee21000 -        0x2cee248bf  libcompiler_rt.dylib (103.4) <994ADC2F-07E9-301A-ABCF-FE826D2A8B25> /usr/lib/system/libcompiler_rt.dylib
+       0x2cef8d000 -        0x2cef8de27  libkeymgr.dylib (31) <C29328EE-F9DB-3D34-91D4-7CD849FB3E6E> /usr/lib/system/libkeymgr.dylib
+       0x2cefa8000 -        0x2cefab4f7  libmacho.dylib (27102) <C531453E-B1EB-3CC6-8C28-64820EC6C256> /usr/lib/system/libmacho.dylib
+       0x2cefac000 -        0x2cefae987  libremovefile.dylib (96.40.2) <38C3587E-7B97-3295-B081-0D225DF05140> /usr/lib/system/libremovefile.dylib
+       0x2cefaf000 -        0x2cefb407f  libsystem_collections.dylib (1786.40.6) <9FDF1D96-61E7-3A46-A7EE-B899AC167A73> /usr/lib/system/libsystem_collections.dylib
+       0x2cefb5000 -        0x2cefb875b  libsystem_darwindirectory.dylib (129.0.1) <B4848F22-174F-3F0F-8004-91555A332FA5> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x2cefb9000 -        0x2cefc3eaf  libsystem_eligibility.dylib (446.40.35.0.1) <A455C8D9-8D64-38BE-9744-07139BB8CDAD> /usr/lib/system/libsystem_eligibility.dylib
+       0x2cefc4000 -        0x2cf001b67  libsystem_m.dylib (3326.40.2) <8CDB307B-E40C-3879-B8F1-32DE2F85D068> /usr/lib/system/libsystem_m.dylib
+       0x2cf002000 -        0x2cf00b42b  libsystem_sanitizers.dylib (32) <E0EC63DB-79BD-3A58-A5A7-B186AB04D866> /usr/lib/system/libsystem_sanitizers.dylib
+       0x2cf00c000 -        0x2cf00ef1f  libsystem_secinit.dylib (182) <42AE6E50-D47B-368B-9F37-62A8C984F886> /usr/lib/system/libsystem_secinit.dylib
+       0x2cf00f000 -        0x2cf00fa1b  libsystem_trial.dylib (511.1.2) <38228A52-039B-38E6-BA82-D7BD1C50907A> /usr/lib/system/libsystem_trial.dylib
+       0x2cf011000 -        0x2cf01ac87  libunwind.dylib (2200.5) <B09129B7-86DB-3A3A-A7A9-E721FCA98822> /usr/lib/system/libunwind.dylib
+       0x2d204c000 -        0x2d204cf2f  libobjcMsgSend34.dylib (973.1) <62FC9F48-635F-33A0-8A62-C4BE78F4D0CB> /usr/lib/objc/libobjcMsgSend34.dylib
+       0x2da04c000 -        0x2da04cf2f  libobjcMsgSend35.dylib (973.1) <4811FB58-62CA-3D6D-80ED-416B960D7A99> /usr/lib/objc/libobjcMsgSend35.dylib

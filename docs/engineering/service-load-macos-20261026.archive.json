@@ -1,0 +1,6 @@
+{
+  "archive": "/Users/rickon/src/learn/quant_trade/build/perf-results/service-load-macos-20261026.tar.gz",
+  "sha256": "53bfc701ca8385f6a54da6cad8830d50bfe702bc3f3a777bf5e7bbd7b4e350fa",
+  "bytes": 22777409,
+  "contents": "final timing revision: 15 formal + 3 zero-delay diagnostic runs; per-request samples, databases, logs, observer, stub and source snapshot; pre-fix runs excluded"
+}

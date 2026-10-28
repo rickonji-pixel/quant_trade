@@ -1,7 +1,7 @@
 # quant_lab与交易服务的Python接口
 
 正式服务流程和两端启动命令先看 [main到主循环](../../docs/09-service-main.md)。
-`decision_service`属于决策侧；`runner`由C++自动启动，只负责富途，不再启动C++。
+`decision_service`属于决策侧；`runner`由C++自动启动，负责券商适配，支持富途、离线demo和延迟木桩模式。
 
 从项目根目录：`export PYTHONPATH="$PWD/adapters/python"`。
 离线演示只用Python标准库。连接富途时，在你自己的Python环境安装官方 `futu-api`，运行并登录OpenD；代码不携带账户密钥，只允许明确指定的CN模拟账户。
@@ -101,3 +101,9 @@ python3 -m quant_bridge.inspect_futu --execution-id 1 --symbol 600036.SH \
 ## 进程与性能
 
 C++拥有交易状态；SQLite在独立线程；Python同步调用SDK。IPC为80字节固定帧、本地socket、固定容量C++队列。Python SDK调用串行，富途查询有频率限制；核心基准不包含这些外部等待。
+
+## 延迟木桩与服务压力测试
+
+`cpp_trader --mode stub`在Python辅助进程中使用可配置延迟的木桩同步接口。默认等待1毫秒返回模拟受理编号，再延迟1毫秒产生完整终态；只使用模拟账户，不连接富途。配置写在交易JSON的`stub`对象，字段为`ack_delay_ms`、`completion_delay_ms`、`jitter_ms`、`seed`和可选的新采样文件`trace_path`。
+
+完整压测入口为`tools/service_load.py`，自动生成配置并启动正式服务，以固定到达率发送决策请求，记录接单回执、木桩OK、积压、丢弃和尾延迟。具体命令、计时口径和实测结果见 [完整服务压测](../../docs/11-service-load.md)。

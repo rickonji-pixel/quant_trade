@@ -1,0 +1,5142 @@
+{
+  "aggregation": "per-rate latency pooled from original measured rows across 3 runs; throughput shown per run and median, not pooled percentiles of percentiles",
+  "service_aggregate": {
+    "service": [
+      {
+        "offered_rps": 100.0,
+        "rounds": 3,
+        "offered": 3000,
+        "accepted": 3000,
+        "client_dropped": 0,
+        "timed_out": 0,
+        "accepted_rps": {
+          "min": 100.0,
+          "median": 100.0,
+          "max": 100.0
+        },
+        "latency": {
+          "acceptance": {
+            "count": 3000,
+            "mean_ms": 1.0979984086666665,
+            "p50_ms": 0.9385,
+            "p99_ms": 2.160083,
+            "p999_ms": 14.017541,
+            "max_ms": 33.091416
+          },
+          "stub_ok": {
+            "count": 3000,
+            "mean_ms": 2.293150549,
+            "p50_ms": 2.135833,
+            "p99_ms": 3.431125,
+            "p999_ms": 17.270041,
+            "max_ms": 34.597083
+          },
+          "terminal_visible": {
+            "count": 3000,
+            "mean_ms": 7.268399819333333,
+            "p50_ms": 7.179042,
+            "p99_ms": 11.590958,
+            "p999_ms": 25.631208,
+            "max_ms": 45.631208
+          }
+        }
+      },
+      {
+        "offered_rps": 300.0,
+        "rounds": 3,
+        "offered": 9000,
+        "accepted": 9000,
+        "client_dropped": 0,
+        "timed_out": 0,
+        "accepted_rps": {
+          "min": 300.0,
+          "median": 300.0,
+          "max": 300.0
+        },
+        "latency": {
+          "acceptance": {
+            "count": 9000,
+            "mean_ms": 1.2161006881111112,
+            "p50_ms": 1.027584,
+            "p99_ms": 2.674834,
+            "p999_ms": 23.894458,
+            "max_ms": 38.231292
+          },
+          "stub_ok": {
+            "count": 9000,
+            "mean_ms": 2.5028029285555555,
+            "p50_ms": 2.288667,
+            "p99_ms": 4.412376,
+            "p999_ms": 33.498167,
+            "max_ms": 42.007
+          },
+          "terminal_visible": {
+            "count": 9000,
+            "mean_ms": 7.657507552,
+            "p50_ms": 7.259042,
+            "p99_ms": 15.296584,
+            "p999_ms": 52.698792,
+            "max_ms": 62.991542
+          }
+        }
+      },
+      {
+        "offered_rps": 600.0,
+        "rounds": 3,
+        "offered": 18000,
+        "accepted": 18000,
+        "client_dropped": 0,
+        "timed_out": 0,
+        "accepted_rps": {
+          "min": 599.9,
+          "median": 600.0,
+          "max": 612.4
+        },
+        "latency": {
+          "acceptance": {
+            "count": 18000,
+            "mean_ms": 12.664320779166667,
+            "p50_ms": 0.809416,
+            "p99_ms": 177.176125,
+            "p999_ms": 257.397167,
+            "max_ms": 268.68125
+          },
+          "stub_ok": {
+            "count": 18000,
+            "mean_ms": 21.653778138277776,
+            "p50_ms": 2.175042,
+            "p99_ms": 223.460167,
+            "p999_ms": 266.002042,
+            "max_ms": 269.998875
+          },
+          "terminal_visible": {
+            "count": 18000,
+            "mean_ms": 31.59238194638889,
+            "p50_ms": 8.424168,
+            "p99_ms": 254.995958,
+            "p999_ms": 295.704458,
+            "max_ms": 307.397834
+          }
+        }
+      },
+      {
+        "offered_rps": 1000.0,
+        "rounds": 3,
+        "offered": 30000,
+        "accepted": 30000,
+        "client_dropped": 0,
+        "timed_out": 0,
+        "accepted_rps": {
+          "min": 742.9,
+          "median": 766.9,
+          "max": 770.4
+        },
+        "latency": {
+          "acceptance": {
+            "count": 30000,
+            "mean_ms": 2145.7255484018,
+            "p50_ms": 2181.586584,
+            "p99_ms": 3931.710459,
+            "p999_ms": 4004.246834,
+            "max_ms": 4016.233834
+          },
+          "stub_ok": {
+            "count": 30000,
+            "mean_ms": 2193.7763153587,
+            "p50_ms": 2225.672667,
+            "p99_ms": 3979.290417,
+            "p999_ms": 4049.583042,
+            "max_ms": 4057.498667
+          },
+          "terminal_visible": {
+            "count": 30000,
+            "mean_ms": 2223.8934364957668,
+            "p50_ms": 2256.188084,
+            "p99_ms": 4007.471959,
+            "p999_ms": 4074.597917,
+            "max_ms": 4091.517417
+          }
+        }
+      },
+      {
+        "offered_rps": 1500.0,
+        "rounds": 3,
+        "offered": 45000,
+        "accepted": 30679,
+        "client_dropped": 14321,
+        "timed_out": 16527,
+        "accepted_rps": {
+          "min": 737.5,
+          "median": 768.1,
+          "max": 784.5
+        },
+        "latency": {
+          "acceptance": {
+            "count": 30679,
+            "mean_ms": 4510.110806524333,
+            "p50_ms": 5191.38525,
+            "p99_ms": 5838.735042,
+            "p999_ms": 5853.926417,
+            "max_ms": 5871.110375
+          },
+          "stub_ok": {
+            "count": 30679,
+            "mean_ms": 4558.826149204472,
+            "p50_ms": 5239.542084,
+            "p99_ms": 5887.107833,
+            "p999_ms": 5900.966042,
+            "max_ms": 5907.474334
+          },
+          "terminal_visible": {
+            "count": 30679,
+            "mean_ms": 4588.788617188273,
+            "p50_ms": 5267.190667,
+            "p99_ms": 5916.081751,
+            "p999_ms": 5936.162458,
+            "max_ms": 5960.695208
+          }
+        }
+      }
+    ],
+    "zero-delay": [
+      {
+        "offered_rps": 1000.0,
+        "rounds": 3,
+        "offered": 30000,
+        "accepted": 30000,
+        "client_dropped": 0,
+        "timed_out": 0,
+        "accepted_rps": {
+          "min": 1000.0,
+          "median": 1000.0,
+          "max": 1169.2
+        },
+        "latency": {
+          "acceptance": {
+            "count": 30000,
+            "mean_ms": 255.0001689516,
+            "p50_ms": 0.462792,
+            "p99_ms": 1997.740917,
+            "p999_ms": 2030.554834,
+            "max_ms": 2036.340792
+          },
+          "stub_ok": {
+            "count": 30000,
+            "mean_ms": 255.06181287536666,
+            "p50_ms": 0.525417,
+            "p99_ms": 1997.792459,
+            "p999_ms": 2030.536417,
+            "max_ms": 2036.395209
+          },
+          "terminal_visible": {
+            "count": 30000,
+            "mean_ms": 259.5712602175,
+            "p50_ms": 5.713792,
+            "p99_ms": 2003.146792,
+            "p999_ms": 2035.494292,
+            "max_ms": 2043.419042
+          }
+        }
+      }
+    ]
+  },
+  "service_runs": [
+    {
+      "round": 1,
+      "offered_rps": 100.0,
+      "offered": 1000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 1000,
+      "sent": 1000,
+      "responses": 1000,
+      "accepted": 1000,
+      "status_counts": {
+        "1": 1000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 100.0,
+      "accepted_rps_in_window": 100.0,
+      "stub_ok_rps_in_window": 100.0,
+      "terminal_rps_in_window": 100.0,
+      "peak_pending": 1,
+      "peak_unsent": 1,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 1000,
+          "mean_ms": 1.033437084,
+          "p50_ms": 0.909833,
+          "p99_ms": 1.986125,
+          "p999_ms": 2.232208,
+          "max_ms": 2.406625
+        },
+        "schedule_to_acceptance": {
+          "count": 1000,
+          "mean_ms": 1.033437084,
+          "p50_ms": 0.909833,
+          "p99_ms": 1.986125,
+          "p999_ms": 2.232208,
+          "max_ms": 2.406625
+        },
+        "send_start_to_acceptance": {
+          "count": 1000,
+          "mean_ms": 0.838103506,
+          "p50_ms": 0.832708,
+          "p99_ms": 1.325459,
+          "p999_ms": 1.838834,
+          "max_ms": 1.853833
+        },
+        "schedule_to_stub_ok": {
+          "count": 1000,
+          "mean_ms": 2.216488074,
+          "p50_ms": 2.108125,
+          "p99_ms": 3.262708,
+          "p999_ms": 3.414833,
+          "max_ms": 3.7225
+        },
+        "send_start_to_stub_ok": {
+          "count": 1000,
+          "mean_ms": 2.021154496,
+          "p50_ms": 1.993125,
+          "p99_ms": 2.63425,
+          "p999_ms": 2.97975,
+          "max_ms": 3.117333
+        },
+        "schedule_to_terminal_visible": {
+          "count": 1000,
+          "mean_ms": 7.180485456,
+          "p50_ms": 7.0835,
+          "p99_ms": 11.078625,
+          "p999_ms": 16.799917,
+          "max_ms": 17.747042
+        },
+        "generator_lag": {
+          "count": 1000,
+          "mean_ms": 0.183527948,
+          "p50_ms": 0.053625,
+          "p99_ms": 1.009125,
+          "p999_ms": 1.0165,
+          "max_ms": 1.019333
+        },
+        "client_queue": {
+          "count": 1000,
+          "mean_ms": 0.195333578,
+          "p50_ms": 0.063917,
+          "p99_ms": 1.02375,
+          "p999_ms": 1.032417,
+          "max_ms": 1.033208
+        },
+        "send_start_to_stub_received": {
+          "count": 1000,
+          "mean_ms": 0.845963382,
+          "p50_ms": 0.841,
+          "p99_ms": 1.337709,
+          "p999_ms": 1.845917,
+          "max_ms": 1.863208
+        },
+        "stub_received_to_sdk_start": {
+          "count": 1000,
+          "mean_ms": 0.060796136,
+          "p50_ms": 0.060041,
+          "p99_ms": 0.082458,
+          "p999_ms": 0.113,
+          "max_ms": 0.126292
+        },
+        "stub_sdk_duration": {
+          "count": 1000,
+          "mean_ms": 1.114394978,
+          "p50_ms": 1.058709,
+          "p99_ms": 1.25725,
+          "p999_ms": 1.263666,
+          "max_ms": 1.265167
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 8.357526805880335,
+          "max_rss_kib": 3024
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 1.3721312666370697,
+          "max_rss_kib": 22560
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2100,
+        "mean_ms": 5.7276452976190475,
+        "p50_ms": 5.755416,
+        "p99_ms": 6.2865,
+        "p999_ms": 14.611208,
+        "max_ms": 15.368334
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 1200,
+        "client_accepted": 1200,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate100/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate100/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate100/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate100/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 30923,
+        "broker_helper": 30924
+      }
+    },
+    {
+      "round": 1,
+      "offered_rps": 300.0,
+      "offered": 3000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 3000,
+      "sent": 3000,
+      "responses": 3000,
+      "accepted": 3000,
+      "status_counts": {
+        "1": 3000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 300.0,
+      "accepted_rps_in_window": 300.0,
+      "stub_ok_rps_in_window": 300.0,
+      "terminal_rps_in_window": 300.0,
+      "peak_pending": 12,
+      "peak_unsent": 8,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 3000,
+          "mean_ms": 1.3306120343333334,
+          "p50_ms": 1.00725,
+          "p99_ms": 14.816375,
+          "p999_ms": 30.527625,
+          "max_ms": 38.231292
+        },
+        "schedule_to_acceptance": {
+          "count": 3000,
+          "mean_ms": 1.3306120343333334,
+          "p50_ms": 1.00725,
+          "p99_ms": 14.816375,
+          "p999_ms": 30.527625,
+          "max_ms": 38.231292
+        },
+        "send_start_to_acceptance": {
+          "count": 3000,
+          "mean_ms": 1.1166165626666666,
+          "p50_ms": 0.834208,
+          "p99_ms": 10.628,
+          "p999_ms": 28.197958,
+          "max_ms": 37.497875
+        },
+        "schedule_to_stub_ok": {
+          "count": 3000,
+          "mean_ms": 2.7225813960000003,
+          "p50_ms": 2.244083,
+          "p99_ms": 26.891959,
+          "p999_ms": 39.895334,
+          "max_ms": 42.007
+        },
+        "send_start_to_stub_ok": {
+          "count": 3000,
+          "mean_ms": 2.5085859243333335,
+          "p50_ms": 2.098042,
+          "p99_ms": 22.393416,
+          "p999_ms": 32.922417,
+          "max_ms": 34.839167
+        },
+        "schedule_to_terminal_visible": {
+          "count": 3000,
+          "mean_ms": 7.931624559,
+          "p50_ms": 7.162708,
+          "p99_ms": 42.698792,
+          "p999_ms": 56.324876,
+          "max_ms": 62.991542
+        },
+        "generator_lag": {
+          "count": 3000,
+          "mean_ms": 0.20027835766666668,
+          "p50_ms": 0.0735,
+          "p99_ms": 0.606959,
+          "p999_ms": 14.8045,
+          "max_ms": 24.762083
+        },
+        "client_queue": {
+          "count": 3000,
+          "mean_ms": 0.2139954716666667,
+          "p50_ms": 0.087417,
+          "p99_ms": 0.713667,
+          "p999_ms": 14.955417,
+          "max_ms": 24.9375
+        },
+        "send_start_to_stub_received": {
+          "count": 3000,
+          "mean_ms": 1.272392889,
+          "p50_ms": 0.845458,
+          "p99_ms": 20.633625,
+          "p999_ms": 31.235375,
+          "max_ms": 33.351333
+        },
+        "stub_received_to_sdk_start": {
+          "count": 3000,
+          "mean_ms": 0.10763091033333333,
+          "p50_ms": 0.057917,
+          "p99_ms": 0.307709,
+          "p999_ms": 0.403375,
+          "max_ms": 1.843917
+        },
+        "stub_sdk_duration": {
+          "count": 3000,
+          "mean_ms": 1.128562125,
+          "p50_ms": 1.0615,
+          "p99_ms": 1.400375,
+          "p999_ms": 4.047167,
+          "max_ms": 10.802542
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 10.234080088884232,
+          "max_rss_kib": 3248
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 4.6178166254721535,
+          "max_rss_kib": 24320
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2083,
+        "mean_ms": 5.791760021603457,
+        "p50_ms": 5.775792,
+        "p99_ms": 7.9125,
+        "p999_ms": 14.889708,
+        "max_ms": 16.910958
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 3600,
+        "client_accepted": 3600,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate300/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate300/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate300/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate300/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 30940,
+        "broker_helper": 30941
+      }
+    },
+    {
+      "round": 1,
+      "offered_rps": 600.0,
+      "offered": 6000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 6000,
+      "sent": 6000,
+      "responses": 6000,
+      "accepted": 6000,
+      "status_counts": {
+        "1": 6000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 600.0,
+      "accepted_rps_in_window": 599.9,
+      "stub_ok_rps_in_window": 599.5,
+      "terminal_rps_in_window": 599.2,
+      "peak_pending": 9,
+      "peak_unsent": 3,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 6000,
+          "mean_ms": 0.9399025418333333,
+          "p50_ms": 0.753959,
+          "p99_ms": 5.465542,
+          "p999_ms": 11.927001,
+          "max_ms": 13.783542
+        },
+        "schedule_to_acceptance": {
+          "count": 6000,
+          "mean_ms": 0.9399025418333333,
+          "p50_ms": 0.753959,
+          "p99_ms": 5.465542,
+          "p999_ms": 11.927001,
+          "max_ms": 13.783542
+        },
+        "send_start_to_acceptance": {
+          "count": 6000,
+          "mean_ms": 0.8474649701666667,
+          "p50_ms": 0.661833,
+          "p99_ms": 5.198917,
+          "p999_ms": 11.395333,
+          "max_ms": 13.619292
+        },
+        "schedule_to_stub_ok": {
+          "count": 6000,
+          "mean_ms": 2.4413333176666665,
+          "p50_ms": 2.112792,
+          "p99_ms": 10.541126,
+          "p999_ms": 13.845251,
+          "max_ms": 15.045167
+        },
+        "send_start_to_stub_ok": {
+          "count": 6000,
+          "mean_ms": 2.3488957459999997,
+          "p50_ms": 2.020792,
+          "p99_ms": 10.383375,
+          "p999_ms": 13.3495,
+          "max_ms": 14.880917
+        },
+        "schedule_to_terminal_visible": {
+          "count": 6000,
+          "mean_ms": 7.978339940333334,
+          "p50_ms": 7.629375,
+          "p99_ms": 18.733668,
+          "p999_ms": 24.512459,
+          "max_ms": 31.419959
+        },
+        "generator_lag": {
+          "count": 6000,
+          "mean_ms": 0.08167765533333333,
+          "p50_ms": 0.071126,
+          "p99_ms": 0.199334,
+          "p999_ms": 0.667751,
+          "max_ms": 3.960542
+        },
+        "client_queue": {
+          "count": 6000,
+          "mean_ms": 0.09243757166666668,
+          "p50_ms": 0.082875,
+          "p99_ms": 0.211709,
+          "p999_ms": 0.914917,
+          "max_ms": 4.030292
+        },
+        "send_start_to_stub_received": {
+          "count": 6000,
+          "mean_ms": 1.080734119,
+          "p50_ms": 0.697208,
+          "p99_ms": 9.075166,
+          "p999_ms": 12.188584,
+          "max_ms": 13.624792
+        },
+        "stub_received_to_sdk_start": {
+          "count": 6000,
+          "mean_ms": 0.12093684433333332,
+          "p50_ms": 0.106334,
+          "p99_ms": 0.297666,
+          "p999_ms": 0.570792,
+          "max_ms": 3.164625
+        },
+        "stub_sdk_duration": {
+          "count": 6000,
+          "mean_ms": 1.1472247826666666,
+          "p50_ms": 1.146208,
+          "p99_ms": 1.259083,
+          "p999_ms": 1.285917,
+          "max_ms": 3.553292
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 12.847066062201815,
+          "max_rss_kib": 3616
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 8.855744567148824,
+          "max_rss_kib": 26784
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2110,
+        "mean_ms": 5.732326323222749,
+        "p50_ms": 5.63775,
+        "p99_ms": 6.317708,
+        "p999_ms": 14.408292,
+        "max_ms": 14.76525
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 7200,
+        "client_accepted": 7200,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate600/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate600/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate600/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate600/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 30960,
+        "broker_helper": 30961
+      }
+    },
+    {
+      "round": 1,
+      "offered_rps": 1000.0,
+      "offered": 10000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 10000,
+      "sent": 10000,
+      "responses": 10000,
+      "accepted": 10000,
+      "status_counts": {
+        "1": 10000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 767.0,
+      "accepted_rps_in_window": 766.9,
+      "stub_ok_rps_in_window": 768.6,
+      "terminal_rps_in_window": 765.1,
+      "peak_pending": 2800,
+      "peak_unsent": 2712,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 10000,
+          "mean_ms": 2138.7044036735,
+          "p50_ms": 2172.899375,
+          "p99_ms": 3529.364,
+          "p999_ms": 3568.428875,
+          "max_ms": 3575.802125
+        },
+        "schedule_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 2138.7044036735,
+          "p50_ms": 2172.899375,
+          "p99_ms": 3529.364,
+          "p999_ms": 3568.428875,
+          "max_ms": 3575.802125
+        },
+        "send_start_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 117.1223943972,
+          "p50_ms": 105.690875,
+          "p99_ms": 165.42925,
+          "p999_ms": 272.397875,
+          "max_ms": 276.846333
+        },
+        "schedule_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 2185.4666535863,
+          "p50_ms": 2218.8925,
+          "p99_ms": 3574.78925,
+          "p999_ms": 3598.052709,
+          "max_ms": 3599.190334
+        },
+        "send_start_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 163.88464431,
+          "p50_ms": 164.24625,
+          "p99_ms": 244.739916,
+          "p999_ms": 295.935333,
+          "max_ms": 305.36675
+        },
+        "schedule_to_terminal_visible": {
+          "count": 10000,
+          "mean_ms": 2216.2130241978,
+          "p50_ms": 2246.134875,
+          "p99_ms": 3605.026459,
+          "p999_ms": 3628.048625,
+          "max_ms": 3633.048625
+        },
+        "generator_lag": {
+          "count": 10000,
+          "mean_ms": 0.10598448149999999,
+          "p50_ms": 0.063792,
+          "p99_ms": 0.544334,
+          "p999_ms": 7.602,
+          "max_ms": 12.390042
+        },
+        "client_queue": {
+          "count": 10000,
+          "mean_ms": 2021.5820092763,
+          "p50_ms": 2061.475542,
+          "p99_ms": 3417.377334,
+          "p999_ms": 3450.038959,
+          "max_ms": 3478.230875
+        },
+        "send_start_to_stub_received": {
+          "count": 10000,
+          "mean_ms": 162.70796292030002,
+          "p50_ms": 163.052833,
+          "p99_ms": 243.33725,
+          "p999_ms": 294.746167,
+          "max_ms": 304.298125
+        },
+        "stub_received_to_sdk_start": {
+          "count": 10000,
+          "mean_ms": 0.0500817183,
+          "p50_ms": 0.045833,
+          "p99_ms": 0.116542,
+          "p999_ms": 0.258125,
+          "max_ms": 1.94375
+        },
+        "stub_sdk_duration": {
+          "count": 10000,
+          "mean_ms": 1.1265996714000002,
+          "p50_ms": 1.069459,
+          "p99_ms": 1.259084,
+          "p999_ms": 3.872208,
+          "max_ms": 12.55375
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 14.460510154332287,
+          "max_rss_kib": 3888
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 7.479574217758082,
+          "max_rss_kib": 27520
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2741,
+        "mean_ms": 5.735350997446187,
+        "p50_ms": 5.673125,
+        "p99_ms": 6.47825,
+        "p999_ms": 15.851417,
+        "max_ms": 18.996417
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 12000,
+        "client_accepted": 12000,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate1000/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate1000/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate1000/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate1000/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 30989,
+        "broker_helper": 30990
+      }
+    },
+    {
+      "round": 1,
+      "offered_rps": 1500.0,
+      "offered": 15000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 5199,
+      "sent": 10492,
+      "responses": 10492,
+      "accepted": 10492,
+      "status_counts": {
+        "1": 10492
+      },
+      "client_dropped": 4508,
+      "timed_out": 5293,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 785.2,
+      "accepted_rps_in_window": 784.5,
+      "stub_ok_rps_in_window": 783.2,
+      "terminal_rps_in_window": 783.2,
+      "peak_pending": 4096,
+      "peak_unsent": 4018,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 10492,
+          "mean_ms": 4334.8549421637435,
+          "p50_ms": 5030.005376,
+          "p99_ms": 5336.023625,
+          "p999_ms": 5498.899167,
+          "max_ms": 5525.544667
+        },
+        "schedule_to_acceptance": {
+          "count": 10492,
+          "mean_ms": 4334.8549421637435,
+          "p50_ms": 5030.005376,
+          "p99_ms": 5336.023625,
+          "p999_ms": 5498.899167,
+          "max_ms": 5525.544667
+        },
+        "send_start_to_acceptance": {
+          "count": 10492,
+          "mean_ms": 116.93768302706825,
+          "p50_ms": 118.345125,
+          "p99_ms": 185.988667,
+          "p999_ms": 279.66575,
+          "max_ms": 292.014833
+        },
+        "schedule_to_stub_ok": {
+          "count": 10492,
+          "mean_ms": 4383.35310214573,
+          "p50_ms": 5077.723292,
+          "p99_ms": 5380.510125,
+          "p999_ms": 5500.422042,
+          "max_ms": 5527.796625
+        },
+        "send_start_to_stub_ok": {
+          "count": 10492,
+          "mean_ms": 165.4358430090545,
+          "p50_ms": 164.799875,
+          "p99_ms": 224.099042,
+          "p999_ms": 288.3545,
+          "max_ms": 295.127708
+        },
+        "schedule_to_terminal_visible": {
+          "count": 10492,
+          "mean_ms": 4412.138946503908,
+          "p50_ms": 5105.419334,
+          "p99_ms": 5422.823458,
+          "p999_ms": 5511.962958,
+          "max_ms": 5532.941458
+        },
+        "generator_lag": {
+          "count": 15000,
+          "mean_ms": 0.05407306826666667,
+          "p50_ms": 0.060834,
+          "p99_ms": 0.090042,
+          "p999_ms": 0.114625,
+          "max_ms": 0.725334
+        },
+        "client_queue": {
+          "count": 10492,
+          "mean_ms": 4217.917259136675,
+          "p50_ms": 4915.131876,
+          "p99_ms": 5224.7755,
+          "p999_ms": 5245.780125,
+          "max_ms": 5248.432376
+        },
+        "send_start_to_stub_received": {
+          "count": 10492,
+          "mean_ms": 164.2693164526306,
+          "p50_ms": 163.623875,
+          "p99_ms": 222.782792,
+          "p999_ms": 287.285083,
+          "max_ms": 294.032833
+        },
+        "stub_received_to_sdk_start": {
+          "count": 10492,
+          "mean_ms": 0.048849678135722455,
+          "p50_ms": 0.044917,
+          "p99_ms": 0.110833,
+          "p999_ms": 0.2475,
+          "max_ms": 1.076875
+        },
+        "stub_sdk_duration": {
+          "count": 10492,
+          "mean_ms": 1.1176768782882196,
+          "p50_ms": 1.067292,
+          "p99_ms": 1.257708,
+          "p999_ms": 1.276375,
+          "max_ms": 6.185375
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 14.724055369646008,
+          "max_rss_kib": 3920
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 7.61158794532548,
+          "max_rss_kib": 27712
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 3088,
+        "mean_ms": 5.707194920984456,
+        "p50_ms": 5.591875,
+        "p99_ms": 6.316208,
+        "p999_ms": 14.73075,
+        "max_ms": 15.406833
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 13492,
+        "client_accepted": 13492,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate1500/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate1500/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate1500/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r1-rate1500/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31012,
+        "broker_helper": 31013
+      }
+    },
+    {
+      "round": 2,
+      "offered_rps": 100.0,
+      "offered": 1000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 1000,
+      "sent": 1000,
+      "responses": 1000,
+      "accepted": 1000,
+      "status_counts": {
+        "1": 1000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 100.0,
+      "accepted_rps_in_window": 100.0,
+      "stub_ok_rps_in_window": 100.0,
+      "terminal_rps_in_window": 100.0,
+      "peak_pending": 1,
+      "peak_unsent": 1,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 1000,
+          "mean_ms": 1.055789378,
+          "p50_ms": 0.915083,
+          "p99_ms": 2.15275,
+          "p999_ms": 2.494458,
+          "max_ms": 2.884542
+        },
+        "schedule_to_acceptance": {
+          "count": 1000,
+          "mean_ms": 1.055789378,
+          "p50_ms": 0.915083,
+          "p99_ms": 2.15275,
+          "p999_ms": 2.494458,
+          "max_ms": 2.884542
+        },
+        "send_start_to_acceptance": {
+          "count": 1000,
+          "mean_ms": 0.858911312,
+          "p50_ms": 0.844209,
+          "p99_ms": 1.575709,
+          "p999_ms": 1.997125,
+          "max_ms": 2.051917
+        },
+        "schedule_to_stub_ok": {
+          "count": 1000,
+          "mean_ms": 2.2576004619999996,
+          "p50_ms": 2.127167,
+          "p99_ms": 3.419083,
+          "p999_ms": 3.746333,
+          "max_ms": 4.215958
+        },
+        "send_start_to_stub_ok": {
+          "count": 1000,
+          "mean_ms": 2.060722396,
+          "p50_ms": 2.030208,
+          "p99_ms": 2.73725,
+          "p999_ms": 3.325541,
+          "max_ms": 3.384333
+        },
+        "schedule_to_terminal_visible": {
+          "count": 1000,
+          "mean_ms": 7.284458803000001,
+          "p50_ms": 7.2665,
+          "p99_ms": 11.009208,
+          "p999_ms": 17.633875,
+          "max_ms": 17.984458
+        },
+        "generator_lag": {
+          "count": 1000,
+          "mean_ms": 0.18487528099999997,
+          "p50_ms": 0.049,
+          "p99_ms": 1.010042,
+          "p999_ms": 1.01225,
+          "max_ms": 1.012417
+        },
+        "client_queue": {
+          "count": 1000,
+          "mean_ms": 0.196878066,
+          "p50_ms": 0.060208,
+          "p99_ms": 1.025042,
+          "p999_ms": 1.033833,
+          "max_ms": 1.03425
+        },
+        "send_start_to_stub_received": {
+          "count": 1000,
+          "mean_ms": 0.867156195,
+          "p50_ms": 0.852541,
+          "p99_ms": 1.584084,
+          "p999_ms": 2.005791,
+          "max_ms": 2.061333
+        },
+        "stub_received_to_sdk_start": {
+          "count": 1000,
+          "mean_ms": 0.06246313,
+          "p50_ms": 0.061416,
+          "p99_ms": 0.085042,
+          "p999_ms": 0.1155,
+          "max_ms": 0.134583
+        },
+        "stub_sdk_duration": {
+          "count": 1000,
+          "mean_ms": 1.131103071,
+          "p50_ms": 1.061333,
+          "p99_ms": 1.257333,
+          "p999_ms": 1.259959,
+          "max_ms": 1.266583
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 8.356426927170169,
+          "max_rss_kib": 3008
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 1.4966734794931646,
+          "max_rss_kib": 22624
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2102,
+        "mean_ms": 5.725074968125595,
+        "p50_ms": 5.669167,
+        "p99_ms": 6.284333,
+        "p999_ms": 14.952833,
+        "max_ms": 15.302084
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 1200,
+        "client_accepted": 1200,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate100/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate100/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate100/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate100/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31070,
+        "broker_helper": 31071
+      }
+    },
+    {
+      "round": 2,
+      "offered_rps": 300.0,
+      "offered": 3000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 3000,
+      "sent": 3000,
+      "responses": 3000,
+      "accepted": 3000,
+      "status_counts": {
+        "1": 3000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 300.0,
+      "accepted_rps_in_window": 300.0,
+      "stub_ok_rps_in_window": 300.0,
+      "terminal_rps_in_window": 300.0,
+      "peak_pending": 4,
+      "peak_unsent": 1,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 3000,
+          "mean_ms": 1.1211150383333333,
+          "p50_ms": 1.014167,
+          "p99_ms": 2.632584,
+          "p999_ms": 7.677459,
+          "max_ms": 11.502542
+        },
+        "schedule_to_acceptance": {
+          "count": 3000,
+          "mean_ms": 1.1211150383333333,
+          "p50_ms": 1.014167,
+          "p99_ms": 2.632584,
+          "p999_ms": 7.677459,
+          "max_ms": 11.502542
+        },
+        "send_start_to_acceptance": {
+          "count": 3000,
+          "mean_ms": 0.9675799483333334,
+          "p50_ms": 0.855708,
+          "p99_ms": 2.458375,
+          "p999_ms": 7.649042,
+          "max_ms": 11.440666
+        },
+        "schedule_to_stub_ok": {
+          "count": 3000,
+          "mean_ms": 2.355780081333333,
+          "p50_ms": 2.269709,
+          "p99_ms": 4.060667,
+          "p999_ms": 9.039376,
+          "max_ms": 12.998876
+        },
+        "send_start_to_stub_ok": {
+          "count": 3000,
+          "mean_ms": 2.2022449913333335,
+          "p50_ms": 2.10975,
+          "p99_ms": 3.831292,
+          "p999_ms": 9.019167,
+          "max_ms": 12.937
+        },
+        "schedule_to_terminal_visible": {
+          "count": 3000,
+          "mean_ms": 7.4443328776666675,
+          "p50_ms": 7.224459,
+          "p99_ms": 13.258834,
+          "p999_ms": 17.633959,
+          "max_ms": 21.239043
+        },
+        "generator_lag": {
+          "count": 3000,
+          "mean_ms": 0.14179929033333333,
+          "p50_ms": 0.071959,
+          "p99_ms": 0.349376,
+          "p999_ms": 0.415251,
+          "max_ms": 1.019626
+        },
+        "client_queue": {
+          "count": 3000,
+          "mean_ms": 0.15353508999999999,
+          "p50_ms": 0.085459,
+          "p99_ms": 0.362293,
+          "p999_ms": 0.427001,
+          "max_ms": 1.063626
+        },
+        "send_start_to_stub_received": {
+          "count": 3000,
+          "mean_ms": 0.9797611786666666,
+          "p50_ms": 0.861458,
+          "p99_ms": 2.600833,
+          "p999_ms": 7.653792,
+          "max_ms": 11.420958
+        },
+        "stub_received_to_sdk_start": {
+          "count": 3000,
+          "mean_ms": 0.10762429933333333,
+          "p50_ms": 0.059,
+          "p99_ms": 0.3145,
+          "p999_ms": 0.427458,
+          "max_ms": 3.417916
+        },
+        "stub_sdk_duration": {
+          "count": 3000,
+          "mean_ms": 1.1148595133333334,
+          "p50_ms": 1.061833,
+          "p99_ms": 1.257417,
+          "p999_ms": 1.26825,
+          "max_ms": 1.401667
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 10.346636796881947,
+          "max_rss_kib": 3248
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 4.4876978878042175,
+          "max_rss_kib": 24240
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2080,
+        "mean_ms": 5.8025344548076925,
+        "p50_ms": 5.888084,
+        "p99_ms": 6.30725,
+        "p999_ms": 14.51875,
+        "max_ms": 17.62175
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 3600,
+        "client_accepted": 3600,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate300/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate300/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate300/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate300/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31088,
+        "broker_helper": 31089
+      }
+    },
+    {
+      "round": 2,
+      "offered_rps": 600.0,
+      "offered": 6000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 6000,
+      "sent": 6000,
+      "responses": 6000,
+      "accepted": 6000,
+      "status_counts": {
+        "1": 6000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 604.5,
+      "accepted_rps_in_window": 612.4,
+      "stub_ok_rps_in_window": 615.5,
+      "terminal_rps_in_window": 616.8,
+      "peak_pending": 220,
+      "peak_unsent": 140,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 6000,
+          "mean_ms": 36.125663099166665,
+          "p50_ms": 1.096875,
+          "p99_ms": 223.691417,
+          "p999_ms": 264.456125,
+          "max_ms": 268.68125
+        },
+        "schedule_to_acceptance": {
+          "count": 6000,
+          "mean_ms": 36.125663099166665,
+          "p50_ms": 1.096875,
+          "p99_ms": 223.691417,
+          "p999_ms": 264.456125,
+          "max_ms": 268.68125
+        },
+        "send_start_to_acceptance": {
+          "count": 6000,
+          "mean_ms": 32.83314544583333,
+          "p50_ms": 0.996,
+          "p99_ms": 215.9805,
+          "p999_ms": 264.434833,
+          "max_ms": 268.477542
+        },
+        "schedule_to_stub_ok": {
+          "count": 6000,
+          "mean_ms": 60.243726894,
+          "p50_ms": 13.776458,
+          "p99_ms": 254.712625,
+          "p999_ms": 267.910833,
+          "max_ms": 269.998875
+        },
+        "send_start_to_stub_ok": {
+          "count": 6000,
+          "mean_ms": 56.951209240666664,
+          "p50_ms": 13.470292,
+          "p99_ms": 240.799125,
+          "p999_ms": 267.753167,
+          "max_ms": 269.795167
+        },
+        "schedule_to_terminal_visible": {
+          "count": 6000,
+          "mean_ms": 79.01646418899999,
+          "p50_ms": 24.408292,
+          "p99_ms": 278.380625,
+          "p999_ms": 302.397834,
+          "max_ms": 307.397834
+        },
+        "generator_lag": {
+          "count": 6000,
+          "mean_ms": 0.21204935200000002,
+          "p50_ms": 0.074417,
+          "p99_ms": 2.792791,
+          "p999_ms": 24.908875,
+          "max_ms": 34.873667
+        },
+        "client_queue": {
+          "count": 6000,
+          "mean_ms": 3.2925176533333333,
+          "p50_ms": 0.109,
+          "p99_ms": 72.003292,
+          "p999_ms": 123.478708,
+          "max_ms": 133.467666
+        },
+        "send_start_to_stub_received": {
+          "count": 6000,
+          "mean_ms": 55.6884319995,
+          "p50_ms": 12.008333,
+          "p99_ms": 239.464125,
+          "p999_ms": 266.597209,
+          "max_ms": 268.483375
+        },
+        "stub_received_to_sdk_start": {
+          "count": 6000,
+          "mean_ms": 0.09436823183333334,
+          "p50_ms": 0.05425,
+          "p99_ms": 0.278041,
+          "p999_ms": 1.311208,
+          "max_ms": 73.764959
+        },
+        "stub_sdk_duration": {
+          "count": 6000,
+          "mean_ms": 1.1684090093333332,
+          "p50_ms": 1.144083,
+          "p99_ms": 1.308208,
+          "p999_ms": 6.187083,
+          "max_ms": 36.931125
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 14.092817850606702,
+          "max_rss_kib": 3664
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 8.211563157046424,
+          "max_rss_kib": 26640
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2061,
+        "mean_ms": 5.8723710378457055,
+        "p50_ms": 5.579834,
+        "p99_ms": 12.725833,
+        "p999_ms": 54.517333,
+        "max_ms": 75.123167
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 7200,
+        "client_accepted": 7200,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate600/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate600/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate600/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate600/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31107,
+        "broker_helper": 31108
+      }
+    },
+    {
+      "round": 2,
+      "offered_rps": 1000.0,
+      "offered": 10000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 10000,
+      "sent": 10000,
+      "responses": 10000,
+      "accepted": 10000,
+      "status_counts": {
+        "1": 10000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 743.6,
+      "accepted_rps_in_window": 742.9,
+      "stub_ok_rps_in_window": 741.3,
+      "terminal_rps_in_window": 742.9,
+      "peak_pending": 3044,
+      "peak_unsent": 2965,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 10000,
+          "mean_ms": 2303.0039245288,
+          "p50_ms": 2317.948625,
+          "p99_ms": 3982.8065,
+          "p999_ms": 4011.9575,
+          "max_ms": 4016.233834
+        },
+        "schedule_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 2303.0039245288,
+          "p50_ms": 2317.948625,
+          "p99_ms": 3982.8065,
+          "p999_ms": 4011.9575,
+          "max_ms": 4016.233834
+        },
+        "send_start_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 120.9919590701,
+          "p50_ms": 118.432416,
+          "p99_ms": 233.597833,
+          "p999_ms": 375.806791,
+          "max_ms": 386.977959
+        },
+        "schedule_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 2352.7124426156997,
+          "p50_ms": 2365.324167,
+          "p99_ms": 4029.820584,
+          "p999_ms": 4055.630459,
+          "max_ms": 4057.498667
+        },
+        "send_start_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 170.700477157,
+          "p50_ms": 165.647041,
+          "p99_ms": 280.754875,
+          "p999_ms": 413.6855,
+          "max_ms": 424.54425
+        },
+        "schedule_to_terminal_visible": {
+          "count": 10000,
+          "mean_ms": 2383.001175844,
+          "p50_ms": 2394.392,
+          "p99_ms": 4058.323834,
+          "p999_ms": 4085.517417,
+          "max_ms": 4091.517417
+        },
+        "generator_lag": {
+          "count": 10000,
+          "mean_ms": 0.1183032031,
+          "p50_ms": 0.059375,
+          "p99_ms": 0.163459,
+          "p999_ms": 13.541917,
+          "max_ms": 19.007792
+        },
+        "client_queue": {
+          "count": 10000,
+          "mean_ms": 2182.0119654587,
+          "p50_ms": 2202.116625,
+          "p99_ms": 3869.263334,
+          "p999_ms": 3909.829459,
+          "max_ms": 3919.818917
+        },
+        "send_start_to_stub_received": {
+          "count": 10000,
+          "mean_ms": 169.5329125929,
+          "p50_ms": 164.498875,
+          "p99_ms": 279.553042,
+          "p999_ms": 412.390291,
+          "max_ms": 423.325084
+        },
+        "stub_received_to_sdk_start": {
+          "count": 10000,
+          "mean_ms": 0.050627377200000004,
+          "p50_ms": 0.045125,
+          "p99_ms": 0.105959,
+          "p999_ms": 0.24575,
+          "max_ms": 10.894375
+        },
+        "stub_sdk_duration": {
+          "count": 10000,
+          "mean_ms": 1.1169371869,
+          "p50_ms": 1.06325,
+          "p99_ms": 1.2575,
+          "p999_ms": 1.268625,
+          "max_ms": 10.870416
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 14.334908620333135,
+          "max_rss_kib": 3840
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 7.1051286205129465,
+          "max_rss_kib": 27488
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2806,
+        "mean_ms": 5.75942140342124,
+        "p50_ms": 5.726917,
+        "p99_ms": 6.432,
+        "p999_ms": 16.467667,
+        "max_ms": 26.771083
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 12000,
+        "client_accepted": 12000,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate1000/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate1000/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate1000/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate1000/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31208,
+        "broker_helper": 31209
+      }
+    },
+    {
+      "round": 2,
+      "offered_rps": 1500.0,
+      "offered": 15000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 4149,
+      "sent": 9888,
+      "responses": 9888,
+      "accepted": 9888,
+      "status_counts": {
+        "1": 9888
+      },
+      "client_dropped": 5112,
+      "timed_out": 5739,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 738.4,
+      "accepted_rps_in_window": 737.5,
+      "stub_ok_rps_in_window": 736.6,
+      "terminal_rps_in_window": 738.5,
+      "peak_pending": 4096,
+      "peak_unsent": 4018,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 9888,
+          "mean_ms": 4750.253302574839,
+          "p50_ms": 5596.124167,
+          "p99_ms": 5846.987833,
+          "p999_ms": 5865.711459,
+          "max_ms": 5871.110375
+        },
+        "schedule_to_acceptance": {
+          "count": 9888,
+          "mean_ms": 4750.253302574839,
+          "p50_ms": 5596.124167,
+          "p99_ms": 5846.987833,
+          "p999_ms": 5865.711459,
+          "max_ms": 5871.110375
+        },
+        "send_start_to_acceptance": {
+          "count": 9888,
+          "mean_ms": 125.77954719286004,
+          "p50_ms": 120.310583,
+          "p99_ms": 242.588792,
+          "p999_ms": 268.935625,
+          "max_ms": 278.984166
+        },
+        "schedule_to_stub_ok": {
+          "count": 9888,
+          "mean_ms": 4800.399764535902,
+          "p50_ms": 5645.725625,
+          "p99_ms": 5895.966334,
+          "p999_ms": 5904.681834,
+          "max_ms": 5907.474334
+        },
+        "send_start_to_stub_ok": {
+          "count": 9888,
+          "mean_ms": 175.92600915392396,
+          "p50_ms": 168.6965,
+          "p99_ms": 281.876833,
+          "p999_ms": 300.574667,
+          "max_ms": 307.092833
+        },
+        "schedule_to_terminal_visible": {
+          "count": 9888,
+          "mean_ms": 4832.491295827063,
+          "p50_ms": 5674.42125,
+          "p99_ms": 5924.422417,
+          "p999_ms": 5947.688917,
+          "max_ms": 5960.695208
+        },
+        "generator_lag": {
+          "count": 15000,
+          "mean_ms": 0.06748561546666668,
+          "p50_ms": 0.061,
+          "p99_ms": 0.094375,
+          "p999_ms": 4.370334,
+          "max_ms": 11.674084
+        },
+        "client_queue": {
+          "count": 9888,
+          "mean_ms": 4624.473755381978,
+          "p50_ms": 5468.814458,
+          "p99_ms": 5733.209917,
+          "p999_ms": 5757.225417,
+          "max_ms": 5761.295084
+        },
+        "send_start_to_stub_received": {
+          "count": 9888,
+          "mean_ms": 174.75057804257685,
+          "p50_ms": 167.548917,
+          "p99_ms": 280.733166,
+          "p999_ms": 299.429375,
+          "max_ms": 305.848208
+        },
+        "stub_received_to_sdk_start": {
+          "count": 9888,
+          "mean_ms": 0.05226838248381877,
+          "p50_ms": 0.045166,
+          "p99_ms": 0.132916,
+          "p999_ms": 0.5305,
+          "max_ms": 10.164
+        },
+        "stub_sdk_duration": {
+          "count": 9888,
+          "mean_ms": 1.1231627288632686,
+          "p50_ms": 1.065875,
+          "p99_ms": 1.257292,
+          "p999_ms": 2.493667,
+          "max_ms": 23.679792
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 13.951930512162939,
+          "max_rss_kib": 3856
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 7.225106872370094,
+          "max_rss_kib": 27360
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 3124,
+        "mean_ms": 5.735365997119079,
+        "p50_ms": 5.587917,
+        "p99_ms": 6.585166,
+        "p999_ms": 14.945791,
+        "max_ms": 45.704042
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 12888,
+        "client_accepted": 12888,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate1500/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate1500/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate1500/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r2-rate1500/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31231,
+        "broker_helper": 31232
+      }
+    },
+    {
+      "round": 3,
+      "offered_rps": 100.0,
+      "offered": 1000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 1000,
+      "sent": 1000,
+      "responses": 1000,
+      "accepted": 1000,
+      "status_counts": {
+        "1": 1000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 100.0,
+      "accepted_rps_in_window": 100.0,
+      "stub_ok_rps_in_window": 100.0,
+      "terminal_rps_in_window": 100.0,
+      "peak_pending": 4,
+      "peak_unsent": 2,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 1000,
+          "mean_ms": 1.204768764,
+          "p50_ms": 0.975791,
+          "p99_ms": 2.861708,
+          "p999_ms": 23.616416,
+          "max_ms": 33.091416
+        },
+        "schedule_to_acceptance": {
+          "count": 1000,
+          "mean_ms": 1.204768764,
+          "p50_ms": 0.975791,
+          "p99_ms": 2.861708,
+          "p999_ms": 23.616416,
+          "max_ms": 33.091416
+        },
+        "send_start_to_acceptance": {
+          "count": 1000,
+          "mean_ms": 0.97584838,
+          "p50_ms": 0.889959,
+          "p99_ms": 2.27075,
+          "p999_ms": 19.678083,
+          "max_ms": 20.194833
+        },
+        "schedule_to_stub_ok": {
+          "count": 1000,
+          "mean_ms": 2.405363111,
+          "p50_ms": 2.166666,
+          "p99_ms": 4.380583,
+          "p999_ms": 25.85325,
+          "max_ms": 34.597083
+        },
+        "send_start_to_stub_ok": {
+          "count": 1000,
+          "mean_ms": 2.176442727,
+          "p50_ms": 2.05375,
+          "p99_ms": 3.893958,
+          "p999_ms": 21.18375,
+          "max_ms": 22.431667
+        },
+        "schedule_to_terminal_visible": {
+          "count": 1000,
+          "mean_ms": 7.3402551990000005,
+          "p50_ms": 7.15925,
+          "p99_ms": 15.631208,
+          "p999_ms": 43.311333,
+          "max_ms": 45.631208
+        },
+        "generator_lag": {
+          "count": 1000,
+          "mean_ms": 0.21572809099999998,
+          "p50_ms": 0.052458,
+          "p99_ms": 1.017791,
+          "p999_ms": 10.723,
+          "max_ms": 13.370916
+        },
+        "client_queue": {
+          "count": 1000,
+          "mean_ms": 0.228920384,
+          "p50_ms": 0.063958,
+          "p99_ms": 1.038708,
+          "p999_ms": 10.826291,
+          "max_ms": 13.413333
+        },
+        "send_start_to_stub_received": {
+          "count": 1000,
+          "mean_ms": 0.993412873,
+          "p50_ms": 0.898958,
+          "p99_ms": 2.2795,
+          "p999_ms": 19.697167,
+          "max_ms": 21.266125
+        },
+        "stub_received_to_sdk_start": {
+          "count": 1000,
+          "mean_ms": 0.063432495,
+          "p50_ms": 0.059542,
+          "p99_ms": 0.185292,
+          "p999_ms": 0.392458,
+          "max_ms": 0.89275
+        },
+        "stub_sdk_duration": {
+          "count": 1000,
+          "mean_ms": 1.119597359,
+          "p50_ms": 1.060375,
+          "p99_ms": 1.262667,
+          "p999_ms": 2.273875,
+          "max_ms": 3.818375
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 8.355768849140352,
+          "max_rss_kib": 3008
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 1.4965556147714065,
+          "max_rss_kib": 22880
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2136,
+        "mean_ms": 5.6460557308052435,
+        "p50_ms": 5.2625,
+        "p99_ms": 6.368625,
+        "p999_ms": 16.087584,
+        "max_ms": 21.289208
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 1200,
+        "client_accepted": 1200,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate100/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate100/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate100/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate100/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31262,
+        "broker_helper": 31263
+      }
+    },
+    {
+      "round": 3,
+      "offered_rps": 300.0,
+      "offered": 3000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 3000,
+      "sent": 3000,
+      "responses": 3000,
+      "accepted": 3000,
+      "status_counts": {
+        "1": 3000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 300.0,
+      "accepted_rps_in_window": 300.0,
+      "stub_ok_rps_in_window": 300.0,
+      "terminal_rps_in_window": 300.0,
+      "peak_pending": 22,
+      "peak_unsent": 1,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 3000,
+          "mean_ms": 1.1965749916666666,
+          "p50_ms": 1.081626,
+          "p99_ms": 2.153876,
+          "p999_ms": 3.281584,
+          "max_ms": 3.599584
+        },
+        "schedule_to_acceptance": {
+          "count": 3000,
+          "mean_ms": 1.1965749916666666,
+          "p50_ms": 1.081626,
+          "p99_ms": 2.153876,
+          "p999_ms": 3.281584,
+          "max_ms": 3.599584
+        },
+        "send_start_to_acceptance": {
+          "count": 3000,
+          "mean_ms": 1.0614684073333334,
+          "p50_ms": 0.926333,
+          "p99_ms": 1.996542,
+          "p999_ms": 3.227458,
+          "max_ms": 3.467959
+        },
+        "schedule_to_stub_ok": {
+          "count": 3000,
+          "mean_ms": 2.430047308333333,
+          "p50_ms": 2.362834,
+          "p99_ms": 3.443917,
+          "p999_ms": 4.41725,
+          "max_ms": 4.813917
+        },
+        "send_start_to_stub_ok": {
+          "count": 3000,
+          "mean_ms": 2.294940724,
+          "p50_ms": 2.210208,
+          "p99_ms": 3.290167,
+          "p999_ms": 4.357,
+          "max_ms": 4.786542
+        },
+        "schedule_to_terminal_visible": {
+          "count": 3000,
+          "mean_ms": 7.596565219333333,
+          "p50_ms": 7.390292,
+          "p99_ms": 11.691875,
+          "p999_ms": 17.758334,
+          "max_ms": 18.732084
+        },
+        "generator_lag": {
+          "count": 3000,
+          "mean_ms": 0.12477911833333333,
+          "p50_ms": 0.064625,
+          "p99_ms": 0.331375,
+          "p999_ms": 0.348125,
+          "max_ms": 0.401042
+        },
+        "client_queue": {
+          "count": 3000,
+          "mean_ms": 0.13510658433333333,
+          "p50_ms": 0.074917,
+          "p99_ms": 0.343626,
+          "p999_ms": 0.374584,
+          "max_ms": 0.483625
+        },
+        "send_start_to_stub_received": {
+          "count": 3000,
+          "mean_ms": 1.067557284,
+          "p50_ms": 0.93175,
+          "p99_ms": 1.999458,
+          "p999_ms": 3.234625,
+          "max_ms": 3.470959
+        },
+        "stub_received_to_sdk_start": {
+          "count": 3000,
+          "mean_ms": 0.12457832066666667,
+          "p50_ms": 0.064,
+          "p99_ms": 0.345833,
+          "p999_ms": 0.452208,
+          "max_ms": 1.038167
+        },
+        "stub_sdk_duration": {
+          "count": 3000,
+          "mean_ms": 1.1028051193333333,
+          "p50_ms": 1.057917,
+          "p99_ms": 1.258791,
+          "p999_ms": 1.268416,
+          "max_ms": 1.301167
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 10.09297677241962,
+          "max_rss_kib": 3280
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 4.610372105920074,
+          "max_rss_kib": 24480
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2089,
+        "mean_ms": 5.776962861177597,
+        "p50_ms": 5.791375,
+        "p99_ms": 6.312708,
+        "p999_ms": 14.660583,
+        "max_ms": 15.484709
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 3600,
+        "client_accepted": 3600,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate300/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate300/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate300/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate300/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31294,
+        "broker_helper": 31296
+      }
+    },
+    {
+      "round": 3,
+      "offered_rps": 600.0,
+      "offered": 6000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 6000,
+      "sent": 6000,
+      "responses": 6000,
+      "accepted": 6000,
+      "status_counts": {
+        "1": 6000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 600.0,
+      "accepted_rps_in_window": 600.0,
+      "stub_ok_rps_in_window": 600.0,
+      "terminal_rps_in_window": 600.1,
+      "peak_pending": 5,
+      "peak_unsent": 1,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 6000,
+          "mean_ms": 0.9273966965,
+          "p50_ms": 0.81075,
+          "p99_ms": 3.677334,
+          "p999_ms": 6.942167,
+          "max_ms": 8.110209
+        },
+        "schedule_to_acceptance": {
+          "count": 6000,
+          "mean_ms": 0.9273966965,
+          "p50_ms": 0.81075,
+          "p99_ms": 3.677334,
+          "p999_ms": 6.942167,
+          "max_ms": 8.110209
+        },
+        "send_start_to_acceptance": {
+          "count": 6000,
+          "mean_ms": 0.8442114414999999,
+          "p50_ms": 0.728875,
+          "p99_ms": 3.543708,
+          "p999_ms": 6.9095,
+          "max_ms": 7.96925
+        },
+        "schedule_to_stub_ok": {
+          "count": 6000,
+          "mean_ms": 2.2762742031666665,
+          "p50_ms": 2.130876,
+          "p99_ms": 5.530959,
+          "p999_ms": 9.225584,
+          "max_ms": 10.54425
+        },
+        "send_start_to_stub_ok": {
+          "count": 6000,
+          "mean_ms": 2.1930889481666664,
+          "p50_ms": 2.045667,
+          "p99_ms": 5.404292,
+          "p999_ms": 9.028625,
+          "max_ms": 10.494208
+        },
+        "schedule_to_terminal_visible": {
+          "count": 6000,
+          "mean_ms": 7.782341709833333,
+          "p50_ms": 7.580334,
+          "p99_ms": 13.868084,
+          "p999_ms": 19.186376,
+          "max_ms": 22.519709
+        },
+        "generator_lag": {
+          "count": 6000,
+          "mean_ms": 0.07423155433333334,
+          "p50_ms": 0.068167,
+          "p99_ms": 0.191292,
+          "p999_ms": 0.212251,
+          "max_ms": 0.214792
+        },
+        "client_queue": {
+          "count": 6000,
+          "mean_ms": 0.083185255,
+          "p50_ms": 0.077167,
+          "p99_ms": 0.201334,
+          "p999_ms": 0.221001,
+          "max_ms": 0.528084
+        },
+        "send_start_to_stub_received": {
+          "count": 6000,
+          "mean_ms": 0.9367521750000001,
+          "p50_ms": 0.744042,
+          "p99_ms": 4.218917,
+          "p999_ms": 7.92625,
+          "max_ms": 8.802
+        },
+        "stub_received_to_sdk_start": {
+          "count": 6000,
+          "mean_ms": 0.10158954533333332,
+          "p50_ms": 0.060541,
+          "p99_ms": 0.2515,
+          "p999_ms": 0.384125,
+          "max_ms": 1.53575
+        },
+        "stub_sdk_duration": {
+          "count": 6000,
+          "mean_ms": 1.1547472278333335,
+          "p50_ms": 1.205208,
+          "p99_ms": 1.257709,
+          "p999_ms": 1.261167,
+          "max_ms": 1.268583
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 13.339570587414155,
+          "max_rss_kib": 3616
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 9.350166299589361,
+          "max_rss_kib": 26576
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2131,
+        "mean_ms": 5.67804201877053,
+        "p50_ms": 5.528333,
+        "p99_ms": 6.312375,
+        "p999_ms": 14.833209,
+        "max_ms": 15.490209
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 7200,
+        "client_accepted": 7200,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate600/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate600/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate600/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate600/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31328,
+        "broker_helper": 31329
+      }
+    },
+    {
+      "round": 3,
+      "offered_rps": 1000.0,
+      "offered": 10000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 10000,
+      "sent": 10000,
+      "responses": 10000,
+      "accepted": 10000,
+      "status_counts": {
+        "1": 10000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 769.6,
+      "accepted_rps_in_window": 770.4,
+      "stub_ok_rps_in_window": 768.7,
+      "terminal_rps_in_window": 770.4,
+      "peak_pending": 2752,
+      "peak_unsent": 2660,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 10000,
+          "mean_ms": 1995.4683170030999,
+          "p50_ms": 1856.017667,
+          "p99_ms": 3541.795709,
+          "p999_ms": 3568.172334,
+          "max_ms": 3572.032792
+        },
+        "schedule_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 1995.4683170030999,
+          "p50_ms": 1856.017667,
+          "p99_ms": 3541.795709,
+          "p999_ms": 3568.172334,
+          "max_ms": 3572.032792
+        },
+        "send_start_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 117.84834619230001,
+          "p50_ms": 118.101416,
+          "p99_ms": 181.534291,
+          "p999_ms": 359.845916,
+          "max_ms": 367.055875
+        },
+        "schedule_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 2043.1498498741,
+          "p50_ms": 1904.136334,
+          "p99_ms": 3588.166709,
+          "p999_ms": 3610.473375,
+          "max_ms": 3612.657792
+        },
+        "send_start_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 165.5298790633,
+          "p50_ms": 164.120542,
+          "p99_ms": 215.410792,
+          "p999_ms": 361.163416,
+          "max_ms": 371.138459
+        },
+        "schedule_to_terminal_visible": {
+          "count": 10000,
+          "mean_ms": 2072.4661094455,
+          "p50_ms": 1933.785125,
+          "p99_ms": 3616.507334,
+          "p999_ms": 3638.851834,
+          "max_ms": 3646.851834
+        },
+        "generator_lag": {
+          "count": 10000,
+          "mean_ms": 0.068787925,
+          "p50_ms": 0.059125,
+          "p99_ms": 0.132542,
+          "p999_ms": 0.140667,
+          "max_ms": 0.369917
+        },
+        "client_queue": {
+          "count": 10000,
+          "mean_ms": 1877.6199708108002,
+          "p50_ms": 1737.687875,
+          "p99_ms": 3429.294834,
+          "p999_ms": 3457.111167,
+          "max_ms": 3462.269667
+        },
+        "send_start_to_stub_received": {
+          "count": 10000,
+          "mean_ms": 164.3671429706,
+          "p50_ms": 162.978833,
+          "p99_ms": 214.170417,
+          "p999_ms": 359.849708,
+          "max_ms": 369.740334
+        },
+        "stub_received_to_sdk_start": {
+          "count": 10000,
+          "mean_ms": 0.0500499537,
+          "p50_ms": 0.044458,
+          "p99_ms": 0.111666,
+          "p999_ms": 0.272916,
+          "max_ms": 8.713334
+        },
+        "stub_sdk_duration": {
+          "count": 10000,
+          "mean_ms": 1.112686139,
+          "p50_ms": 1.061042,
+          "p99_ms": 1.257292,
+          "p999_ms": 1.2625,
+          "max_ms": 1.268333
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 13.81952963108918,
+          "max_rss_kib": 3904
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 7.221015482911465,
+          "max_rss_kib": 27552
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2747,
+        "mean_ms": 5.720225078995268,
+        "p50_ms": 5.698083,
+        "p99_ms": 6.309875,
+        "p999_ms": 13.818041,
+        "max_ms": 14.444792
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 12000,
+        "client_accepted": 12000,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate1000/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate1000/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate1000/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate1000/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31346,
+        "broker_helper": 31347
+      }
+    },
+    {
+      "round": 3,
+      "offered_rps": 1500.0,
+      "offered": 15000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 4804,
+      "sent": 10299,
+      "responses": 10299,
+      "accepted": 10299,
+      "status_counts": {
+        "1": 10299
+      },
+      "client_dropped": 4701,
+      "timed_out": 5495,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 767.0,
+      "accepted_rps_in_window": 768.1,
+      "stub_ok_rps_in_window": 766.6,
+      "terminal_rps_in_window": 768.1,
+      "peak_pending": 4096,
+      "peak_unsent": 4018,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 10299,
+          "mean_ms": 4458.09172971337,
+          "p50_ms": 5206.3915,
+          "p99_ms": 5381.659875,
+          "p999_ms": 5417.369417,
+          "max_ms": 5432.080083
+        },
+        "schedule_to_acceptance": {
+          "count": 10299,
+          "mean_ms": 4458.09172971337,
+          "p50_ms": 5206.3915,
+          "p99_ms": 5381.659875,
+          "p999_ms": 5417.369417,
+          "max_ms": 5432.080083
+        },
+        "send_start_to_acceptance": {
+          "count": 10299,
+          "mean_ms": 116.82387690154384,
+          "p50_ms": 114.839,
+          "p99_ms": 187.190125,
+          "p999_ms": 323.3495,
+          "max_ms": 329.043875
+        },
+        "schedule_to_stub_ok": {
+          "count": 10299,
+          "mean_ms": 4505.654317118167,
+          "p50_ms": 5253.412791,
+          "p99_ms": 5424.640125,
+          "p999_ms": 5431.760125,
+          "max_ms": 5435.442333
+        },
+        "send_start_to_stub_ok": {
+          "count": 10299,
+          "mean_ms": 164.38646430634043,
+          "p50_ms": 163.755625,
+          "p99_ms": 229.174667,
+          "p999_ms": 326.082791,
+          "max_ms": 334.297833
+        },
+        "schedule_to_terminal_visible": {
+          "count": 10299,
+          "mean_ms": 4534.771359050587,
+          "p50_ms": 5285.945625,
+          "p99_ms": 5452.223708,
+          "p999_ms": 5474.124375,
+          "max_ms": 5482.230917
+        },
+        "generator_lag": {
+          "count": 15000,
+          "mean_ms": 0.05344830666666666,
+          "p50_ms": 0.059208,
+          "p99_ms": 0.090083,
+          "p999_ms": 0.097333,
+          "max_ms": 0.173834
+        },
+        "client_queue": {
+          "count": 10299,
+          "mean_ms": 4341.267852811827,
+          "p50_ms": 5074.838625,
+          "p99_ms": 5277.397792,
+          "p999_ms": 5312.604542,
+          "max_ms": 5318.707291
+        },
+        "send_start_to_stub_received": {
+          "count": 10299,
+          "mean_ms": 163.22293612117682,
+          "p50_ms": 162.53875,
+          "p99_ms": 227.861709,
+          "p999_ms": 324.7175,
+          "max_ms": 333.025375
+        },
+        "stub_received_to_sdk_start": {
+          "count": 10299,
+          "mean_ms": 0.04891407515292747,
+          "p50_ms": 0.0445,
+          "p99_ms": 0.111,
+          "p999_ms": 0.311084,
+          "max_ms": 2.768833
+        },
+        "stub_sdk_duration": {
+          "count": 10299,
+          "mean_ms": 1.1146141100106808,
+          "p50_ms": 1.063084,
+          "p99_ms": 1.257083,
+          "p999_ms": 1.262458,
+          "max_ms": 1.279792
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 13.829354056101268,
+          "max_rss_kib": 3888
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 7.475326516811497,
+          "max_rss_kib": 27696
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 3062,
+        "mean_ms": 5.7132869719137815,
+        "p50_ms": 5.595875,
+        "p99_ms": 6.307667,
+        "p999_ms": 14.417375,
+        "max_ms": 34.412791
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 13299,
+        "client_accepted": 13299,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate1500/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate1500/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate1500/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/service/r3-rate1500/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31366,
+        "broker_helper": 31367
+      }
+    }
+  ],
+  "zero_delay_runs": [
+    {
+      "round": 1,
+      "offered_rps": 1000.0,
+      "offered": 10000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 10000,
+      "sent": 10000,
+      "responses": 10000,
+      "accepted": 10000,
+      "status_counts": {
+        "1": 10000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 1159.8,
+      "accepted_rps_in_window": 1169.2,
+      "stub_ok_rps_in_window": 1169.2,
+      "terminal_rps_in_window": 1169.1,
+      "peak_pending": 2568,
+      "peak_unsent": 2487,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 10000,
+          "mean_ms": 763.7918826288001,
+          "p50_ms": 639.098709,
+          "p99_ms": 2022.196417,
+          "p999_ms": 2034.83675,
+          "max_ms": 2036.340792
+        },
+        "schedule_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 763.7918826288001,
+          "p50_ms": 639.098709,
+          "p99_ms": 2022.196417,
+          "p999_ms": 2034.83675,
+          "max_ms": 2036.340792
+        },
+        "send_start_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 44.6653329005,
+          "p50_ms": 57.531958,
+          "p99_ms": 100.540167,
+          "p999_ms": 137.971834,
+          "max_ms": 149.052417
+        },
+        "schedule_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 763.8573527748999,
+          "p50_ms": 639.141167,
+          "p99_ms": 2022.292875,
+          "p999_ms": 2034.887792,
+          "max_ms": 2036.395209
+        },
+        "send_start_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 44.7308030466,
+          "p50_ms": 57.61225,
+          "p99_ms": 100.628459,
+          "p999_ms": 138.045834,
+          "max_ms": 149.163875
+        },
+        "schedule_to_terminal_visible": {
+          "count": 10000,
+          "mean_ms": 768.6604895426001,
+          "p50_ms": 643.7545,
+          "p99_ms": 2027.914667,
+          "p999_ms": 2040.348042,
+          "max_ms": 2043.419042
+        },
+        "generator_lag": {
+          "count": 10000,
+          "mean_ms": 0.055168356599999996,
+          "p50_ms": 0.047375,
+          "p99_ms": 0.131959,
+          "p999_ms": 0.14225,
+          "max_ms": 1.299959
+        },
+        "client_queue": {
+          "count": 10000,
+          "mean_ms": 719.1265497283,
+          "p50_ms": 575.708,
+          "p99_ms": 1933.356459,
+          "p999_ms": 1948.4415,
+          "max_ms": 1957.14375
+        },
+        "send_start_to_stub_received": {
+          "count": 10000,
+          "mean_ms": 44.6753625025,
+          "p50_ms": 57.55725,
+          "p99_ms": 100.544459,
+          "p999_ms": 137.974542,
+          "max_ms": 149.115417
+        },
+        "stub_received_to_sdk_start": {
+          "count": 10000,
+          "mean_ms": 0.0548014821,
+          "p50_ms": 0.049209,
+          "p99_ms": 0.132417,
+          "p999_ms": 0.368542,
+          "max_ms": 1.461875
+        },
+        "stub_sdk_duration": {
+          "count": 10000,
+          "mean_ms": 0.000639062,
+          "p50_ms": 0.000542,
+          "p99_ms": 0.001584,
+          "p999_ms": 0.008042,
+          "max_ms": 0.030916
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 18.44035773552904,
+          "max_rss_kib": 4160
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 16.322208536177733,
+          "max_rss_kib": 29728
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2120,
+        "mean_ms": 5.712545381603774,
+        "p50_ms": 5.623458,
+        "p99_ms": 6.338708,
+        "p999_ms": 14.82775,
+        "max_ms": 16.003
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 12000,
+        "client_accepted": 12000,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r1-rate1000/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r1-rate1000/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r1-rate1000/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r1-rate1000/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31396,
+        "broker_helper": 31397
+      }
+    },
+    {
+      "round": 2,
+      "offered_rps": 1000.0,
+      "offered": 10000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 10000,
+      "sent": 10000,
+      "responses": 10000,
+      "accepted": 10000,
+      "status_counts": {
+        "1": 10000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 1000.0,
+      "accepted_rps_in_window": 1000.0,
+      "stub_ok_rps_in_window": 1000.0,
+      "terminal_rps_in_window": 1000.1,
+      "peak_pending": 394,
+      "peak_unsent": 312,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 10000,
+          "mean_ms": 0.6849750993999999,
+          "p50_ms": 0.421709,
+          "p99_ms": 6.169959,
+          "p999_ms": 32.291167,
+          "max_ms": 33.398875
+        },
+        "schedule_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 0.6849750993999999,
+          "p50_ms": 0.421709,
+          "p99_ms": 6.169959,
+          "p999_ms": 32.291167,
+          "max_ms": 33.398875
+        },
+        "send_start_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 0.61251658,
+          "p50_ms": 0.351209,
+          "p99_ms": 6.015292,
+          "p999_ms": 30.124,
+          "max_ms": 32.537416
+        },
+        "schedule_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 0.7445418042,
+          "p50_ms": 0.476584,
+          "p99_ms": 6.284,
+          "p999_ms": 32.428834,
+          "max_ms": 33.53675
+        },
+        "send_start_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 0.6720832848,
+          "p50_ms": 0.412416,
+          "p99_ms": 6.127708,
+          "p999_ms": 30.41275,
+          "max_ms": 32.656208
+        },
+        "schedule_to_terminal_visible": {
+          "count": 10000,
+          "mean_ms": 5.1126322232999994,
+          "p50_ms": 4.870625,
+          "p99_ms": 13.519792,
+          "p999_ms": 38.205292,
+          "max_ms": 41.329584
+        },
+        "generator_lag": {
+          "count": 10000,
+          "mean_ms": 0.0633080867,
+          "p50_ms": 0.055042,
+          "p99_ms": 0.106375,
+          "p999_ms": 4.2525,
+          "max_ms": 7.800625
+        },
+        "client_queue": {
+          "count": 10000,
+          "mean_ms": 0.0724585194,
+          "p50_ms": 0.063709,
+          "p99_ms": 0.122834,
+          "p999_ms": 4.331792,
+          "max_ms": 7.8455
+        },
+        "send_start_to_stub_received": {
+          "count": 10000,
+          "mean_ms": 0.6203700414,
+          "p50_ms": 0.363458,
+          "p99_ms": 6.022333,
+          "p999_ms": 30.258416,
+          "max_ms": 32.57775
+        },
+        "stub_received_to_sdk_start": {
+          "count": 10000,
+          "mean_ms": 0.051108177600000006,
+          "p50_ms": 0.046583,
+          "p99_ms": 0.145833,
+          "p999_ms": 0.241542,
+          "max_ms": 2.729833
+        },
+        "stub_sdk_duration": {
+          "count": 10000,
+          "mean_ms": 0.0006050658,
+          "p50_ms": 0.000542,
+          "p99_ms": 0.001375,
+          "p999_ms": 0.002417,
+          "max_ms": 0.007792
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 16.70789532060947,
+          "max_rss_kib": 4160
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 11.595778095646875,
+          "max_rss_kib": 29600
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2140,
+        "mean_ms": 5.655567659345794,
+        "p50_ms": 5.52475,
+        "p99_ms": 6.326834,
+        "p999_ms": 13.710666,
+        "max_ms": 14.425667
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 12000,
+        "client_accepted": 12000,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r2-rate1000/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r2-rate1000/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r2-rate1000/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r2-rate1000/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31413,
+        "broker_helper": 31414
+      }
+    },
+    {
+      "round": 3,
+      "offered_rps": 1000.0,
+      "offered": 10000,
+      "arrival_generation_complete": true,
+      "accepted_within_timeout": 10000,
+      "sent": 10000,
+      "responses": 10000,
+      "accepted": 10000,
+      "status_counts": {
+        "1": 10000
+      },
+      "client_dropped": 0,
+      "timed_out": 0,
+      "unanswered_sent": 0,
+      "unsent": 0,
+      "sent_rps_in_window": 1000.0,
+      "accepted_rps_in_window": 1000.0,
+      "stub_ok_rps_in_window": 1000.0,
+      "terminal_rps_in_window": 999.7,
+      "peak_pending": 316,
+      "peak_unsent": 238,
+      "transport_error": null,
+      "latency": {
+        "schedule_to_response": {
+          "count": 10000,
+          "mean_ms": 0.5236491266000001,
+          "p50_ms": 0.411834,
+          "p99_ms": 2.937917,
+          "p999_ms": 10.911792,
+          "max_ms": 14.452959
+        },
+        "schedule_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 0.5236491266000001,
+          "p50_ms": 0.411834,
+          "p99_ms": 2.937917,
+          "p999_ms": 10.911792,
+          "max_ms": 14.452959
+        },
+        "send_start_to_acceptance": {
+          "count": 10000,
+          "mean_ms": 0.4615352345,
+          "p50_ms": 0.334875,
+          "p99_ms": 2.8245,
+          "p999_ms": 10.82975,
+          "max_ms": 14.329042
+        },
+        "schedule_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 0.5835440470000001,
+          "p50_ms": 0.464584,
+          "p99_ms": 3.02275,
+          "p999_ms": 11.381459,
+          "max_ms": 14.532292
+        },
+        "send_start_to_stub_ok": {
+          "count": 10000,
+          "mean_ms": 0.5214301549,
+          "p50_ms": 0.389959,
+          "p99_ms": 2.906334,
+          "p999_ms": 11.315584,
+          "max_ms": 14.408375
+        },
+        "schedule_to_terminal_visible": {
+          "count": 10000,
+          "mean_ms": 4.9406588866,
+          "p50_ms": 4.847334,
+          "p99_ms": 10.298542,
+          "p999_ms": 17.321459,
+          "max_ms": 21.084334
+        },
+        "generator_lag": {
+          "count": 10000,
+          "mean_ms": 0.052943770700000004,
+          "p50_ms": 0.055167,
+          "p99_ms": 0.097084,
+          "p999_ms": 0.129709,
+          "max_ms": 0.433375
+        },
+        "client_queue": {
+          "count": 10000,
+          "mean_ms": 0.0621138921,
+          "p50_ms": 0.064167,
+          "p99_ms": 0.111542,
+          "p999_ms": 0.1815,
+          "max_ms": 0.668792
+        },
+        "send_start_to_stub_received": {
+          "count": 10000,
+          "mean_ms": 0.4690982467,
+          "p50_ms": 0.339959,
+          "p99_ms": 2.828042,
+          "p999_ms": 10.848833,
+          "max_ms": 14.3355
+        },
+        "stub_received_to_sdk_start": {
+          "count": 10000,
+          "mean_ms": 0.0516669482,
+          "p50_ms": 0.0465,
+          "p99_ms": 0.151958,
+          "p999_ms": 0.300833,
+          "max_ms": 3.3515
+        },
+        "stub_sdk_duration": {
+          "count": 10000,
+          "mean_ms": 0.00066496,
+          "p50_ms": 0.000625,
+          "p99_ms": 0.001458,
+          "p999_ms": 0.003083,
+          "max_ms": 0.020542
+        }
+      },
+      "resources": {
+        "cpp_trader": {
+          "cpu_percent_one_core": 16.57008948650415,
+          "max_rss_kib": 4112
+        },
+        "broker_helper": {
+          "cpu_percent_one_core": 11.835778204645822,
+          "max_rss_kib": 29712
+        }
+      },
+      "terminal_observer_poll_gap": {
+        "count": 2142,
+        "mean_ms": 5.650423980859011,
+        "p50_ms": 5.525084,
+        "p99_ms": 6.327583,
+        "p999_ms": 14.469208,
+        "max_ms": 14.783708
+      },
+      "correctness": {
+        "passed": true,
+        "persisted_orders": 12000,
+        "client_accepted": 12000,
+        "persisted_without_client_response": [],
+        "no_duplicate_submission": true
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--mode",
+        "stub",
+        "--socket",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r3-rate1000/trade.sock",
+        "--database",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r3-rate1000/cpp.db",
+        "--journal",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r3-rate1000/broker.db",
+        "--config",
+        "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay/r3-rate1000/broker.json",
+        "--python",
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+      ],
+      "pids": {
+        "cpp_trader": 31434,
+        "broker_helper": 31435
+      }
+    }
+  ],
+  "structure_runs": [
+    {
+      "round": 1,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.39296425,
+      "operations_per_second": 25447607.5114,
+      "amortized_ns_per_operation": 39.296425,
+      "cpu_seconds": 0.784824,
+      "cpu_percent_one_core": 199.718931175,
+      "full_retries": 5762417,
+      "empty_retries": 226833550,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 8.079926042,
+      "operations_per_second": 1237635.09072,
+      "amortized_ns_per_operation": 807.9926042,
+      "cpu_seconds": 12.896028,
+      "cpu_percent_one_core": 159.605767837,
+      "full_retries": 579644416,
+      "empty_retries": 211306570,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.470536416,
+      "operations_per_second": 21252340.2227,
+      "amortized_ns_per_operation": 47.0536416,
+      "cpu_seconds": 0.905953,
+      "cpu_percent_one_core": 192.536213818,
+      "full_retries": 23578184,
+      "empty_retries": 186046087,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 187.2553664,
+        "p50_ns": 125,
+        "p99_ns": 375,
+        "p999_ns": 9292,
+        "max_ns": 1928166
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 8.051766,
+      "operations_per_second": 1241963.56427,
+      "amortized_ns_per_operation": 805.1766,
+      "cpu_seconds": 12.888181,
+      "cpu_percent_one_core": 160.066512117,
+      "full_retries": 549580103,
+      "empty_retries": 233613823,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 9686.5171904,
+        "p50_ns": 7417,
+        "p99_ns": 35334,
+        "p999_ns": 52917,
+        "max_ns": 1489000
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.387303625,
+      "operations_per_second": 25819536.2876,
+      "amortized_ns_per_operation": 38.7303625,
+      "cpu_seconds": 0.774012,
+      "cpu_percent_one_core": 199.84630921,
+      "full_retries": 216625,
+      "empty_retries": 207575328,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.5099145,
+      "operations_per_second": 19611130.8857,
+      "amortized_ns_per_operation": 50.99145,
+      "cpu_seconds": 0.816852,
+      "cpu_percent_one_core": 160.193914862,
+      "full_retries": 8035338,
+      "empty_retries": 1617739,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.32164525,
+      "operations_per_second": 31090152.8936,
+      "amortized_ns_per_operation": 32.164525,
+      "cpu_seconds": 0.6419,
+      "cpu_percent_one_core": 199.567691424,
+      "full_retries": 899226,
+      "empty_retries": 123742140,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 428.370368,
+        "p50_ns": 125,
+        "p99_ns": 11666,
+        "p999_ns": 35375,
+        "max_ns": 56417
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.509576292,
+      "operations_per_second": 19624146.8785,
+      "amortized_ns_per_operation": 50.9576292,
+      "cpu_seconds": 0.810641,
+      "cpu_percent_one_core": 159.081380497,
+      "full_retries": 6575570,
+      "empty_retries": 2893861,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 29734.5086848,
+        "p50_ns": 26291,
+        "p99_ns": 96000,
+        "p999_ns": 167750,
+        "max_ns": 494542
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "pool",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 64,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.050898666,
+      "operations_per_second": 196468803.328,
+      "amortized_ns_per_operation": 5.0898666,
+      "cpu_seconds": 0.05059,
+      "cpu_percent_one_core": 99.3935676035,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 50000005000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=pool",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "heap",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 64,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.206755125,
+      "operations_per_second": 48366394.7871,
+      "amortized_ns_per_operation": 20.6755125,
+      "cpu_seconds": 0.205822,
+      "cpu_percent_one_core": 99.5486810786,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 50000005000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=heap",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "clock",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 0,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.146366917,
+      "operations_per_second": 68321449.99,
+      "amortized_ns_per_operation": 14.6366917,
+      "cpu_seconds": 0.145731,
+      "cpu_percent_one_core": 99.5655322849,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 0,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=clock",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 1,
+      "case": "empty",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 0,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.002854292,
+      "operations_per_second": 3503495788.1,
+      "amortized_ns_per_operation": 0.2854292,
+      "cpu_seconds": 0.002854,
+      "cpu_percent_one_core": 99.9897697923,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 0,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=empty",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.397903375,
+      "operations_per_second": 25131729.5311,
+      "amortized_ns_per_operation": 39.7903375,
+      "cpu_seconds": 0.793829,
+      "cpu_percent_one_core": 199.502957219,
+      "full_retries": 7073197,
+      "empty_retries": 193597802,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 112.5737984,
+        "p50_ns": 84,
+        "p99_ns": 166,
+        "p999_ns": 417,
+        "max_ns": 59459
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 8.276449583,
+      "operations_per_second": 1208247.55829,
+      "amortized_ns_per_operation": 827.6449583,
+      "cpu_seconds": 13.143396,
+      "cpu_percent_one_core": 158.804761247,
+      "full_retries": 584355124,
+      "empty_retries": 224168970,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.401698375,
+      "operations_per_second": 24894300.3566,
+      "amortized_ns_per_operation": 40.1698375,
+      "cpu_seconds": 0.800685,
+      "cpu_percent_one_core": 199.32492881,
+      "full_retries": 7815451,
+      "empty_retries": 234097633,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "empty",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 0,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.002933833,
+      "operations_per_second": 3408510300.35,
+      "amortized_ns_per_operation": 0.2933833,
+      "cpu_seconds": 0.002934,
+      "cpu_percent_one_core": 100.005692212,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 0,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=empty",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "clock",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 0,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.143337625,
+      "operations_per_second": 69765352.956,
+      "amortized_ns_per_operation": 14.3337625,
+      "cpu_seconds": 0.143145,
+      "cpu_percent_one_core": 99.8656144889,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 0,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=clock",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "heap",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 64,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.201163041,
+      "operations_per_second": 49710920.8048,
+      "amortized_ns_per_operation": 20.1163041,
+      "cpu_seconds": 0.201061,
+      "cpu_percent_one_core": 99.9492744793,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 50000005000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=heap",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "pool",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 64,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.049741917,
+      "operations_per_second": 201037688.194,
+      "amortized_ns_per_operation": 4.9741917,
+      "cpu_seconds": 0.049736,
+      "cpu_percent_one_core": 99.9881046,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 50000005000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=pool",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.52137375,
+      "operations_per_second": 19180098.7296,
+      "amortized_ns_per_operation": 52.137375,
+      "cpu_seconds": 0.833943,
+      "cpu_percent_one_core": 159.951090748,
+      "full_retries": 6298883,
+      "empty_retries": 2776958,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 30246.865312,
+        "p50_ns": 26833,
+        "p99_ns": 90459,
+        "p999_ns": 246542,
+        "max_ns": 1414333
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.277111792,
+      "operations_per_second": 36086519.1908,
+      "amortized_ns_per_operation": 27.7111792,
+      "cpu_seconds": 0.553457,
+      "cpu_percent_one_core": 199.723366518,
+      "full_retries": 410334,
+      "empty_retries": 89342640,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 323.6257152,
+        "p50_ns": 84,
+        "p99_ns": 4875,
+        "p999_ns": 25375,
+        "max_ns": 79834
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.695700125,
+      "operations_per_second": 14374009.204,
+      "amortized_ns_per_operation": 69.5700125,
+      "cpu_seconds": 0.88341,
+      "cpu_percent_one_core": 126.981434709,
+      "full_retries": 13055494,
+      "empty_retries": 2906382,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.403106334,
+      "operations_per_second": 24807350.2115,
+      "amortized_ns_per_operation": 40.3106334,
+      "cpu_seconds": 0.795753,
+      "cpu_percent_one_core": 197.405233528,
+      "full_retries": 858663,
+      "empty_retries": 208733947,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 2,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 8.5318705,
+      "operations_per_second": 1172075.92403,
+      "amortized_ns_per_operation": 853.18705,
+      "cpu_seconds": 13.289874,
+      "cpu_percent_one_core": 155.767413488,
+      "full_retries": 595632966,
+      "empty_retries": 242747686,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 10917.5854464,
+        "p50_ns": 7708,
+        "p99_ns": 37083,
+        "p999_ns": 58917,
+        "max_ns": 127445375
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.317662208,
+      "operations_per_second": 31479980.1429,
+      "amortized_ns_per_operation": 31.7662208,
+      "cpu_seconds": 0.634754,
+      "cpu_percent_one_core": 199.820433156,
+      "full_retries": 179890,
+      "empty_retries": 121666618,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 277.4696704,
+        "p50_ns": 125,
+        "p99_ns": 5917,
+        "p999_ns": 16875,
+        "max_ns": 48542
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.500204583,
+      "operations_per_second": 19991820.027,
+      "amortized_ns_per_operation": 50.0204583,
+      "cpu_seconds": 0.803534,
+      "cpu_percent_one_core": 160.641071135,
+      "full_retries": 5539102,
+      "empty_retries": 2655143,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 28867.4392256,
+        "p50_ns": 26541,
+        "p99_ns": 74333,
+        "p999_ns": 112375,
+        "max_ns": 445167
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "pool",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 64,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.051053833,
+      "operations_per_second": 195871679.214,
+      "amortized_ns_per_operation": 5.1053833,
+      "cpu_seconds": 0.051049,
+      "cpu_percent_one_core": 99.9905335217,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 50000005000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=pool",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "heap",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 64,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.202198584,
+      "operations_per_second": 49456330.5152,
+      "amortized_ns_per_operation": 20.2198584,
+      "cpu_seconds": 0.202165,
+      "cpu_percent_one_core": 99.983390586,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 50000005000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=heap",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "clock",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 0,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.145284333,
+      "operations_per_second": 68830546.2365,
+      "amortized_ns_per_operation": 14.5284333,
+      "cpu_seconds": 0.14527,
+      "cpu_percent_one_core": 99.9901345178,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 0,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=clock",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "empty",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 0,
+      "message_bytes": 0,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.003008583,
+      "operations_per_second": 3323823873.23,
+      "amortized_ns_per_operation": 0.3008583,
+      "cpu_seconds": 0.003009,
+      "cpu_percent_one_core": 100.013860346,
+      "full_retries": 0,
+      "empty_retries": 0,
+      "checksum": 0,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=empty",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.395288292,
+      "operations_per_second": 25297991.8768,
+      "amortized_ns_per_operation": 39.5288292,
+      "cpu_seconds": 0.79033,
+      "cpu_percent_one_core": 199.9376192,
+      "full_retries": 9614311,
+      "empty_retries": 227578881,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 8.804241917,
+      "operations_per_second": 1135816.13207,
+      "amortized_ns_per_operation": 880.4241917,
+      "cpu_seconds": 13.735578,
+      "cpu_percent_one_core": 156.010910757,
+      "full_retries": 622893124,
+      "empty_retries": 243941198,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 0.448843125,
+      "operations_per_second": 22279499.1012,
+      "amortized_ns_per_operation": 44.8843125,
+      "cpu_seconds": 0.850391,
+      "cpu_percent_one_core": 189.462855201,
+      "full_retries": 20327878,
+      "empty_retries": 203623338,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 147.1371648,
+        "p50_ns": 125,
+        "p99_ns": 250,
+        "p999_ns": 7708,
+        "max_ns": 1431291
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 16,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 64,
+      "seconds": 8.35736375,
+      "operations_per_second": 1196549.56983,
+      "amortized_ns_per_operation": 835.736375,
+      "cpu_seconds": 13.191008,
+      "cpu_percent_one_core": 157.836949481,
+      "full_retries": 568567303,
+      "empty_retries": 245052080,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": {
+        "count": 156250,
+        "mean_ns": 10029.4870784,
+        "p50_ns": 7500,
+        "p99_ns": 37834,
+        "p999_ns": 65708,
+        "max_ns": 14994375
+      },
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=16",
+        "--sample-every=64"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "spsc",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.392997,
+      "operations_per_second": 25445486.8612,
+      "amortized_ns_per_operation": 39.2997,
+      "cpu_seconds": 0.785382,
+      "cpu_percent_one_core": 199.84427362,
+      "full_retries": 289945,
+      "empty_retries": 215387330,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=spsc",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=0"
+      ]
+    },
+    {
+      "round": 3,
+      "case": "mutex",
+      "count": 10000000,
+      "warmup": 100000,
+      "capacity": 1024,
+      "message_bytes": 64,
+      "order_entry_bytes": 96,
+      "sample_every": 0,
+      "seconds": 0.513087875,
+      "operations_per_second": 19489838.8507,
+      "amortized_ns_per_operation": 51.3087875,
+      "cpu_seconds": 0.824058,
+      "cpu_percent_one_core": 160.607576236,
+      "full_retries": 9137722,
+      "empty_retries": 1406424,
+      "checksum": 49999995000000,
+      "producer_cpu": -1,
+      "consumer_cpu": -1,
+      "correctness": "passed",
+      "attempt_to_pop_latency": null,
+      "command": [
+        "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "--case=mutex",
+        "--count=10000000",
+        "--warmup=100000",
+        "--capacity=1024",
+        "--sample-every=0"
+      ]
+    }
+  ],
+  "metadata": {
+    "service": {
+      "started_utc": "2026-10-28T07:22:44Z",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "sqlite_runtime": "3.49.1",
+      "clock": "namespace(implementation='mach_absolute_time()', monotonic=True, adjustable=False, resolution=4.166666666666666e-08)",
+      "build_cache_flags": [
+        "CMAKE_BUILD_TYPE:STRING=Release",
+        "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++",
+        "CMAKE_CXX_FLAGS:STRING=",
+        "CMAKE_CXX_FLAGS_DEBUG:STRING=-g",
+        "CMAKE_CXX_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG -g -fno-omit-frame-pointer",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG",
+        "QUANT_SANITIZER:STRING=",
+        "CMAKE_CXX_FLAGS-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_DEBUG-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1"
+      ],
+      "binary": "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+      "binary_sha256": "451c219e58498eb986dd719451eacd954edbf3eab918c2b0fdf9b9a3222fb711",
+      "parameters": {
+        "binary": "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "output": "/private/tmp/qt-perf-20261028-2r2cjsih/service",
+        "rates": "100,300,600,1000,1500",
+        "duration": 10.0,
+        "warmup": 2.0,
+        "rounds": 3,
+        "ack_delay_ms": 1.0,
+        "completion_delay_ms": 1,
+        "jitter_ms": 0,
+        "seed": 42,
+        "max_pending": 4096,
+        "response_timeout": 5,
+        "drain_timeout": 30,
+        "observe_ms": 5
+      },
+      "git_head": "b1462f352f2678f848f250c55b05de29b96f9148",
+      "source_sha256": {
+        "src/recovery_main.cpp": "b57893055458a2f0a0fa66d36a5198d239478ca3cee2cfa7f02b15cd23e23d5e",
+        "src/sqlite_storage.cpp": "c288afbf0f86c5ce59e97afded7b1a5bf6eed6a9939406b257a42186f2cc8ee7",
+        "src/unix_plan_server.cpp": "51cda66b5134da9c0eb05bec86efbbebc28651256a1a330d041b39834a3bf3ae",
+        "src/ipc_broker.cpp": "00d579dc563b2dbefc317c833c71df28f45fe49297fa882003c20da7da510971",
+        "src/trading_runtime.cpp": "9aa290afd2c4b249bbd8e3763ed7c6dae3d4609d7bad2e9dbbba3e8ff18c37ed",
+        "src/order_report.cpp": "cb0a24a990f5944aef91ec65c8e6397fade1040fa58ef46bb012983c1fe524a5",
+        "src/recovery_decision.cpp": "a8e3aace509f6a919e69e398880ef1ee215dd54358f5fa44565b3ccedf383da6",
+        "src/ipc_protocol.cpp": "8ea418a06a7647b90f0428bf284be2676d005604763fc07e910cac833302e26e",
+        "src/storage_worker.cpp": "c56da147fc9c8ed15488c7fcf5a98abdd882d135482a854c1939d886da72bb29",
+        "src/engine.cpp": "50a3b9dc73066a55215eb1723384994468799a6ce77ceadd4e49b8a6259fa07d",
+        "src/order_preparation.cpp": "6a2c21693efcd7604192c6ed1dca59f7fbf379ce21c422d4ffc78a89d6b81c4a",
+        "src/recovery.cpp": "00abe67ec04627f644e2d7a1f6fa9533525685dc5e2a5b70f1fc35df84338fd3",
+        "src/main.cpp": "397fdc742cb784e8502f29925159879d32137327294a3c4b3e582b79ecd12d74",
+        "include/storage_message.h": "29e82688568ab7365d1663aba91269f1a15b9b18e473a457cada9303d52c3e4c",
+        "include/broker_gateway.h": "b0e3e17544e54878ccc893ef079a84cc155cf45a5919e798e0665ccd4fa2f5e9",
+        "include/engine.h": "b9fc0183bb87b63170e9522323f469273f6ec696c7e8f590fa819541d5baa5f7",
+        "include/hashmap_v2.h": "2efa9f003da0d6ce5c6744ae6f4543acddba3849841516c30bf706fc98dca181",
+        "include/order_report.h": "1dd1ce6a8291acf754194b22e825759c58ede802137c5beb0d0cfeea6fecf324",
+        "include/order_index.h": "5ef3d995d8b18607998959b51a5d51b24e3e27d0c4a2b2acac90e32e2475536d",
+        "include/account.h": "864cc782786fad10ea467e6c3bf1f8085d81a3cea95ea41c54cad613922e0c9b",
+        "include/futex.h": "676510ef6757694ac7bf17a1cc58cb13d53cd6cdfd67e9533cba4e88d2447e1d",
+        "include/hashmap.h": "f4351f71e166d9fe18bad1d9aad7b9fb2fc9c18656295f565e9540d3a00ea514",
+        "include/stored_trading_state.h": "46cf9dbe046fe511aa3479e1bace98cf5819ba0b421a305477748bfc659407ea",
+        "include/trading_runtime.h": "4d3c361bd7297ca85cfcd175242e93de70abc9068a188150dff678ba448158a0",
+        "include/unix_plan_server.h": "938ebf98d1ccc6666bf54d5c434cd96a93857f03ef802892570d555188145baf",
+        "include/order.h": "fa9dfd16916e359f76061fcc04e5224426d0a156a633ae378f4fb2f83d3955b4",
+        "include/broker_report_source.h": "12ce2595de02b6a420f1ed425aa82de8cd42733b65794e3e729879fb8826e4dc",
+        "include/local_queue.h": "2dc93cf0de337b4d864dff9cf2d2ab5bc135cc22f9b6103db4835e83376eed3b",
+        "include/order_preparation.h": "375285804d11f4ad767f952aa528ddd1005bde82f5d7a75f45a7146a43f521f5",
+        "include/recovery.h": "a8e367d05aecb921e51f4591da02661e217b4b12bb07d4f195d33008cad90a0a",
+        "include/virtual_template.h": "98372aa96bdd7a13b5fd52be8d19250f91a9264c45ab331937744d00849b5ed5",
+        "include/spsc_queue.h": "8c00bc67bd7575603f8e305d61ed6a718f8d59c6f3dbed43c5f68fb53c7b648c",
+        "include/order_pool.h": "ae31b45daaa11ff17559903c520d656f7d981b950c17f66852fd707bfff688b2",
+        "include/order_state.h": "9871519f1c56f43067149cdfd5d79e7d236f797956857cdd940ff00a3ec97c70",
+        "include/sqlite_storage.h": "ad6fcc68250bc4b9e6ac9092bc6dea91972e06474751511544ead80fed9d549c",
+        "include/storage_worker.h": "1026d2e31a5c6bc1b574432ba5dc3c7c8bf231326ad72688ad12143a2a58524f",
+        "include/process_lock.h": "277f9e13480db02319fee45f1bfce87ff3da8583956d97573b574ca5fc0dbcf6",
+        "include/ipc_protocol.h": "dbd2a0456ada62036a3ca61e840fac241029ac78fb814654c3e64188a34dce80",
+        "include/ipc_broker.h": "550cdf05fd5b21df9dc36dfe36e41043b160d65d1df2d1087af7f6490b7b850b",
+        "adapters/python/quant_bridge/runner.py": "811a539bd24daedacc98ae4a2703ce5fb98c9cf26537318f9b0917e1aa6a53a5",
+        "adapters/python/quant_bridge/journal.py": "47a3de008751656e4404f458813f349099c89da3a03ff6f74f7694aa5317c025",
+        "adapters/python/quant_bridge/recovery.py": "84331625ec8c14c279efeae42fd7bf0f67e3bf6995badbc4c38252baf35fc885",
+        "adapters/python/quant_bridge/protocol.py": "9d6da5533a7c132a47d1d18a6e0a8ae0f95d48469daffd0323ece3ca13651c99",
+        "adapters/python/quant_bridge/client.py": "b9b5ccd0bce7fe98f346a39fcb9450d2b4b58549d4c8fc058bbcc429b5e1b673",
+        "adapters/python/quant_bridge/__init__.py": "5f43d38a4ebbc90d40b6f8795298b536e909728e485ac3c63a508bb899c1208c",
+        "adapters/python/quant_bridge/decision_service.py": "248529d04652cafde527b1e1265d06b6b1c8dbaf54ee89aef359165352d39622",
+        "adapters/python/quant_bridge/inspect_futu.py": "90c29a7c6d5cca8d3985cc47d5308189137e3b2e3d8c9df6709778ad128b5f4b",
+        "adapters/python/quant_bridge/futu_adapter.py": "2af40242e55941adc3b62e13c84590272f212e7d2d5613ee68c7bd765b5fee19",
+        "adapters/python/quant_bridge/stub_broker.py": "b23fd8a8eb980d758d83475c751f8353145ad04ed4086cdabcdbd9274afbcaa2",
+        "adapters/python/quant_bridge/prepare.py": "7f333edfaa2029dea00bf0cabef31bd4ced95ee09f846644dcf41ce53ce5fc18",
+        "adapters/python/quant_bridge/lab.py": "4cef014da4b65005308b8b7bcf9ef69f9019ebdf16f35022447763af20279f50",
+        "adapters/python/quant_bridge/load_client.py": "beb408984460bd442c7a56f72d685e7c8a633aa4c8da1fc0030fe7a0d5df4501",
+        "tools/benchmark_broker_journal.py": "0ddaa5e0e7924fd871bc87a370aabf2fd96bc489e7e587589f2d04d845017c63",
+        "tools/run_structure_benchmarks.py": "3b5fc3335bde769ea3e6dbe490d508b383695076d0353c12d16b50b5f463e77d",
+        "tools/run_engine_benchmarks.py": "4171492ee2f067d7f21ae5068af4ec9be325a3519efc89e24e15b3b57222c927",
+        "tools/benchmark_service.py": "64d0d0873fec27c0915a90e49bd6b7edf499cfd0fd2528bb033857f7c83da50e",
+        "tools/service_load.py": "0a54bb8da236d46e503e923031142e54f6fdfb9d41a1a668ada06d9464347ed7",
+        "tools/migrate_storage_v1.py": "34bb5ee70e38bfe59b0abd44549dbee5f5e088eee2a55a13ad4876b0afa6a084",
+        "tools/build_learning.py": "b2129e0ca492926d69b4f8ee4eeab8ef9f76fcf111afccc434eb04ff28151385"
+      },
+      "load": "open-loop scheduled arrivals; one current protocol connection; send and receive independent; no retries",
+      "latency": "primary origin is scheduled arrival, includes client/socket queues; pre-send-call origin additionally provided; terminal is read-only observer visibility"
+    },
+    "zero-delay": {
+      "started_utc": "2026-10-28T07:26:16Z",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "sqlite_runtime": "3.49.1",
+      "clock": "namespace(implementation='mach_absolute_time()', monotonic=True, adjustable=False, resolution=4.166666666666666e-08)",
+      "build_cache_flags": [
+        "CMAKE_BUILD_TYPE:STRING=Release",
+        "CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++",
+        "CMAKE_CXX_FLAGS:STRING=",
+        "CMAKE_CXX_FLAGS_DEBUG:STRING=-g",
+        "CMAKE_CXX_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELEASE:STRING=-O2 -DNDEBUG -g -fno-omit-frame-pointer",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG",
+        "QUANT_SANITIZER:STRING=",
+        "CMAKE_CXX_FLAGS-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_DEBUG-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1"
+      ],
+      "binary": "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+      "binary_sha256": "451c219e58498eb986dd719451eacd954edbf3eab918c2b0fdf9b9a3222fb711",
+      "parameters": {
+        "binary": "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "output": "/private/tmp/qt-perf-20261028-2r2cjsih/zero-delay",
+        "rates": "1000",
+        "duration": 10.0,
+        "warmup": 2.0,
+        "rounds": 3,
+        "ack_delay_ms": 0.0,
+        "completion_delay_ms": 1,
+        "jitter_ms": 0,
+        "seed": 42,
+        "max_pending": 4096,
+        "response_timeout": 5,
+        "drain_timeout": 30,
+        "observe_ms": 5
+      },
+      "git_head": "b1462f352f2678f848f250c55b05de29b96f9148",
+      "source_sha256": {
+        "src/recovery_main.cpp": "b57893055458a2f0a0fa66d36a5198d239478ca3cee2cfa7f02b15cd23e23d5e",
+        "src/sqlite_storage.cpp": "c288afbf0f86c5ce59e97afded7b1a5bf6eed6a9939406b257a42186f2cc8ee7",
+        "src/unix_plan_server.cpp": "51cda66b5134da9c0eb05bec86efbbebc28651256a1a330d041b39834a3bf3ae",
+        "src/ipc_broker.cpp": "00d579dc563b2dbefc317c833c71df28f45fe49297fa882003c20da7da510971",
+        "src/trading_runtime.cpp": "9aa290afd2c4b249bbd8e3763ed7c6dae3d4609d7bad2e9dbbba3e8ff18c37ed",
+        "src/order_report.cpp": "cb0a24a990f5944aef91ec65c8e6397fade1040fa58ef46bb012983c1fe524a5",
+        "src/recovery_decision.cpp": "a8e3aace509f6a919e69e398880ef1ee215dd54358f5fa44565b3ccedf383da6",
+        "src/ipc_protocol.cpp": "8ea418a06a7647b90f0428bf284be2676d005604763fc07e910cac833302e26e",
+        "src/storage_worker.cpp": "c56da147fc9c8ed15488c7fcf5a98abdd882d135482a854c1939d886da72bb29",
+        "src/engine.cpp": "50a3b9dc73066a55215eb1723384994468799a6ce77ceadd4e49b8a6259fa07d",
+        "src/order_preparation.cpp": "6a2c21693efcd7604192c6ed1dca59f7fbf379ce21c422d4ffc78a89d6b81c4a",
+        "src/recovery.cpp": "00abe67ec04627f644e2d7a1f6fa9533525685dc5e2a5b70f1fc35df84338fd3",
+        "src/main.cpp": "397fdc742cb784e8502f29925159879d32137327294a3c4b3e582b79ecd12d74",
+        "include/storage_message.h": "29e82688568ab7365d1663aba91269f1a15b9b18e473a457cada9303d52c3e4c",
+        "include/broker_gateway.h": "b0e3e17544e54878ccc893ef079a84cc155cf45a5919e798e0665ccd4fa2f5e9",
+        "include/engine.h": "b9fc0183bb87b63170e9522323f469273f6ec696c7e8f590fa819541d5baa5f7",
+        "include/hashmap_v2.h": "2efa9f003da0d6ce5c6744ae6f4543acddba3849841516c30bf706fc98dca181",
+        "include/order_report.h": "1dd1ce6a8291acf754194b22e825759c58ede802137c5beb0d0cfeea6fecf324",
+        "include/order_index.h": "5ef3d995d8b18607998959b51a5d51b24e3e27d0c4a2b2acac90e32e2475536d",
+        "include/account.h": "864cc782786fad10ea467e6c3bf1f8085d81a3cea95ea41c54cad613922e0c9b",
+        "include/futex.h": "676510ef6757694ac7bf17a1cc58cb13d53cd6cdfd67e9533cba4e88d2447e1d",
+        "include/hashmap.h": "f4351f71e166d9fe18bad1d9aad7b9fb2fc9c18656295f565e9540d3a00ea514",
+        "include/stored_trading_state.h": "46cf9dbe046fe511aa3479e1bace98cf5819ba0b421a305477748bfc659407ea",
+        "include/trading_runtime.h": "4d3c361bd7297ca85cfcd175242e93de70abc9068a188150dff678ba448158a0",
+        "include/unix_plan_server.h": "938ebf98d1ccc6666bf54d5c434cd96a93857f03ef802892570d555188145baf",
+        "include/order.h": "fa9dfd16916e359f76061fcc04e5224426d0a156a633ae378f4fb2f83d3955b4",
+        "include/broker_report_source.h": "12ce2595de02b6a420f1ed425aa82de8cd42733b65794e3e729879fb8826e4dc",
+        "include/local_queue.h": "2dc93cf0de337b4d864dff9cf2d2ab5bc135cc22f9b6103db4835e83376eed3b",
+        "include/order_preparation.h": "375285804d11f4ad767f952aa528ddd1005bde82f5d7a75f45a7146a43f521f5",
+        "include/recovery.h": "a8e367d05aecb921e51f4591da02661e217b4b12bb07d4f195d33008cad90a0a",
+        "include/virtual_template.h": "98372aa96bdd7a13b5fd52be8d19250f91a9264c45ab331937744d00849b5ed5",
+        "include/spsc_queue.h": "8c00bc67bd7575603f8e305d61ed6a718f8d59c6f3dbed43c5f68fb53c7b648c",
+        "include/order_pool.h": "ae31b45daaa11ff17559903c520d656f7d981b950c17f66852fd707bfff688b2",
+        "include/order_state.h": "9871519f1c56f43067149cdfd5d79e7d236f797956857cdd940ff00a3ec97c70",
+        "include/sqlite_storage.h": "ad6fcc68250bc4b9e6ac9092bc6dea91972e06474751511544ead80fed9d549c",
+        "include/storage_worker.h": "1026d2e31a5c6bc1b574432ba5dc3c7c8bf231326ad72688ad12143a2a58524f",
+        "include/process_lock.h": "277f9e13480db02319fee45f1bfce87ff3da8583956d97573b574ca5fc0dbcf6",
+        "include/ipc_protocol.h": "dbd2a0456ada62036a3ca61e840fac241029ac78fb814654c3e64188a34dce80",
+        "include/ipc_broker.h": "550cdf05fd5b21df9dc36dfe36e41043b160d65d1df2d1087af7f6490b7b850b",
+        "adapters/python/quant_bridge/runner.py": "811a539bd24daedacc98ae4a2703ce5fb98c9cf26537318f9b0917e1aa6a53a5",
+        "adapters/python/quant_bridge/journal.py": "47a3de008751656e4404f458813f349099c89da3a03ff6f74f7694aa5317c025",
+        "adapters/python/quant_bridge/recovery.py": "84331625ec8c14c279efeae42fd7bf0f67e3bf6995badbc4c38252baf35fc885",
+        "adapters/python/quant_bridge/protocol.py": "9d6da5533a7c132a47d1d18a6e0a8ae0f95d48469daffd0323ece3ca13651c99",
+        "adapters/python/quant_bridge/client.py": "b9b5ccd0bce7fe98f346a39fcb9450d2b4b58549d4c8fc058bbcc429b5e1b673",
+        "adapters/python/quant_bridge/__init__.py": "5f43d38a4ebbc90d40b6f8795298b536e909728e485ac3c63a508bb899c1208c",
+        "adapters/python/quant_bridge/decision_service.py": "248529d04652cafde527b1e1265d06b6b1c8dbaf54ee89aef359165352d39622",
+        "adapters/python/quant_bridge/inspect_futu.py": "90c29a7c6d5cca8d3985cc47d5308189137e3b2e3d8c9df6709778ad128b5f4b",
+        "adapters/python/quant_bridge/futu_adapter.py": "2af40242e55941adc3b62e13c84590272f212e7d2d5613ee68c7bd765b5fee19",
+        "adapters/python/quant_bridge/stub_broker.py": "b23fd8a8eb980d758d83475c751f8353145ad04ed4086cdabcdbd9274afbcaa2",
+        "adapters/python/quant_bridge/prepare.py": "7f333edfaa2029dea00bf0cabef31bd4ced95ee09f846644dcf41ce53ce5fc18",
+        "adapters/python/quant_bridge/lab.py": "4cef014da4b65005308b8b7bcf9ef69f9019ebdf16f35022447763af20279f50",
+        "adapters/python/quant_bridge/load_client.py": "beb408984460bd442c7a56f72d685e7c8a633aa4c8da1fc0030fe7a0d5df4501",
+        "tools/benchmark_broker_journal.py": "0ddaa5e0e7924fd871bc87a370aabf2fd96bc489e7e587589f2d04d845017c63",
+        "tools/run_structure_benchmarks.py": "3b5fc3335bde769ea3e6dbe490d508b383695076d0353c12d16b50b5f463e77d",
+        "tools/run_engine_benchmarks.py": "4171492ee2f067d7f21ae5068af4ec9be325a3519efc89e24e15b3b57222c927",
+        "tools/benchmark_service.py": "64d0d0873fec27c0915a90e49bd6b7edf499cfd0fd2528bb033857f7c83da50e",
+        "tools/service_load.py": "0a54bb8da236d46e503e923031142e54f6fdfb9d41a1a668ada06d9464347ed7",
+        "tools/migrate_storage_v1.py": "34bb5ee70e38bfe59b0abd44549dbee5f5e088eee2a55a13ad4876b0afa6a084",
+        "tools/build_learning.py": "b2129e0ca492926d69b4f8ee4eeab8ef9f76fcf111afccc434eb04ff28151385"
+      },
+      "load": "open-loop scheduled arrivals; one current protocol connection; send and receive independent; no retries",
+      "latency": "primary origin is scheduled arrival, includes client/socket queues; pre-send-call origin additionally provided; terminal is read-only observer visibility"
+    },
+    "structures": {
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "cpu_count": 8,
+      "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "started_utc": "2026-10-28T07:21:25Z",
+      "binary": "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+      "binary_sha256": "db999852e48ce15874811f0c6ea28df7e965492135c42d41cf855610486a7236",
+      "git_head": "b1462f352f2678f848f250c55b05de29b96f9148",
+      "source_sha256": {
+        "include/spsc_queue.h": "8c00bc67bd7575603f8e305d61ed6a718f8d59c6f3dbed43c5f68fb53c7b648c",
+        "include/order_pool.h": "ae31b45daaa11ff17559903c520d656f7d981b950c17f66852fd707bfff688b2",
+        "include/order_state.h": "9871519f1c56f43067149cdfd5d79e7d236f797956857cdd940ff00a3ec97c70",
+        "include/order.h": "fa9dfd16916e359f76061fcc04e5224426d0a156a633ae378f4fb2f83d3955b4",
+        "benchmark/structure_benchmark.cpp": "3637fd0cd214dc5149af6266ec206e0a8a9ec5fe473bd3639768e416a9bcab4e",
+        "benchmark/structure_heap.cpp": "a00a0248d78c1ae2c785230a1ed8a6218f0425a088b41567a09a58e4ac017d59",
+        "benchmark/CMakeLists.txt": "f22b4d340916298b6a090b0817a830e904574bff0e1922437a14fc36ce1608f4",
+        "tools/run_structure_benchmarks.py": "3b5fc3335bde769ea3e6dbe490d508b383695076d0353c12d16b50b5f463e77d"
+      },
+      "parameters": {
+        "binary": "/Users/rickon/src/learn/quant_trade/build/structures-o2/structure_benchmark",
+        "output": "/private/tmp/qt-perf-20261028-2r2cjsih/structures",
+        "count": 10000000,
+        "rounds": 3,
+        "warmup": 100000,
+        "producer_cpu": null,
+        "consumer_cpu": null
+      },
+      "method": "sequential runs; each case warms up separately; case order rotates/reverses; batch wall/CPU timing; queue latency only from separate sampled runs; no baseline subtraction",
+      "compile_commands": [
+        {
+          "directory": "/Users/rickon/src/learn/quant_trade/build/structures-o2",
+          "command": "/usr/bin/c++ -I/Users/rickon/src/learn/quant_trade/benchmark/../include -O2 -DNDEBUG -g -fno-omit-frame-pointer -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/structure_benchmark.dir/structure_benchmark.cpp.o -c /Users/rickon/src/learn/quant_trade/benchmark/structure_benchmark.cpp",
+          "file": "/Users/rickon/src/learn/quant_trade/benchmark/structure_benchmark.cpp",
+          "output": "/Users/rickon/src/learn/quant_trade/build/structures-o2/CMakeFiles/structure_benchmark.dir/structure_benchmark.cpp.o"
+        },
+        {
+          "directory": "/Users/rickon/src/learn/quant_trade/build/structures-o2",
+          "command": "/usr/bin/c++ -I/Users/rickon/src/learn/quant_trade/benchmark/../include -O2 -DNDEBUG -g -fno-omit-frame-pointer -std=c++20 -arch arm64 -Wall -Wextra -Wpedantic -o CMakeFiles/structure_benchmark.dir/structure_heap.cpp.o -c /Users/rickon/src/learn/quant_trade/benchmark/structure_heap.cpp",
+          "file": "/Users/rickon/src/learn/quant_trade/benchmark/structure_heap.cpp",
+          "output": "/Users/rickon/src/learn/quant_trade/build/structures-o2/CMakeFiles/structure_benchmark.dir/structure_heap.cpp.o"
+        }
+      ]
+    }
+  },
+  "audit": {
+    "all_rows": 162000,
+    "measured_rows": 135000,
+    "negative_intervals": 0,
+    "summary_mismatches": 0,
+    "warmup_responses_in_window": {
+      "service/r1-rate100": 0,
+      "service/r1-rate300": 0,
+      "service/r1-rate600": 0,
+      "service/r1-rate1000": 469,
+      "service/r1-rate1500": 1449,
+      "service/r2-rate100": 0,
+      "service/r2-rate300": 0,
+      "service/r2-rate600": 124,
+      "service/r2-rate1000": 469,
+      "service/r2-rate1500": 1570,
+      "service/r3-rate100": 0,
+      "service/r3-rate300": 0,
+      "service/r3-rate600": 0,
+      "service/r3-rate1000": 432,
+      "service/r3-rate1500": 1456,
+      "zero-delay/r1-rate1000": 1692,
+      "zero-delay/r2-rate1000": 0,
+      "zero-delay/r3-rate1000": 0
+    },
+    "worst_rows": {
+      "service/r1-rate100": {
+        "order_id": 872,
+        "scheduled_ns": 119295288769083,
+        "generated_ns": 119295289362166,
+        "measured": true,
+        "send_started_ns": 119295289374250,
+        "sent_ns": 119295289375958,
+        "response_ns": 119295291175708,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 1743,
+        "timed_out": false,
+        "received_ns": 119295291184166,
+        "sdk_started_ns": 119295291238041,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119295292491583,
+        "terminal_due_ns": 119295293491583,
+        "report_released_ns": 119295293496041,
+        "terminal_visible_ns": 119295294986458,
+        "terminal_sequence": 1744
+      },
+      "service/r1-rate300": {
+        "order_id": 3123,
+        "scheduled_ns": 119309180536999,
+        "generated_ns": 119309180793583,
+        "measured": true,
+        "send_started_ns": 119309181270416,
+        "sent_ns": 119309181274208,
+        "response_ns": 119309218768291,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 6239,
+        "timed_out": false,
+        "received_ns": 119309207534708,
+        "sdk_started_ns": 119309207737416,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119309208892416,
+        "terminal_due_ns": 119309209892416,
+        "report_released_ns": 119309216945666,
+        "terminal_visible_ns": 119309237275833,
+        "terminal_sequence": 6249
+      },
+      "service/r1-rate600": {
+        "order_id": 4477,
+        "scheduled_ns": 119318467388541,
+        "generated_ns": 119318467536875,
+        "measured": true,
+        "send_started_ns": 119318467552791,
+        "sent_ns": 119318467554708,
+        "response_ns": 119318481172083,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 8952,
+        "timed_out": false,
+        "received_ns": 119318481177583,
+        "sdk_started_ns": 119318481373625,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119318482433708,
+        "terminal_due_ns": 119318483433708,
+        "report_released_ns": 119318483948833,
+        "terminal_visible_ns": 119318487198291,
+        "terminal_sequence": 8957
+      },
+      "service/r1-rate1000": {
+        "order_id": 11973,
+        "scheduled_ns": 119335320987791,
+        "generated_ns": 119335321054125,
+        "measured": true,
+        "send_started_ns": 119338759098916,
+        "sent_ns": 119338759099625,
+        "response_ns": 119338896789916,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 23923,
+        "timed_out": false,
+        "received_ns": 119338913992041,
+        "sdk_started_ns": 119338914033166,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119338915288375,
+        "terminal_due_ns": 119338916288375,
+        "report_released_ns": 119338947228875,
+        "terminal_visible_ns": 119338953036416,
+        "terminal_sequence": 23973
+      },
+      "service/r1-rate1500": {
+        "order_id": 17983,
+        "scheduled_ns": 119351342066208,
+        "generated_ns": 119351342098666,
+        "measured": true,
+        "send_started_ns": 119356581183541,
+        "sent_ns": 119356581184166,
+        "response_ns": 119356867610875,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 26980,
+        "timed_out": true,
+        "received_ns": 119356868798291,
+        "sdk_started_ns": 119356868859416,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119356869862833,
+        "terminal_due_ns": 119356870862833,
+        "report_released_ns": 119356871088416,
+        "terminal_visible_ns": 119356873007666,
+        "terminal_sequence": 26984
+      },
+      "service/r2-rate100": {
+        "order_id": 932,
+        "scheduled_ns": 119366595235208,
+        "generated_ns": 119366596242250,
+        "measured": true,
+        "send_started_ns": 119366596251666,
+        "sent_ns": 119366596253208,
+        "response_ns": 119366598119750,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 1863,
+        "timed_out": false,
+        "received_ns": 119366598126041,
+        "sdk_started_ns": 119366598194458,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119366599451166,
+        "terminal_due_ns": 119366600451166,
+        "report_released_ns": 119366600500625,
+        "terminal_visible_ns": 119366602690666,
+        "terminal_sequence": 1864
+      },
+      "service/r2-rate300": {
+        "order_id": 1340,
+        "scheduled_ns": 119373947708624,
+        "generated_ns": 119373947760458,
+        "measured": true,
+        "send_started_ns": 119373947770500,
+        "sent_ns": 119373947771708,
+        "response_ns": 119373959211166,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 2678,
+        "timed_out": false,
+        "received_ns": 119373959191458,
+        "sdk_started_ns": 119373959452083,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119373960707500,
+        "terminal_due_ns": 119373961707500,
+        "report_released_ns": 119373963152625,
+        "terminal_visible_ns": 119373965342583,
+        "terminal_sequence": 2684
+      },
+      "service/r2-rate600": {
+        "order_id": 2812,
+        "scheduled_ns": 119386420165750,
+        "generated_ns": 119386420356625,
+        "measured": true,
+        "send_started_ns": 119386420369458,
+        "sent_ns": 119386420370916,
+        "response_ns": 119386688847000,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 5622,
+        "timed_out": false,
+        "received_ns": 119386688852833,
+        "sdk_started_ns": 119386688910750,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119386690164625,
+        "terminal_due_ns": 119386691164625,
+        "report_released_ns": 119386691389041,
+        "terminal_visible_ns": 119386694386333,
+        "terminal_sequence": 5628
+      },
+      "service/r2-rate1000": {
+        "order_id": 11985,
+        "scheduled_ns": 119406064862916,
+        "generated_ns": 119406064915458,
+        "measured": true,
+        "send_started_ns": 119409967699375,
+        "sent_ns": 119409967700041,
+        "response_ns": 119410081096750,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 23934,
+        "timed_out": false,
+        "received_ns": 119410117896791,
+        "sdk_started_ns": 119410117938208,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119410118970375,
+        "terminal_due_ns": 119410119970375,
+        "report_released_ns": 119410137402208,
+        "terminal_visible_ns": 119410141460833,
+        "terminal_sequence": 23985
+      },
+      "service/r2-rate1500": {
+        "order_id": 12804,
+        "scheduled_ns": 119419049616916,
+        "generated_ns": 119419049697291,
+        "measured": true,
+        "send_started_ns": 119424767744333,
+        "sent_ns": 119424767745041,
+        "response_ns": 119424920727291,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 20713,
+        "timed_out": true,
+        "received_ns": 119424954406250,
+        "sdk_started_ns": 119424954450000,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119424955516958,
+        "terminal_due_ns": 119424956516958,
+        "report_released_ns": 119424959140291,
+        "terminal_visible_ns": 119424968063791,
+        "terminal_sequence": 20809
+      },
+      "service/r3-rate100": {
+        "order_id": 244,
+        "scheduled_ns": 119431210437750,
+        "generated_ns": 119431223808666,
+        "measured": true,
+        "send_started_ns": 119431223851083,
+        "sent_ns": 119431223858083,
+        "response_ns": 119431243529166,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 487,
+        "timed_out": false,
+        "received_ns": 119431243548250,
+        "sdk_started_ns": 119431243773250,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119431245034833,
+        "terminal_due_ns": 119431246034833,
+        "report_released_ns": 119431249167083,
+        "terminal_visible_ns": 119431256068958,
+        "terminal_sequence": 492
+      },
+      "service/r3-rate300": {
+        "order_id": 3236,
+        "scheduled_ns": 119451816513041,
+        "generated_ns": 119451816828208,
+        "measured": true,
+        "send_started_ns": 119451816837416,
+        "sent_ns": 119451816838625,
+        "response_ns": 119451820112625,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 6471,
+        "timed_out": false,
+        "received_ns": 119451820105041,
+        "sdk_started_ns": 119451820158250,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119451821223166,
+        "terminal_due_ns": 119451822223166,
+        "report_released_ns": 119451822549375,
+        "terminal_visible_ns": 119451828324958,
+        "terminal_sequence": 6473
+      },
+      "service/r3-rate600": {
+        "order_id": 1734,
+        "scheduled_ns": 119456158826874,
+        "generated_ns": 119456158959166,
+        "measured": true,
+        "send_started_ns": 119456158967833,
+        "sent_ns": 119456158969000,
+        "response_ns": 119456166937083,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 3466,
+        "timed_out": false,
+        "received_ns": 119456166943291,
+        "sdk_started_ns": 119456167022875,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119456168276583,
+        "terminal_due_ns": 119456169276583,
+        "report_released_ns": 119456169772416,
+        "terminal_visible_ns": 119456171420625,
+        "terminal_sequence": 3472
+      },
+      "service/r3-rate1000": {
+        "order_id": 11948,
+        "scheduled_ns": 119477552059541,
+        "generated_ns": 119477552071500,
+        "measured": true,
+        "send_started_ns": 119481001178291,
+        "sent_ns": 119481001178958,
+        "response_ns": 119481124092333,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 23865,
+        "timed_out": false,
+        "received_ns": 119481151323416,
+        "sdk_started_ns": 119481151378541,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119481152445500,
+        "terminal_due_ns": 119481153445500,
+        "report_released_ns": 119481191663958,
+        "terminal_visible_ns": 119481194869291,
+        "terminal_sequence": 23948
+      },
+      "service/r3-rate1500": {
+        "order_id": 13104,
+        "scheduled_ns": 119490346297583,
+        "generated_ns": 119490346344958,
+        "measured": true,
+        "send_started_ns": 119495450125541,
+        "sent_ns": 119495450126208,
+        "response_ns": 119495778377666,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 21529,
+        "timed_out": true,
+        "received_ns": 119495779174250,
+        "sdk_started_ns": 119495779221333,
+        "requested_ack_delay_ns": 1000000,
+        "accepted_ns": 119495780474708,
+        "terminal_due_ns": 119495781474708,
+        "report_released_ns": 119495781859791,
+        "terminal_visible_ns": 119495788314083,
+        "terminal_sequence": 21536
+      },
+      "zero-delay/r1-rate1000": {
+        "order_id": 2190,
+        "scheduled_ns": 119501760167916,
+        "generated_ns": 119501760285166,
+        "measured": true,
+        "send_started_ns": 119503652779000,
+        "sent_ns": 119503652779625,
+        "response_ns": 119503796508708,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 4378,
+        "timed_out": false,
+        "received_ns": 119503796513541,
+        "sdk_started_ns": 119503796562708,
+        "requested_ack_delay_ns": 0,
+        "accepted_ns": 119503796563125,
+        "terminal_due_ns": 119503797563125,
+        "report_released_ns": 119503797660000,
+        "terminal_visible_ns": 119503803586958,
+        "terminal_sequence": 4383
+      },
+      "zero-delay/r2-rate1000": {
+        "order_id": 11777,
+        "scheduled_ns": 119523760968541,
+        "generated_ns": 119523763156500,
+        "measured": true,
+        "send_started_ns": 119523763223541,
+        "sent_ns": 119523763224458,
+        "response_ns": 119523794367416,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 23552,
+        "timed_out": false,
+        "received_ns": 119523794397791,
+        "sdk_started_ns": 119523794503291,
+        "requested_ack_delay_ns": 0,
+        "accepted_ns": 119523794505291,
+        "terminal_due_ns": 119523795505291,
+        "report_released_ns": 119523795512958,
+        "terminal_visible_ns": 119523796357000,
+        "terminal_sequence": 23556
+      },
+      "zero-delay/r3-rate1000": {
+        "order_id": 11277,
+        "scheduled_ns": 119535644331666,
+        "generated_ns": 119535644448458,
+        "measured": true,
+        "send_started_ns": 119535644455583,
+        "sent_ns": 119535644456625,
+        "response_ns": 119535658784625,
+        "status": 1,
+        "place_error": 0,
+        "prepare_error": 0,
+        "save_sequence": 22552,
+        "timed_out": false,
+        "received_ns": 119535658791083,
+        "sdk_started_ns": 119535658862750,
+        "requested_ack_delay_ns": 0,
+        "accepted_ns": 119535658863958,
+        "terminal_due_ns": 119535659863958,
+        "report_released_ns": 119535659952625,
+        "terminal_visible_ns": 119535660653125,
+        "terminal_sequence": 22559
+      }
+    }
+  },
+  "mac_stack_sample_diagnostic": {
+    "capture": {
+      "load_command": [
+        "python3",
+        "-B",
+        "/Users/rickon/src/learn/quant_trade/tools/service_load.py",
+        "--binary",
+        "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+        "--output",
+        "/tmp/qt-perf-20261028-2r2cjsih/mac-sample/run",
+        "--rates",
+        "1000",
+        "--duration",
+        "25",
+        "--warmup",
+        "2",
+        "--rounds",
+        "1",
+        "--ack-delay-ms",
+        "0"
+      ],
+      "sample_commands": [
+        [
+          "sample",
+          "31704",
+          "15",
+          "1",
+          "-file",
+          "/tmp/qt-perf-20261028-2r2cjsih/mac-sample/cpp_trader.sample.txt"
+        ],
+        [
+          "sample",
+          "31705",
+          "15",
+          "1",
+          "-file",
+          "/tmp/qt-perf-20261028-2r2cjsih/mac-sample/broker_helper.sample.txt"
+        ]
+      ],
+      "sample_returncodes": [
+        0,
+        0
+      ],
+      "load_returncode": 0,
+      "scope": "macOS thread stack samples include waiting; not perf, not on-CPU percentages; separate instrumented diagnostic run"
+    },
+    "service_summary": [
+      {
+        "round": 1,
+        "offered_rps": 1000.0,
+        "offered": 25000,
+        "arrival_generation_complete": true,
+        "accepted_within_timeout": 24437,
+        "sent": 24437,
+        "responses": 24437,
+        "accepted": 24437,
+        "status_counts": {
+          "1": 24437
+        },
+        "client_dropped": 563,
+        "timed_out": 0,
+        "unanswered_sent": 0,
+        "unsent": 0,
+        "sent_rps_in_window": 977.48,
+        "accepted_rps_in_window": 977.48,
+        "stub_ok_rps_in_window": 977.48,
+        "terminal_rps_in_window": 977.4,
+        "peak_pending": 4096,
+        "peak_unsent": 4018,
+        "transport_error": null,
+        "latency": {
+          "schedule_to_response": {
+            "count": 24437,
+            "mean_ms": 1774.1933072497034,
+            "p50_ms": 1501.647375,
+            "p99_ms": 4641.382542,
+            "p999_ms": 4653.740584,
+            "max_ms": 4658.552375
+          },
+          "schedule_to_acceptance": {
+            "count": 24437,
+            "mean_ms": 1774.1933072497034,
+            "p50_ms": 1501.647375,
+            "p99_ms": 4641.382542,
+            "p999_ms": 4653.740584,
+            "max_ms": 4658.552375
+          },
+          "send_start_to_acceptance": {
+            "count": 24437,
+            "mean_ms": 75.76423966591645,
+            "p50_ms": 53.755459,
+            "p99_ms": 175.181125,
+            "p999_ms": 231.385084,
+            "max_ms": 238.13075
+          },
+          "schedule_to_stub_ok": {
+            "count": 24437,
+            "mean_ms": 1774.328386159717,
+            "p50_ms": 1501.701875,
+            "p99_ms": 4641.566709,
+            "p999_ms": 4653.86875,
+            "max_ms": 4658.619125
+          },
+          "send_start_to_stub_ok": {
+            "count": 24437,
+            "mean_ms": 75.89931857592994,
+            "p50_ms": 53.808417,
+            "p99_ms": 175.302917,
+            "p999_ms": 231.456167,
+            "max_ms": 238.201375
+          },
+          "schedule_to_terminal_visible": {
+            "count": 24437,
+            "mean_ms": 1779.4112647900315,
+            "p50_ms": 1506.584792,
+            "p99_ms": 4647.114,
+            "p999_ms": 4659.66825,
+            "max_ms": 4665.119292
+          },
+          "generator_lag": {
+            "count": 25000,
+            "mean_ms": 0.09846283624,
+            "p50_ms": 0.056625,
+            "p99_ms": 0.682417,
+            "p999_ms": 10.023875,
+            "max_ms": 22.256542
+          },
+          "client_queue": {
+            "count": 24437,
+            "mean_ms": 1698.429067583787,
+            "p50_ms": 1411.213875,
+            "p99_ms": 4551.23375,
+            "p999_ms": 4568.328834,
+            "max_ms": 4576.720209
+          },
+          "send_start_to_stub_received": {
+            "count": 24437,
+            "mean_ms": 75.81448624405616,
+            "p50_ms": 53.759584,
+            "p99_ms": 175.207625,
+            "p999_ms": 231.4065,
+            "max_ms": 238.134875
+          },
+          "stub_received_to_sdk_start": {
+            "count": 24437,
+            "mean_ms": 0.08409432843638744,
+            "p50_ms": 0.054791,
+            "p99_ms": 0.40825,
+            "p999_ms": 0.581167,
+            "max_ms": 5.932958
+          },
+          "stub_sdk_duration": {
+            "count": 24437,
+            "mean_ms": 0.0007380034374104841,
+            "p50_ms": 0.000625,
+            "p99_ms": 0.00175,
+            "p999_ms": 0.00925,
+            "max_ms": 0.085708
+          }
+        },
+        "resources": {
+          "cpp_trader": {
+            "cpu_percent_one_core": 15.606122760754893,
+            "max_rss_kib": 5808
+          },
+          "broker_helper": {
+            "cpu_percent_one_core": 13.655357415660529,
+            "max_rss_kib": 38896
+          }
+        },
+        "terminal_observer_poll_gap": {
+          "count": 4730,
+          "mean_ms": 5.742972348414376,
+          "p50_ms": 5.667041,
+          "p99_ms": 7.218416,
+          "p999_ms": 15.146334,
+          "max_ms": 44.266875
+        },
+        "correctness": {
+          "passed": true,
+          "persisted_orders": 26437,
+          "client_accepted": 26437,
+          "persisted_without_client_response": [],
+          "no_duplicate_submission": true
+        },
+        "command": [
+          "/Users/rickon/src/learn/quant_trade/build/perf-o2/cpp_trader",
+          "--mode",
+          "stub",
+          "--socket",
+          "/private/tmp/qt-perf-20261028-2r2cjsih/mac-sample/run/r1-rate1000/trade.sock",
+          "--database",
+          "/private/tmp/qt-perf-20261028-2r2cjsih/mac-sample/run/r1-rate1000/cpp.db",
+          "--journal",
+          "/private/tmp/qt-perf-20261028-2r2cjsih/mac-sample/run/r1-rate1000/broker.db",
+          "--config",
+          "/private/tmp/qt-perf-20261028-2r2cjsih/mac-sample/run/r1-rate1000/broker.json",
+          "--python",
+          "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
+        ],
+        "pids": {
+          "cpp_trader": 31704,
+          "broker_helper": 31705
+        }
+      }
+    ],
+    "excluded_from_baseline": true
+  }
+}

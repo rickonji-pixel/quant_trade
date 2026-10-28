@@ -10,6 +10,7 @@ import socket
 import time
 from .protocol import Kind, Decoder, encode
 from .journal import Journal
+from .stub_broker import DelayedStubBroker
 from .futu_adapter import FutuAdapter
 
 
@@ -148,7 +149,8 @@ def serve(
         identity = {
             "execution_id": config["execution_id"],
             "symbol": config["symbol"],
-            "broker_mode": "futu" if isinstance(adapter, FutuAdapter) else "demo",
+            "broker_mode": ("futu" if isinstance(adapter, FutuAdapter) else
+                            "stub" if isinstance(adapter, DelayedStubBroker) else "demo"),
             "broker_account_id": (
                 adapter.account_id if isinstance(adapter, FutuAdapter) else 0
             ),
@@ -180,8 +182,14 @@ def serve(
             outgoing.extend(packet)
 
         while finished is None:
+            # 木桩按预定终态时刻唤醒；真实券商仍沿用自己的查询频率。
+            wait = 0.01
+            if isinstance(adapter, DelayedStubBroker):
+                due = adapter.get_next_report_wait()
+                if due is not None:
+                    wait = min(wait, due)
             readable, writable, _ = select.select(
-                [parent], [parent] if outgoing else [], [], 0.01
+                [parent], [parent] if outgoing else [], [], wait
             )
             if writable:
                 try:
@@ -222,6 +230,8 @@ def serve(
                         break
                     order = dict(id=order_id, side=side, quantity=quantity, price=price)
                     try:
+                        if isinstance(adapter, DelayedStubBroker):
+                            adapter.observe_received(order_id)
                         journal.begin_submission(order)
                         if isinstance(adapter, FutuAdapter):
                             # 常驻后不能使用启动时的一份旧报价。每次发送读取原子更新的配置文件，
@@ -252,7 +262,7 @@ def serve(
                         print(f"券商提交结果需核对：{order_id}: {exc}", flush=True)
                         break
             now = time.monotonic()
-            if not failed and finished is None and now >= next_poll:
+            if not failed and finished is None and (isinstance(adapter, DelayedStubBroker) or now >= next_poll):
                 try:
                     for report in adapter.get_reports():
                         journal.record_report(report)
@@ -275,7 +285,7 @@ def serve(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fd", type=int, required=True)
-    parser.add_argument("--mode", choices=("demo", "futu"), required=True)
+    parser.add_argument("--mode", choices=("demo", "stub", "futu"), required=True)
     parser.add_argument("--database", type=Path, required=True)
     parser.add_argument("--journal", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
@@ -292,8 +302,9 @@ def main():
         parser.error(
             "broker config plans must be empty; send plans through decision socket"
         )
-    if args.mode == "demo":
-        adapter = DemoAdapter()
+    if args.mode in ("demo", "stub"):
+        adapter = (DelayedStubBroker(config.get("stub", {}))
+                   if args.mode == "stub" else DemoAdapter())
         if args.resume:
             import sqlite3
 
