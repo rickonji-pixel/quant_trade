@@ -130,7 +130,7 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_TESTING)
-    find_package(Python3 3.11 COMPONENTS Interpreter REQUIRED)
+    find_package(Python3 3.10 COMPONENTS Interpreter REQUIRED)
 
     add_test(
         NAME python_bridge

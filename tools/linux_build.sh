@@ -13,8 +13,8 @@ for tool in cmake ninja c++ "$PYTHON"; do
 done
 "$PYTHON" - <<'PY'
 import sqlite3, sys
-if sys.version_info < (3, 11):
-    raise SystemExit('需要 Python >= 3.11；可用 PYTHON=python3.11 bash tools/linux_build.sh 指定解释器。')
+if sys.version_info < (3, 10):
+    raise SystemExit('需要 Python >= 3.10；可用 PYTHON=python3.10 bash tools/linux_build.sh 指定解释器。')
 if sqlite3.sqlite_version_info < (3, 37):
     raise SystemExit('Python 的 SQLite 运行库需要 >= 3.37。')
 print('Python:',sys.version.split()[0], 'SQLite:',sqlite3.sqlite_version)

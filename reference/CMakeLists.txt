@@ -88,7 +88,7 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_TESTING)
-    find_package(Python3 3.11 COMPONENTS Interpreter REQUIRED)
+    find_package(Python3 3.10 COMPONENTS Interpreter REQUIRED)
     add_test(NAME python_bridge COMMAND ${CMAKE_COMMAND} -E env
         "PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/adapters/python"
         "QUANT_CPP_SERVICE_BINARY=$<TARGET_FILE:cpp_trader>"

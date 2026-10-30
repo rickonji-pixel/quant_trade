@@ -39,11 +39,20 @@ SSH 需要配置该仓库的访问权限；也可使用仓库提供的 HTTPS 地
 
 ## 2. 安装依赖
 
-Ubuntu 24.04 可以直接执行安装脚本：
+Ubuntu 22.04 和 24.04 可以直接执行安装脚本：
 
 ```sh
 sudo bash tools/linux_setup.sh
 ```
+
+只需要编译时，可跳过 perf 安装：
+
+```sh
+sudo bash tools/linux_setup.sh --build-only
+bash tools/linux_build.sh
+```
+
+脚本从 `/etc/os-release` 识别发行版，并显示内核版本。`uname -a` 中的 5.15 等数字是 Linux 内核版本，不是 Ubuntu 的 22.04/24.04 版本号；脚本报不支持时，先执行 `cat /etc/os-release`。
 
 它安装下列依赖，不修改内核性能参数。手动安装命令如下：
 
@@ -56,7 +65,7 @@ perf --version
 
 云厂商定制内核可能没有对应的 `linux-tools-$(uname -r)` 包。如果报包不存在，先检查 `uname -r` 和发行版，安装该内核对应的 perf；Ubuntu 通用内核可查看 `linux-tools-generic`。不要把“安装了一个 perf 命令壳”当成工具已经可用，以 `perf --version` 和实际采集为准。
 
-其他系统所需工具相同：支持 C++20 的 GCC/Clang（建议 GCC 12+）、CMake >=3.20、Ninja、Python >=3.11、SQLite 开发库及 Python SQLite 运行库 >=3.37、Perl、procps、perf。Ubuntu 22.04 自带 Python 通常不满足项目的 3.11 要求，需先提供合适解释器；旧 CentOS 的编译器和 SQLite 也可能不足。脚本检查 Python/SQLite，CMake 检查开发库，缺失就明确停止。
+其他系统所需工具相同：支持项目所用 C++20 功能的 GCC/Clang、CMake >=3.20、Ninja、Python >=3.10、SQLite 开发库及 Python SQLite 运行库 >=3.37、Perl、procps、perf。项目使用的 Python 接口兼容 3.10，构建入口已统一接受 3.10，无需为 Ubuntu 22.04 额外安装 3.11。旧发行版的编译器和 SQLite 可能不足。脚本检查 Python/SQLite，CMake 检查开发库，缺失就明确停止。
 
 FlameGraph 的两个 Perl 脚本和许可证已经随仓库附带，无需在 CVM 访问 GitHub。固定来源版本见 `tools/vendor/FlameGraph/UPSTREAM.json`。
 
@@ -71,7 +80,7 @@ bash tools/linux_build.sh
 默认并行编译 2 个任务，适合小规格机器。需要指定解释器或编译并发时：
 
 ```sh
-PYTHON=python3.11 JOBS=4 bash tools/linux_build.sh
+PYTHON=python3.10 JOBS=4 bash tools/linux_build.sh
 ```
 
 生成：
