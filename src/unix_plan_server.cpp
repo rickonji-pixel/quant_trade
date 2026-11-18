@@ -30,9 +30,9 @@ bool would_block() noexcept { return errno == EAGAIN || errno == EWOULDBLOCK || 
 UnixPlanServer::UnixPlanServer(
     const std::string& path,
     std::int64_t id,
-    const StoredTradingState& startup
+    const StoredTradingState& startup, BrokerGateway* cancellation_gateway
 )
-    : path_(path), path_lock_(path), execution_id_(id), highest_id_(startup.max_order_id) {
+    : path_(path), cancellation_gateway_(cancellation_gateway), path_lock_(path), execution_id_(id), highest_id_(startup.max_order_id) {
     // 路径放在当前用户独占目录，防止别的用户替换 socket/向交易服务发单。
     // 锁文件不删除：先拿所有权锁，再清理上一次崩溃遗留的 socket 文件。
     const auto parent = std::filesystem::path(path).parent_path();
@@ -82,6 +82,13 @@ UnixPlanServer::UnixPlanServer(
     }
     next_receipt_ %= receipts_.size();
 }
+void UnixPlanServer::enable_account_endpoint(const StoredTradingState& startup, std::array<std::int64_t, 3> identity) {
+    identity_ = identity;
+    account_endpoint_ = std::make_unique<UnixPlanServer>(path_ + ".account", execution_id_, startup);
+    account_endpoint_->identity_ = identity;
+    account_endpoint_->read_only_ = true;
+}
+
 UnixPlanServer::~UnixPlanServer() {
     disconnect();
     if (listener_ >= 0) close(listener_);
@@ -135,12 +142,35 @@ void UnixPlanServer::handle(
             disconnect();
             return;
         }
-        for (std::size_t i = 1; i < v.size(); ++i)
+        const std::array<std::int64_t, 3> requested{v[1], v[2], v[3]};
+        if ((read_only_ || requested != std::array<std::int64_t, 3>{}) && requested != identity_) {
+            disconnect();
+            return;
+        }
+        for (std::size_t i = 4; i < v.size(); ++i)
             if (v[i]) {
                 disconnect();
                 return;
             }
         identified_ = true;
+    } else if (read_only_ && m.type != ipc::Type::GetAccount) {
+        disconnect();
+        return;
+    } else if (m.type == ipc::Type::CancelPlan) {
+        if (v[0] <= 0) { disconnect(); return; }
+        for (std::size_t i = 1; i < v.size(); ++i) if (v[i]) { disconnect(); return; }
+        std::int64_t status = 3;
+        if (engine.get_completed_order(v[0])) status = 1;
+        else if (const auto entry = engine.get_order(v[0])) {
+            status = 2;
+            if (entry->phase == OrderPhase::Submitted && cancellation_gateway_) {
+                const auto result = cancellation_gateway_->try_cancel(v[0]);
+                status = result.status == BrokerSubmitStatus::Submitted ? 0
+                       : result.status == BrokerSubmitStatus::RetryLater ? 2 : 4;
+            }
+        }
+        output({ipc::Type::CancelResult, {v[0], status}});
+        return;
     } else if (m.type == ipc::Type::GetAccount) {
         for (auto value : v)
             if (value) {
@@ -198,7 +228,8 @@ void UnixPlanServer::handle(
         disconnect();
         return;
     }
-    const auto& a = engine.get_working_account();
+    const auto& a = read_only_ ? engine.get_account() : engine.get_working_account();
+    const bool snapshot_busy = read_only_ && (plans.get_size() || engine.get_committed_sequence() != engine.get_last_requested_sequence());
     output(
         {ipc::Type::AccountState,
          {execution_id_,
@@ -209,7 +240,7 @@ void UnixPlanServer::handle(
           a.reserved_position,
           engine.get_committed_sequence(),
           highest_id_,
-          accepting ? static_cast<std::int64_t>(engine.get_active_order_count()) : -1}}
+          accepting ? static_cast<std::int64_t>(engine.get_active_order_count()) + snapshot_busy : -1}}
     );
 }
 // 主循环 place 完成后的回调：只回填回执记录，不直接发网络消息。
@@ -232,6 +263,14 @@ bool UnixPlanServer::poll_plans(
     const Engine& engine,
     bool accepting
 ) noexcept {
+    const bool written = poll_client(plans, engine, accepting);
+    if (!account_endpoint_) return written;
+    account_endpoint_->highest_id_ = highest_id_;
+    const bool read = account_endpoint_->poll_client(plans, engine, accepting);
+    return written || read;
+}
+
+bool UnixPlanServer::poll_client(TradePlansQueue& plans, const Engine& engine, bool accepting) noexcept {
     bool progress = false;
     // 每轮系统调用都有固定上限。对端慢读时留住一帧回执，停止接下一帧，不无限堆内存。
     for (int budget = 0; budget < 8; ++budget) {

@@ -223,7 +223,8 @@ TradingRunResult run_trading_loop(
         const auto now = Clock::now();
 
         ++stats.iterations;
-        if (stop_requested.load(std::memory_order_relaxed) && !draining_since) {
+        if (!draining_since && (stop_requested.load(std::memory_order_relaxed) ||
+            (options.refresh_at && std::chrono::system_clock::now() >= *options.refresh_at))) {
             draining_since = now;
         }
 

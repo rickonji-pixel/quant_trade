@@ -176,6 +176,17 @@ void test_shutdown(TestChecks& checks) {
     {
         Fixture f(scripts);
         f.add_plan(scripts[0]);
+        TradingRunOptions options;
+        options.refresh_at = std::chrono::system_clock::now();
+        const auto result = run_trading_loop(f.engine, f.broker, f.plans, f.stop, options);
+        checks.check(result.reason == TradingRunReason::StoppedAfterDrain &&
+                     result.stats.accepted_plans == 0 && !f.stop.load(),
+                     "到达同步时刻，自动排空并停止用昨日账户接新单");
+        f.close_cleanly();
+    }
+    {
+        Fixture f(scripts);
+        f.add_plan(scripts[0]);
         f.stop.store(true);
         const auto result = run_trading_loop(f.engine, f.broker, f.plans, f.stop);
         checks.check(

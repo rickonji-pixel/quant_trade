@@ -215,7 +215,15 @@ class BrokerProcess {
 };
 }  // namespace
 
-int main(int argc, char** argv) {
+// 沪深市场 09:30 是 UTC 01:30。常驻服务在下一次开盘前排空并重新查询券商，
+// 同一数据库延续订单序号；上一会话未能安全排空时沿用已有恢复流程。
+static auto next_open_sync(std::chrono::system_clock::time_point now) {
+    using namespace std::chrono;
+    auto cut = floor<days>(now) + hours(1) + minutes(30);
+    return cut > now ? cut : cut + days(1);
+}
+
+static int run_session(int argc, char** argv) {
     try {
         // 命令行解析：选项不重复，取值型选项必须带参数。
         std::map<std::string, std::string> args;
@@ -276,12 +284,15 @@ int main(int argc, char** argv) {
             throw std::runtime_error("cannot install signal handlers");
 
         // 1. 连接券商辅助进程，核对账户；此时还没开始接受 quant_lab 的计划。
+        const auto refresh_at = next_open_sync(std::chrono::system_clock::now());
         BrokerProcess helper(args);
         const auto hello = read_startup_frame(helper.get_fd());
         const auto& v = hello.values;
-        // Hello是执行ID和券商账户；v[6..8]是保留字段，不用它们推测挂单状态。
+        // Hello 携带执行编号、账户余额以及券商确认的环境、账户编号和标的。
         // 富途辅助进程查询账户时已检查是否有外部活动订单。
-        if (hello.type != ipc::Type::Hello || v[0] <= 0 || v[6] || v[7] || v[8])
+        if (hello.type != ipc::Type::Hello || v[0] <= 0 ||
+            (args.at("--mode") == "futu" ? ((v[6] != 1 && v[6] != 2) || v[7] <= 0 || v[8] <= 0)
+                                          : (v[6] || v[7] || v[8])))
             throw std::runtime_error("invalid broker hello");
 
         // 组装券商上报的启动账户：保存序号暂为0，账户五字段取自 Hello，订单为空。
@@ -323,8 +334,10 @@ int main(int argc, char** argv) {
         Engine engine(requests, acks, broker, initial);
 
         TradePlansQueue plans;
-        UnixPlanServer input(args.at("--socket"), v[0], startup);  // 对外提供计划接收服务
+        UnixPlanServer input(args.at("--socket"), v[0], startup, &broker);  // 下单和撤单共用单线程入口
+        input.enable_account_endpoint(startup, {v[6], v[7], v[8]});
         TradingRunOptions options;
+        if (args.at("--mode") == "futu") options.refresh_at = refresh_at;
         options.finish_when_idle = false;  // 没计划≠服务结束，继续等待下一条。
         options.max_run_time =
             args.contains("--timeout-ms")
@@ -371,10 +384,19 @@ int main(int argc, char** argv) {
                   << " reports=" << result.stats.consumed_reports << " cash=" << a.cash
                   << " position=" << a.position << '\n';
         // 只有干净退出 + 通知成功 + 存储排空才返回 0，否则返回 1 便于外部告警。
-        return clean && notified && storage_exit.reason == StorageWorkerExitReason::Drained ? 0 : 1;
+        if (!clean || !notified || storage_exit.reason != StorageWorkerExitReason::Drained) return 1;
+        return options.refresh_at && std::chrono::system_clock::now() >= *options.refresh_at && !stop_requested.load() ? 2 : 0;
     } catch (const std::exception& error) {
         // 任何异常都不删除数据库和日志，现场保留供人工核对。
         std::cerr << "交易服务停止：" << error.what() << "；保留数据库和适配器日志。\n";
         return 1;
     }
+}
+
+int main(int argc, char** argv) {
+    while (!stop_requested.load()) {
+        const int status = run_session(argc, argv);
+        if (status != 2) return status;
+    }
+    return 0;
 }

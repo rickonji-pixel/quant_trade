@@ -11,6 +11,9 @@ namespace ipc {
 constexpr std::size_t frame_size = 80;
 using Bytes = std::array<std::uint8_t, frame_size>;
 enum class Type : std::uint16_t {
+    CancelPlan = 13,     // 决策侧请求撤销本地order_id；其余字段0
+    CancelSubmit = 14,   // C++转给券商辅助进程的撤单命令
+    CancelResult = 15,   // id,status：0已排队，1已结束，2稍后重试，3未知编号，4失败
     LookupPlan = 12,    // 与Plan相同字段；只核对，不接单。用于断线后先确认上一次结果
     DecisionHello = 8,  // execution_id；仅用于决策连接身份核对
     AccountState =

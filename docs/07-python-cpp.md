@@ -1,10 +1,10 @@
 # 两个服务怎样交接交易计划
 
-业务上是两个常驻服务：quant_lab负责决策，cpp_trader负责交易。分别启动、分别停止；quant_lab重启时，C++继续处理已经接受的订单。
+当前半小时模型有两个常驻服务。开盘执行服务等待意图和行情，`cpp_trader` 持续处理订单和券商回报。quant_lab 按需运行冻结策略、生成次日意图。[当前模拟盘启动方式](../backtest/docs/opening_window.md#模拟盘输入与启动)
 
 ```text
-quant_lab 决策服务
-  冻结策略 → 生成计划 → 本地发件箱 → DecisionClient
+quant_lab 按需运行冻结策略 → 写入次日意图文件
+  常驻 opening_service → 计算开盘委托 → DecisionClient
                                      │
                           Unix socket（有路径的本机连接）
                                      ↓
@@ -17,7 +17,7 @@ C++ 交易服务：src/main.cpp
   Python 券商辅助进程：runner.serve → FutuAdapter → 富途SDK → OpenD → 富途
 ```
 
-最后这个Python进程属于交易服务内部，只负责调用Python版富途SDK。它由C++启动和回收，不负责策略决策。业务是两个服务，操作系统里会看到三个进程；SDK内部也可能有自己的线程。
+最后这个Python进程属于交易服务内部，只负责调用Python版富途SDK。它由C++启动和回收，不负责策略决策。运行模拟盘时，交易服务、开盘执行服务和券商适配器各有自己的进程。
 
 ## 上游怎样交给C++
 
@@ -25,13 +25,13 @@ C++用 `socket(AF_UNIX, SOCK_STREAM)` 创建Unix域字节流socket，`bind`绑�
 
 `UnixPlanServer`只被交易主线程调用。每轮最多做有限次非阻塞收发；消息完整后放入同线程的 `TradePlansQueue`。这里不新增接收线程，也不用给LocalQueue加锁。
 
-`DecisionClient`只连接已经存在的C++服务，不启动它。`decision_service`是quant_lab一侧的常驻发送端，持续接收 `prepare` 原子发布的新计划文件。quant_lab已有自己的循环时，也可以直接使用 `Outbox` 和 `DecisionClient` 接口。
+`DecisionClient` 连接已有的 C++ 交易服务。`opening_service` 先保存意图和子订单进度，再用这个客户端报单、查单和撤单。旧版已定价计划通过 `decision_service` 和它的发件箱交接。
 
-计划文件中的account用于生成计划时的参考，**不会覆盖交易服务的账户**。接单时，Engine仍按自己的最新资金和持仓做检查。`get_account()`可查询工作账户（包含已接受订单的预留）及活动订单数。
+`paper-plan` 从 C++ 读取可用现金和持仓交给策略。真正报单时，交易核心会按最新资金、股份和在途订单重新检查。
 
 ## 沿一笔订单看接单确认
 
-1. 决策端先把完整计划写入自己的SQLite发件箱，再发送。订单编号不因重连改变。
+1. 开盘执行服务先把子订单编号和委托内容写入执行日志，再发送。重连时沿用原订单编号。
 2. C++收到计划，放入计划队列；这时还不能回复“接单成功”。
 3. 主循环调用 `Engine::place()`；成功后通知接入层，本单等待哪个保存序号。
 4. 存储线程保存准备状态，Engine消费成功回执，推进 `committed_sequence`。

@@ -18,6 +18,8 @@ class Journal:
               state TEXT NOT NULL,broker_id TEXT,error TEXT);
           CREATE TABLE IF NOT EXISTS reports(sequence INTEGER PRIMARY KEY AUTOINCREMENT,
               order_id INTEGER NOT NULL,payload TEXT NOT NULL);
+          CREATE TABLE IF NOT EXISTS deadlines(order_id INTEGER PRIMARY KEY,deadline_ns INTEGER NOT NULL);
+          CREATE TABLE IF NOT EXISTS cancellations(order_id INTEGER PRIMARY KEY,state TEXT NOT NULL);
         """
         )
         existing = self.connection.execute(
@@ -78,3 +80,43 @@ class Journal:
 
     def close(self):
         self.connection.close()
+
+    def begin_cancel(self, order_id):
+        """撤单也先记意图；重复命令不会再次调用SDK。未知结果留待核对。"""
+        row = self.connection.execute(
+            "SELECT state FROM submissions WHERE order_id=?", (order_id,)
+        ).fetchone()
+        if row is None:
+            raise ValueError("cancel has no submitted order")
+        if row[0] == "terminal":
+            return False
+        with self.connection:
+            return (
+                self.connection.execute(
+                    "INSERT OR IGNORE INTO cancellations VALUES(?,'attempting')",
+                    (order_id,),
+                ).rowcount
+                == 1
+            )
+
+    def confirm_cancel_request(self, order_id):
+        with self.connection:
+            self.connection.execute(
+                "UPDATE cancellations SET state='requested' WHERE order_id=?",
+                (order_id,),
+            )
+
+    def set_deadline(self, order_id, deadline_ns):
+        with self.connection:
+            self.connection.execute(
+                "INSERT INTO deadlines VALUES(?,?)", (order_id, deadline_ns)
+            )
+
+    def get_due_cancellations(self, now_ns):
+        return [
+            r[0]
+            for r in self.connection.execute(
+                "SELECT d.order_id FROM deadlines d JOIN submissions s USING(order_id) LEFT JOIN cancellations c USING(order_id) WHERE d.deadline_ns<=? AND s.state!='terminal' AND c.order_id IS NULL",
+                (now_ns,),
+            )
+        ]

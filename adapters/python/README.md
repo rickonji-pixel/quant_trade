@@ -1,4 +1,8 @@
-# quant_lab与交易服务的Python接口
+# quant_lab 与交易服务的 Python 接口
+
+正式模拟盘从 quant_lab 运行 `paper-plan`。它按需查询常驻 C++ 服务的账户，调用冻结策略，把买卖意图写入开盘执行服务监听的目录。开盘执行服务再通过本机套接字报单。当天的输入样例和两个常驻服务的启动命令见[半小时执行说明](../../backtest/docs/opening_window.md#模拟盘输入与启动)。
+
+下文保留旧V2配置和直接提交计划接口供已有部署复算；新部署按上面的V4说明操作。
 
 正式服务流程和两端启动命令先看 [main到主循环](../../docs/09-service-main.md)。
 `decision_service`属于决策侧；`runner`由C++自动启动，负责券商适配，支持富途、离线demo和延迟木桩模式。
@@ -6,9 +10,11 @@
 从项目根目录：`export PYTHONPATH="$PWD/adapters/python"`。
 离线演示只用Python标准库。连接富途时，在你自己的Python环境安装官方 `futu-api`，运行并登录OpenD；代码不携带账户密钥，只允许明确指定的CN模拟账户。
 
-## quant_lab生成计划
+## 旧版已定价计划的接入
 
 入口：`python3 -m quant_bridge.prepare`。
+旧V2需要显式使用 `--execution-model opening_limit_v2 --opening-offset-ticks 3`，买入开盘价加3档、卖出减3档。9:30不切换卖一价。完整流程和回测对应见 [开盘限价说明](../../backtest/docs/opening_limit.md)。
+连接券商辅助进程时加 `--broker-config /交易服务的配置.json`：先同步完整quote再发布计划，避免手工修改两份价格；原配置的账户、模式等字段保留。
 必须提供 `--lab-repo /Users/rickon/src/learn/quant_lab --workspace <研究工作区> --task <任务> --release <冻结编号> --input <输入JSON> --output <新计划JSON>`。
 输入结构：
 
@@ -21,7 +27,9 @@
   "order_id": 1,
   "history": [],
   "quote": {
-    "symbol": "600036.SH", "price_type": "raw", "price": 200000,
+    "symbol": "600036.SH", "price_type": "raw", "open_price": 200000,
+    "trading_day": "2026-11-06", "auction_complete": true,
+    "upper_limit": 220000, "lower_limit": 180000,
     "observed_at_ns": 0, "expires_at_ns": 0
   },
   "limits": {
@@ -31,7 +39,7 @@
 }
 ```
 
-示例里的时间戳和历史必须替换：时间来自 `time.time_ns()`，有效期最长60秒；历史采用quant_lab冻结策略所需的历史字段，不得含决策时尚不可得的数据。执行报价为未复权价格，整数单位1/10000元。`execution_id`固定绑定同一账户配置，不随重启改变。
+示例日期、开盘价、涨跌停价和时间戳必须来自当天真实行情：采集时间应在上海时间9:25后，截止时间不晚于9:30。仅当集合竞价确已结束才能设置 `auction_complete: true`。历史只含执行日前已结束的日线。金额整数单位为1/10000元。`execution_id`固定绑定同一账户配置，不随重启改变。旧调用若直接提供 `price` 委托限价，必须显式选择 `--execution-model provided_limit`，该模式仍限制报价有效期不超过60秒。
 `prepare`会调用quant_lab自己的冻结验证，然后在Worker子进程执行策略。普通process模式只有进程与资源隔离；正式运行不可信研究代码时，应使用系统沙箱。
 
 ## 富途模拟盘
@@ -48,6 +56,8 @@ python3 -m quant_bridge.inspect_futu --execution-id 1 --symbol 600036.SH --accou
 {
   "execution_id": 1,
   "symbol": "600036.SH",
+  "environment": "SIMULATE",
+  "broker_account_id": 123456,
   "plans": [],
   "quote": {
     "symbol": "600036.SH", "price_type": "raw", "price": 200000,
@@ -56,7 +66,7 @@ python3 -m quant_bridge.inspect_futu --execution-id 1 --symbol 600036.SH --accou
 }
 ```
 
-这里的报价和时间戳只是字段示例，需换成当次有效报价。启动账户由富途查询取得。辅助进程在每次外发前重新读取配置中的quote，要求标的、价格和有效期与本单一致；用临时文件加原子替换更新配置。决定买卖的计划由上游经Unix socket发送，不塞在这份配置中。
+这里的报价和时间戳只是字段示例，需换成当次有效报价。新开盘规则使用prepare输出的完整 `quote` 更新这里，包括开盘价、定价参数及计算后的 `price`，不能只复制原始开盘价。启动账户由富途查询取得。辅助进程每次外发前读取配置中的quote，要求标的、限价、定价参数和时间与本单一致；用临时文件加原子替换更新配置。决定买卖的计划由上游经Unix socket发送，不塞在这份配置中。
 
 `prepare --output /tmp/quant-live/plans/新的文件名.json` 会原子发布计划；发送服务持续拾取。文件发布后不要修改，同一编号也不能换内容。
 

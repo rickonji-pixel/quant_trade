@@ -1,6 +1,7 @@
 #pragma once
 #include <array>
 #include <string>
+#include <memory>
 
 #include "ipc_protocol.h"
 #include "process_lock.h"
@@ -28,9 +29,11 @@ class UnixPlanServer final : public TradePlanSource {
     UnixPlanServer(
         const std::string& path,
         std::int64_t execution_id,
-        const StoredTradingState& startup
+        const StoredTradingState& startup, BrokerGateway* cancellation_gateway = nullptr
     );
     ~UnixPlanServer() override;
+    // 独立只读连接供每日计划查询；交易路径仍只允许一个写入者。
+    void enable_account_endpoint(const StoredTradingState&, std::array<std::int64_t, 3> identity);
     // 每轮由主循环在交易线程调用：收连接、收消息、发回执，全程非阻塞、系统调用次数有上限。
     // 成功投递一条计划或推进一次收发即返回 true，供主循环判断是否有进展。
     bool poll_plans(TradePlansQueue&, const Engine&, bool accepting) noexcept override;
@@ -47,7 +50,12 @@ class UnixPlanServer final : public TradePlanSource {
         bool processed{};          // 主循环已给出结果；false 时不能覆盖这条回执
         bool restored{};  // 数据库直接提供原始订单字段；不把新的风控参数再次应用于历史订单
     };
+    std::unique_ptr<UnixPlanServer> account_endpoint_;
+    std::array<std::int64_t, 3> identity_{};
+    bool read_only_{};
+    bool poll_client(TradePlansQueue&, const Engine&, bool accepting) noexcept;
     std::string path_;             // Unix socket 路径；启动时校验父目录为当前用户私有目录
+    BrokerGateway* cancellation_gateway_{}; // main提供；只投递撤单，不改Engine资金状态。
     ProcessLock path_lock_;        // 同一路径只允许一个服务进程监听
     int listener_{-1}, client_{-1};  // 监听套接字；当前决策连接（同时最多一个）
     bool bound_{false}, identified_{false};  // socket 文件已创建（析构时要 unlink）；连接已通过 Hello 身份核对

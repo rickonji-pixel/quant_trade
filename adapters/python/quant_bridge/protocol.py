@@ -17,6 +17,9 @@ class Kind(IntEnum):
     PLAN_RESULT = 10
     GET_ACCOUNT = 11
     LOOKUP_PLAN = 12
+    CANCEL_PLAN = 13
+    CANCEL_SUBMIT = 14
+    CANCEL_RESULT = 15
 
 
 FRAME = struct.Struct("!4sHH9q")  # !表示网络字节序；q是有符号64位整数

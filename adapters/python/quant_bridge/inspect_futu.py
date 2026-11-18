@@ -1,4 +1,4 @@
-"""读取富途模拟盘账户，或把订单日志与外部订单核对；不会自动下单或重发。"""
+"""读取富途账户，或把订单日志与外部订单核对；不会自动下单或重发。"""
 
 import argparse
 import json
@@ -61,6 +61,7 @@ def main():
     parser.add_argument(
         "--output", type=Path, help="写出完整的恢复证据，不提供则仅打印"
     )
+    parser.add_argument("--environment",choices=("SIMULATE","REAL"),default="SIMULATE")
     args = parser.parse_args()
     if args.output and not args.core_db:
         parser.error("--output requires --core-db")
@@ -69,6 +70,7 @@ def main():
         symbol=args.symbol,
         account_id=args.account_id,
         receipts=args.receipts,
+        environment=args.environment,
     )
     try:
         if not args.journal:

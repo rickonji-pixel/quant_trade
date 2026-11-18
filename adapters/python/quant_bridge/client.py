@@ -16,6 +16,22 @@ class PlanStatus(IntEnum):
     NOT_FOUND = 8
 
 
+def broker_binding(config):
+    env, account = config.get("environment"), config.get("broker_account_id")
+    if env not in ("REAL", "SIMULATE") or type(account) is not int or not 0 < account < 1 << 63:
+        raise ValueError("须显式指定 environment 和正整数 broker_account_id")
+    return {"environment": env, "broker_account_id": account}
+
+
+def binding_fields(binding, symbol):
+    import re
+    if not re.fullmatch(r"[0-9]{6}\.(SH|SZ)", symbol):
+        raise ValueError("券商账户绑定的证券代码无效")
+    ticker, market = symbol.split(".")
+    return [1 if binding["environment"] == "SIMULATE" else 2, binding["broker_account_id"],
+            int(ticker) + (1_000_000 if market == "SH" else 2_000_000)]
+
+
 class DecisionClient:
     """同步接口供决策线程调用；C++ 一侧仍是非阻塞收发。
 
@@ -23,9 +39,10 @@ class DecisionClient:
     调用者保存原编号，重连后先 lookup，不能自行换个新编号再次发送。
     """
 
-    def __init__(self, path, execution_id, timeout=1.0):
+    def __init__(self, path, execution_id, timeout=1.0, *, binding=None, symbol=None):
         self.path = str(path)
         self.execution_id = execution_id
+        self.binding_fields = binding_fields(broker_binding(binding), symbol) if binding is not None else []
         self.timeout = timeout
         self.connection = None
 
@@ -41,7 +58,7 @@ class DecisionClient:
         try:
             self.connection.connect(self.path)
             state = self._exchange(
-                Kind.DECISION_HELLO, [self.execution_id], Kind.ACCOUNT_STATE
+                Kind.DECISION_HELLO, [self.execution_id, *self.binding_fields], Kind.ACCOUNT_STATE
             )
             if state[0] != self.execution_id:
                 raise ValueError("execution identity differs")
@@ -86,3 +103,10 @@ class DecisionClient:
 
     def lookup(self, plan):
         return self._plan(Kind.LOOKUP_PLAN, plan)
+
+    def cancel(self, order_id):
+        """只取得撤单排队回执。须继续等原订单终态落库，不能凭这个返回值重报。"""
+        result = self._exchange(Kind.CANCEL_PLAN, [order_id], Kind.CANCEL_RESULT)
+        if result[0] != order_id or result[1] not in range(5):
+            raise ValueError("invalid cancellation response")
+        return result[1]

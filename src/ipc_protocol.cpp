@@ -14,7 +14,7 @@ Bytes encode(const Message& message) noexcept {
 }
 std::optional<Message> decode(const Bytes& bytes) noexcept {
     if (bytes[0] != 'Q' || bytes[1] != 'T' || bytes[2] != 'R' || bytes[3] != '1' || bytes[4] != 0 ||
-        bytes[5] != 1 || bytes[6] != 0 || bytes[7] < 1 || bytes[7] > 12)
+        bytes[5] != 1 || bytes[6] != 0 || bytes[7] < 1 || bytes[7] > 15)
         return {};
     Message message{static_cast<Type>(bytes[7]), {}};
     for (std::size_t field = 0; field < message.values.size(); ++field) {

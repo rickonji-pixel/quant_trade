@@ -16,6 +16,7 @@ class IpcBroker final : public BrokerGateway, public BrokerReportSource {
     // 成功复制到有界队列即Submitted；尚未得到富途确认。
     // 队列满则RetryLater（本次未接管）；连接错误则Unknown，禁止重发猜测。
     [[nodiscard]] BrokerSubmitResult try_submit(const Order& order) noexcept override;
+    [[nodiscard]] BrokerSubmitResult try_cancel(std::int64_t order_id) noexcept override;
     // 主循环每轮调用：最多32次系统调用，推进发送及接收，绝不等待socket可读/可写。
     [[nodiscard]] BrokerSourceError poll_reports(Clock::time_point now) noexcept override;
     // 查看接收队列队首的一条券商回报；队列空返回 nullptr。消费后须调用 pop_broker_report 出队。

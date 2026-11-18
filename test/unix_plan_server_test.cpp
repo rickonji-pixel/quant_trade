@@ -68,7 +68,13 @@ int main() {
         TradePlansQueue plans;
         StoredTradingState startup;
         startup.account_snapshot = initial;
-        UnixPlanServer source(path, 10, startup);
+        struct CancelGateway final : BrokerGateway {
+            int cancellations{};
+            BrokerSubmitResult try_submit(const Order&) noexcept override {return {BrokerSubmitStatus::Rejected,0};}
+            BrokerSubmitResult try_cancel(std::int64_t id) noexcept override {if(id==1)++cancellations;return {BrokerSubmitStatus::Submitted,0};}
+        } cancel_gateway;
+        UnixPlanServer source(path, 10, startup,&cancel_gateway);
+        source.enable_account_endpoint(startup, {1, 123, 1600036});
         bool refused = false;
         try {
             UnixPlanServer other(path, 10, startup);
@@ -84,9 +90,29 @@ int main() {
         pump();
         require(client.get().type == ipc::Type::AccountState);
         ipc::Message message{ipc::Type::Plan, {1, 0, 100, 200000, 1000, 2000, 100, 100, 100000}};
+        const auto read_path = path + ".account";
+        {
+            Client wrong(read_path);
+            wrong.send({ipc::Type::DecisionHello, {10, 2, 123, 1600036}});
+            pump();
+            char byte{};
+            require(recv(wrong.fd, &byte, 1, MSG_DONTWAIT) == 0);
+        }
+        Client reader(read_path);
+        reader.send({ipc::Type::DecisionHello, {10, 1, 123, 1600036}});
+        pump();
+        require(reader.get().type == ipc::Type::AccountState);
         client.send(message);
         pump();
         require(plans.get_size() == 1 && client.empty());
+        reader.send({ipc::Type::GetAccount, {}});
+        pump();
+        const auto busy = reader.get();
+        require(busy.values[7] == 1 && busy.values[8] > 0);
+        reader.send({ipc::Type::CancelPlan, {1}});
+        pump();
+        char byte{};
+        require(recv(reader.fd, &byte, 1, MSG_DONTWAIT) == 0 && !cancel_gateway.cancellations);
         const auto plan = *plans.get_front();
         const auto now = Engine::Clock::now();
         const auto result = engine.place(
@@ -105,6 +131,11 @@ int main() {
             response.type == ipc::Type::PlanResult && response.values[1] == 1 &&
             response.values[4] == 1
         );
+        client.send({ipc::Type::CancelPlan,{1}});pump();
+        const auto cancellation=client.get();
+        require(cancellation.type==ipc::Type::CancelResult && cancellation.values[1]==0 && cancel_gateway.cancellations==1);
+        require(engine.get_order(1).has_value()); // 排队回执不结束订单、不释放预留。
+        client.send({ipc::Type::CancelPlan,{999}});pump();require(client.get().values[1]==3);
         client.send(message);
         pump();
         require(client.get().values[1] == 4 && broker.get_submitted_count() == 1);

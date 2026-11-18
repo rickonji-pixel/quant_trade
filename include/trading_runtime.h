@@ -45,6 +45,7 @@ struct TradingRunOptions {
     std::chrono::milliseconds max_run_time{5'000};   // 0=常驻；正数=演示/测试保护期限
     std::chrono::milliseconds drain_timeout{2'000};  // 停止接新计划后，等待已接受订单收尾的期限
     bool finish_when_idle{true};                     // 演示批次：计划空且全部已接受订单完成后返回
+    std::optional<std::chrono::system_clock::time_point> refresh_at{};
 };
 
 enum class TradingRunReason : std::uint8_t {

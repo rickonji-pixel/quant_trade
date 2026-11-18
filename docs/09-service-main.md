@@ -39,7 +39,11 @@ quant_lab断开时，UnixPlanServer清理的是连接字节缓冲，不是计划
 
 ## 启动正式链路
 
-以下命令在仓库根目录执行。先按 `reference/CMakeLists.txt` 补好构建，并完成你手写的核心函数；如果先看运行过程，可以用学习副本填参考核心，正式源文件不会被代写：
+默认半小时模型使用常驻的 `cpp_trader` 和 `opening_service`，策略按需通过 `paper-plan` 发布意图。使用当前模型时，从[模拟盘输入与启动](../backtest/docs/opening_window.md#模拟盘输入与启动)复制两个终端的启动命令。
+
+### 旧版已定价计划的服务示例
+
+以下示例保留 `decision_service` 接收已定价计划的流程。命令从 quant_trade 根目录执行。
 
 ```sh
 python3 tools/build_learning.py --reference --output /tmp/quant-service-build

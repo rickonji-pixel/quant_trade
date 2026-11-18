@@ -1,0 +1,14 @@
+{
+  "format": "quant_daily_v2",
+  "kind": "synthetic",
+  "source": "Hand-written A/B six-day demonstration",
+  "event_coverage": "reviewed; no corporate actions",
+  "money_scale": 10000,
+  "adjustment": "raw_times_daily_factor_v1",
+  "files": {
+    "market.csv": "42309914cd46caa3a7b798ff1a0ce99b4030f4bec5a9c054df710fbaf6cac23a",
+    "events.csv": "3b1596bf5c963be724e147757cfd10c179e91fea91f91555888c63234808a92c",
+    "first_minute.csv": "1bdd20204ee2797913f046e975563380a731fab869823b323b771fc8d5659678"
+  },
+  "execution_minutes": "handwritten synthetic first-minute prices; not observed historical data"
+}

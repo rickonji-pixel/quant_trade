@@ -25,4 +25,8 @@ class BrokerGateway {
 public:
   virtual ~BrokerGateway() = default;
   [[nodiscard]] virtual BrokerSubmitResult try_submit(const Order &order) noexcept = 0;
+  // 接管撤单请求不等于撤单成功；只能由最终券商回报释放原订单预留。
+  [[nodiscard]] virtual BrokerSubmitResult try_cancel(std::int64_t) noexcept {
+    return {BrokerSubmitStatus::Rejected, -3};
+  }
 };

@@ -83,6 +83,7 @@ int main() {
                     BrokerSubmitStatus::RetryLater,
                 "full queue never takes ownership"
             );
+            expect(broker.try_cancel(1).status == BrokerSubmitStatus::RetryLater,"cancel obeys backpressure");
             expect(broker.get_pending_send_count() == 64, "queue size preserved");
             for (int i = 0; i < 4; ++i)
                 expect(broker.poll_reports(now) == BrokerSourceError::None, "bounded sends");
@@ -102,6 +103,12 @@ int main() {
                 );
             }
             expect(broker.get_pending_send_count() == 0, "send queue drained");
+            expect(broker.try_cancel(1).status==BrokerSubmitStatus::Submitted,"cancel queued");
+            expect(broker.poll_reports(now)==BrokerSourceError::None,"cancel sent");
+            ipc::Bytes cancel_bytes{};
+            expect(recv(pair.sockets[1],cancel_bytes.data(),cancel_bytes.size(),MSG_WAITALL)==static_cast<ssize_t>(cancel_bytes.size()),"cancel frame read");
+            const auto cancel_message=ipc::decode(cancel_bytes);
+            expect(cancel_message && cancel_message->type==ipc::Type::CancelSubmit && cancel_message->values[0]==1,"cancel retains original order id");
             close(pair.sockets[1]);
             pair.sockets[1] = -1;
             expect(

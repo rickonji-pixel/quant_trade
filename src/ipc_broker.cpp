@@ -39,6 +39,12 @@ BrokerSubmitResult IpcBroker::try_submit(const Order& order) noexcept {
         outgoing_.push(bytes) ? BrokerSubmitStatus::Submitted : BrokerSubmitStatus::RetryLater, 0
     };
 }
+BrokerSubmitResult IpcBroker::try_cancel(std::int64_t id) noexcept {
+    if (error_ != BrokerSourceError::None) return {BrokerSubmitStatus::Unknown, -1};
+    if (id <= 0) return {BrokerSubmitStatus::Rejected, -2};
+    return {outgoing_.push(ipc::encode({ipc::Type::CancelSubmit, {id}}))
+                ? BrokerSubmitStatus::Submitted : BrokerSubmitStatus::RetryLater, 0};
+}
 // 发送一部分队首帧。EAGAIN（现在发不了）保留队首及偏移，绝不把半帧当作成功。
 bool IpcBroker::flush_one() noexcept {
     const auto* frame = outgoing_.get_front();

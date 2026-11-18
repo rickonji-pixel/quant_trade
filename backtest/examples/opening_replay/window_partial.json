@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "initial_account": [300000000, 0, 0, 0, 0],
+  "intent": {
+    "kind": "opening_intent", "execution_model": "opening_window_v4",
+    "execution_id": 42, "intent_id": 1, "symbol": "601939.SH",
+    "trading_day": "2026-11-06", "side": 0, "quantity": 1000,
+    "daily_limits": {"trading_day": "2026-11-06", "upper": 220000, "lower": 180000},
+    "limits": {"max_order_quantity": 1000, "max_position": 2000, "buy_quantity_step": 100, "price_tick": 100, "fee_reserve": 100000}
+  },
+  "steps": [
+    {"at_ms": 0, "book": {"observed_ms": 0, "ask": 200300, "ask_size": 1000, "bid": 200200, "bid_size": 1000, "official_open": 200000, "open_observed_ms": -300000}},
+    {"at_ms": 5000, "book": {"observed_ms": 5000, "ask": 202000, "ask_size": 1000, "bid": 201900, "bid_size": 1000, "official_open": 200000, "open_observed_ms": -300000}},
+    {"at_ms": 60000},
+    {"at_ms": 600000, "reports": [[1, 600, 120180000, 0, 0]]},
+    {"at_ms": 1800000, "book": null},
+    {"at_ms": 1800100, "reports": [[1, 700, 140210000, 50000, 1]]},
+    {"at_ms": 1800200}
+  ]
+}

@@ -11,7 +11,10 @@ import time
 from .protocol import Kind, Decoder, encode
 from .journal import Journal
 from .stub_broker import DelayedStubBroker
+from .replay_broker import ReplayBroker
 from .futu_adapter import FutuAdapter
+from .opening_limit import MODEL, validate_opening_quote
+from .opening_execution import MODEL as BOOK_MODEL, WINDOW_MODEL, validate_quote, window
 
 
 class DemoAdapter:
@@ -47,6 +50,10 @@ class DemoAdapter:
         reports = self.pending
         self.pending = []
         return reports
+
+    def cancel_order(self, order_id):
+        # 离线演示的待回报已经是确定的成交事实；取消只返回已有累计终态，不撤回成交。
+        pass
 
     def close(self):
         pass
@@ -146,19 +153,44 @@ def serve(
                             "old submission has no matching recovered terminal order"
                         )
         identity_path = Path(str(database) + ".identity.json")
+        broker_mode = "demo"
+        if isinstance(adapter, FutuAdapter):
+            broker_mode = "futu"
+        elif isinstance(adapter, DelayedStubBroker):
+            broker_mode = "stub"
+        elif isinstance(adapter, ReplayBroker):
+            broker_mode = "replay"
+        from .client import broker_binding, binding_fields
+        actual_binding = None
+        if isinstance(adapter, FutuAdapter):
+            actual_binding = broker_binding(dict(environment=adapter.environment, broker_account_id=adapter.account_id))
+            if "broker_account_id" in config and broker_binding(config) != actual_binding:
+                raise ValueError("配置与券商已核对的账户身份不一致")
+        wire = binding_fields(actual_binding, config["symbol"]) if actual_binding else []
         identity = {
             "execution_id": config["execution_id"],
             "symbol": config["symbol"],
-            "broker_mode": ("futu" if isinstance(adapter, FutuAdapter) else
-                            "stub" if isinstance(adapter, DelayedStubBroker) else "demo"),
+            "broker_mode": broker_mode,
             "broker_account_id": (
                 adapter.account_id if isinstance(adapter, FutuAdapter) else 0
             ),
             "journal": str(Path(journal_path).resolve()),
         }
+        if actual_binding:
+            identity["environment"] = actual_binding["environment"]
         if resume:
-            if json.loads(identity_path.read_text()) != identity:
-                raise ValueError("execution identity changed")
+            saved_identity = json.loads(identity_path.read_text())
+            if saved_identity != identity:
+                legacy = {k: v for k, v in identity.items() if k != "environment"}
+                if not actual_binding or saved_identity != legacy or broker_binding(config) != actual_binding:
+                    raise ValueError("execution identity changed")
+                # 旧记录身份字段、显式环境配置和券商查询全部对上后才升级。
+                import tempfile
+                with tempfile.NamedTemporaryFile(mode="w", dir=identity_path.parent, delete=False) as replacement:
+                    json.dump(identity, replacement)
+                    replacement.flush()
+                    os.fsync(replacement.fileno())
+                os.replace(replacement.name, identity_path)
         else:
             with identity_path.open("x") as identity_file:
                 json.dump(identity, identity_file)
@@ -168,7 +200,7 @@ def serve(
         parent = socket.socket(fileno=fd)
         parent.setblocking(False)
         outgoing = bytearray(
-            encode(Kind.HELLO, [config["execution_id"], *config["account"], 0])
+            encode(Kind.HELLO, [config["execution_id"], *config["account"], *wire])
         )
         decoder = Decoder()
         next_poll = 0.0
@@ -213,6 +245,18 @@ def serve(
                     if kind == Kind.FINISHED:
                         finished = list(values)
                         break
+                    if kind == Kind.CANCEL_SUBMIT and not failed:
+                        try:
+                            if values[0] <= 0 or any(values[1:]):
+                                raise ValueError("invalid cancellation frame")
+                            if journal.begin_cancel(values[0]):
+                                adapter.cancel_order(values[0])
+                                journal.confirm_cancel_request(values[0])
+                        except Exception as exc:
+                            failed = True
+                            queue(Kind.FAILURE, [4])
+                            print(f"撤单结果需核对：{values[0]}: {exc}", flush=True)
+                        continue
                     if kind != Kind.SUBMIT or failed:
                         failed = True
                         queue(Kind.FAILURE, [2])
@@ -242,6 +286,24 @@ def serve(
                                 else config
                             )
                             quote = latest.get("quote", {})
+                            if quote.get("execution_model") in (BOOK_MODEL, WINDOW_MODEL):
+                                try:
+                                    if broker_binding(quote.get("broker", {})) != actual_binding:
+                                        raise ValueError("委托所属券商环境或账户不匹配")
+                                    validate_quote(quote, order, now_ns=time.time_ns())
+                                except ValueError:
+                                    # SDK尚未被调用，明确零成交关闭，不能把已过期报价继续外发。
+                                    report = (order_id, 0, 0, 0, 1)
+                                    journal.record_report(report)
+                                    queue(Kind.REPORT, report)
+                                    continue
+                                journal.set_deadline(
+                                    order_id, window(quote["trading_day"], quote["execution_model"])[1]
+                                )
+                            if quote.get("execution_model") == MODEL:
+                                validate_opening_quote(
+                                    quote, side, quote.get("price_tick")
+                                )
                             if (
                                 latest["execution_id"] != config["execution_id"]
                                 or latest["symbol"] != config["symbol"]
@@ -261,8 +323,23 @@ def serve(
                         queue(Kind.FAILURE, [1])
                         print(f"券商提交结果需核对：{order_id}: {exc}", flush=True)
                         break
+            if not failed and finished is None:
+                try:
+                    # 决策进程断线/退出也不延长DAY订单执行窗口。辅助进程独立到时撤单。
+                    for order_id in journal.get_due_cancellations(time.time_ns()):
+                        if journal.begin_cancel(order_id):
+                            adapter.cancel_order(order_id)
+                            journal.confirm_cancel_request(order_id)
+                except Exception as exc:
+                    failed = True
+                    queue(Kind.FAILURE, [4])
+                    print(f"截止撤单需核对：{exc}", flush=True)
             now = time.monotonic()
-            if not failed and finished is None and (isinstance(adapter, DelayedStubBroker) or now >= next_poll):
+            if (
+                not failed
+                and finished is None
+                and (isinstance(adapter, DelayedStubBroker) or now >= next_poll)
+            ):
                 try:
                     for report in adapter.get_reports():
                         journal.record_report(report)
@@ -285,7 +362,7 @@ def serve(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fd", type=int, required=True)
-    parser.add_argument("--mode", choices=("demo", "stub", "futu"), required=True)
+    parser.add_argument("--mode", choices=("demo", "stub", "replay", "futu"), required=True)
     parser.add_argument("--database", type=Path, required=True)
     parser.add_argument("--journal", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
@@ -302,9 +379,17 @@ def main():
         parser.error(
             "broker config plans must be empty; send plans through decision socket"
         )
-    if args.mode in ("demo", "stub"):
-        adapter = (DelayedStubBroker(config.get("stub", {}))
-                   if args.mode == "stub" else DemoAdapter())
+    if args.mode == "replay":
+        if args.resume or args.account_id is not None or args.receipts is not None:
+            parser.error("replay requires a fresh offline account")
+        adapter = ReplayBroker(config["replay_socket"])
+        interval = 0.01
+    elif args.mode in ("demo", "stub"):
+        adapter = (
+            DelayedStubBroker(config.get("stub", {}))
+            if args.mode == "stub"
+            else DemoAdapter()
+        )
         if args.resume:
             import sqlite3
 
@@ -320,12 +405,15 @@ def main():
         interval = 0.01
     else:
         if not args.account_id:
-            parser.error("explicit SIMULATE account ID required")
+            parser.error("explicit account ID required")
         adapter = FutuAdapter(
             execution_id=config["execution_id"],
             symbol=config["symbol"],
             account_id=args.account_id,
             receipts=args.receipts,
+            environment=config.get("environment", "SIMULATE"),
+            host=config.get("opend_host", "127.0.0.1"),
+            port=config.get("opend_port", 11111),
         )
         try:
             config["account"] = adapter.get_account()

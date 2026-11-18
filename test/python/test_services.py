@@ -147,6 +147,32 @@ class OutboxTests(unittest.TestCase):
                     ("attempting",),
                 )
 
+    def test_broker_cancel_frame_waits_and_reports_actual_partial_fill(self):
+        class Waiting(DemoAdapter):
+            def __init__(self):super().__init__();self.cancel_calls=0
+            def submit(self,order):self.order=order;return 'broker-1'
+            def cancel_order(self,identity):
+                self.cancel_calls+=1
+                self.pending.append((identity,40,40*self.order['price'],0,1))
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d);parent,child=socket.socketpair();parent.settimeout(3)
+            adapter=Waiting();errors=[]
+            def worker():
+                try:serve(fd=child.detach(),database=base/'cpp.db',journal_path=base/'broker.db',config=configuration(),adapter=adapter)
+                except BaseException as exc:errors.append(exc)
+            thread=threading.Thread(target=worker);thread.start()
+            try:
+                self.assertEqual(receive(parent)[0],Kind.HELLO)
+                parent.sendall(encode(Kind.SUBMIT,[1,0,100,200000]))
+                parent.sendall(encode(Kind.CANCEL_SUBMIT,[1])+encode(Kind.CANCEL_SUBMIT,[1]))
+                kind,report=receive(parent)
+                self.assertEqual(kind,Kind.REPORT);self.assertEqual(report[:5],(1,40,8000000,0,1))
+                parent.sendall(encode(Kind.FINISHED,[0]))
+            finally:parent.close();thread.join(5)
+            self.assertFalse(thread.is_alive());self.assertEqual(errors,[]);self.assertEqual(adapter.cancel_calls,1)
+            with closing(sqlite3.connect(base/'broker.db')) as db:
+                self.assertEqual(db.execute('SELECT state FROM submissions').fetchone(),('terminal',))
+
 
 @unittest.skipUnless(
     os.environ.get("QUANT_CPP_SERVICE_BINARY"), "requires built C++ service"
@@ -403,8 +429,8 @@ from pathlib import Path
 from quant_bridge import runner
 sys.argv=[sys.argv[0]]+sys.argv[4:]
 class FakeFutu(runner.DemoAdapter):
-    def __init__(self,execution_id,symbol,account_id,receipts):
-        super().__init__();self.account_id=account_id
+    def __init__(self,execution_id,symbol,account_id,receipts,**kwargs):
+        super().__init__();self.account_id=account_id;self.environment=kwargs["environment"]
     def get_account(self):
         config=Path(sys.argv[sys.argv.index('--config')+1])
         with open(str(config)+'.queries','a') as trace:trace.write('account\n')

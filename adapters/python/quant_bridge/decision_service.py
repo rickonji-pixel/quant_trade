@@ -60,7 +60,10 @@ class Outbox:
             if previous != (digest,):
                 raise ValueError("published plan file changed")
             return
-        config = validate_config(json.loads(raw))
+        decoded=json.loads(raw)
+        if decoded.get("kind")=="opening_intent":
+            raise ValueError("首分钟意图请交给quant_bridge.opening_service")
+        config = validate_config(decoded)
         if (
             config["execution_id"] != self.execution_id
             or config["symbol"] != self.symbol
@@ -122,7 +125,7 @@ class Outbox:
             if reply[1] == PlanStatus.NOT_FOUND:
                 reply = None
         if reply is None:
-            if expiry and time.time_ns() > expiry:
+            if expiry and time.time_ns() >= expiry:
                 self.set_state(order_id, "expired")
                 return True
             self.set_state(
